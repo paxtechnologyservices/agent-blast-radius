@@ -799,6 +799,7 @@ def write_static() -> None:
             else:
                 child.unlink()
     OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / ".nojekyll").write_text("", encoding="utf-8")
     ASSETS.mkdir(parents=True, exist_ok=True)
 
     font_map = {}
