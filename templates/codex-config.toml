@@ -1,0 +1,6 @@
+# Ship It Safe, Module 1 starter (PTS, @paxtechservices). Checked against Codex docs Nov 27, 2026.
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[sandbox_workspace_write]
+network_access = false

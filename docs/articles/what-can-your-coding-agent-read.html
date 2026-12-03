@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What can your coding agent actually read? A 15-minute inventory for Claude Code and Codex</title><meta name="description" content="Your coding agent inherits your terminal. Here is a 15-minute check of the keys, files and commands it can reach, and how to shrink them."><link rel="canonical" href="https://paxtechnologyservices.github.io/agent-blast-radius/articles/what-can-your-coding-agent-read.html">
+<link rel="stylesheet" href="https://paxtechnologyservices.github.io/agent-blast-radius/style.css"></head><body><header><a href="https://paxtechnologyservices.github.io/agent-blast-radius/">PTS security notes</a></header>
+<main><article><h1>What can your coding agent actually read? A 15-minute inventory for Claude Code and Codex</h1><p class='date'>2026-12-03</p><p>Your coding agent can do whatever your user account can do, from the folder you start it in. That is the whole risk in one sentence. If your terminal can read your cloud keys, push to <code>main</code> or drop a production table, so can an agent running in that terminal.</p>
+<p>None of this means "don't use agents." It means deciding, on purpose, what the agent can touch. This takes about 15 minutes to map and 30 to fix.</p>
+<h2>Why bother</h2>
+<p>Three public reminders:</p>
+<ul><li>Researchers audited 200 publicly deployed apps built with Claude Code and Lovable. 91% had at least one vulnerability (<a href="https://arxiv.org/abs/2606.23130">arXiv 2606.23130</a>).</li><li>Apiiro found more than 100,000 Claude Code <code>.claude/settings.local.json</code> files in public GitHub repos. About 1,100 of them held secrets such as API tokens and database passwords, as <a href="https://arstechnica.com/ai/2026/11/claude-code-settings-files-expose-thousands-of-secrets-on-github/">reported by Ars Technica on Nov 9, 2026</a>.</li><li>One developer reported an agent running <code>drizzle-kit push --force</code> against their production database and wiping its tables (<a href="https://github.com/anthropics/claude-code/issues/27063">anthropics/claude-code issue 27063</a>).</li></ul>
+<h2>Step 1: Map what it can reach</h2>
+<p>Run these in the same terminal and folder where you start your agent. They print names and identities only. Do not paste secret values into an AI chat, a ticket or a worksheet.</p>
+<p>Who is the agent running as?</p>
+<pre><code class="lang-bash">whoami
+pwd</code></pre>
+<p>Which secrets sit in environment variables? Names only.</p>
+<pre><code class="lang-bash">env | cut -d= -f1 | grep -iE &#x27;key|token|secret|pass|auth|database_url|dsn&#x27;</code></pre>
+<p>Which cloud and code accounts are logged in? Skip any tool you do not have.</p>
+<pre><code class="lang-bash">aws sts get-caller-identity
+gcloud auth list
+az account show --query user
+gh auth status
+kubectl config current-context</code></pre>
+<p>Which key files exist, and what variable names are in your <code>.env</code>?</p>
+<pre><code class="lang-bash">ls -a ~/.ssh ~/.aws ~/.kube ~/.config/gcloud 2&gt;/dev/null
+ls -a | grep -E &#x27;^\.env&#x27;
+grep -oE &#x27;^[A-Za-z_][A-Za-z0-9_]*&#x27; .env</code></pre>
+<p>Write down each account and role you find. A logged-in admin role is a big blast radius. Also list your MCP servers: run <code>/mcp</code> in a Claude Code session, look for <code>[mcp_servers.*]</code> in <code>~/.codex/config.toml</code>, or open <code>.cursor/mcp.json</code>.</p>
+<h2>Step 2: Keep settings files out of git</h2>
+<p>The leaked files above are local settings files that ended up in public repos. Add this to your <code>.gitignore</code> today:</p>
+<pre><code class="lang-text">.claude/settings.local.json
+.env
+.env.*
+!.env.example</code></pre>
+<h2>Step 3: Set a safe default</h2>
+<p>For Claude Code, the project file <code>.claude/settings.json</code> can deny reads of key files and dangerous commands, ask before risky ones, and turn the sandbox on. See Anthropic's docs on <a href="https://code.claude.com/docs/en/permissions">permissions</a> and <a href="https://code.claude.com/docs/en/sandboxing">sandboxing</a>. A starter version is in the <a href="https://github.com/paxtechnologyservices/agent-blast-radius">open-source starter repo</a>.</p>
+<p>For Codex, a cautious start in <code>~/.codex/config.toml</code> is a workspace-write sandbox, approval on request and network access off:</p>
+<pre><code class="lang-toml">sandbox_mode = &quot;workspace-write&quot;
+approval_policy = &quot;on-request&quot;
+
+[sandbox_workspace_write]
+network_access = false</code></pre>
+<p>Check the setting names against the <a href="https://developers.openai.com/codex/config-basic">Codex docs</a>, because tool settings change fast. These were checked on Nov 27, 2026.</p>
+<p>A deny list is a seatbelt, not a wall. The sandbox is what stops a process from reaching outside its box, so use both. Skip-all-prompts modes belong only inside a throwaway container or VM that holds no production credentials.</p>
+<h2>Step 4: Rerun it monthly</h2>
+<p>Rerun the inventory whenever you add a new agent, an MCP server or a cloud account. Everything on the list should be something you recognize, with a token scoped to what it needs.</p>
+<h2>Want the checklist?</h2>
+<p>PTS wrote a free 9-page checklist with a worksheet and the starter files: <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article&amp;utm_campaign=blast-radius-1">Agent Blast Radius Checklist on Gumroad</a>.</p>
+<p><em>This article was drafted with an AI assistant (Grox) and reviewed and published under the PTS name. It is educational, not legal advice. Test any change on a non-production project first. PTS is not affiliated with Anthropic, OpenAI or Cursor.</em></p></article></main><footer>PTS, IT consulting and security since 2017. @paxtechservices. Articles are drafted with an AI assistant and reviewed by PTS.</footer></body></html>
