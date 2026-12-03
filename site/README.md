@@ -48,3 +48,5 @@ make axe
 - Product images are generated into `site/static/img/` and hashed into `/docs/assets/` at build time
 
 Do not add `.github/workflows`. Do not commit secrets, coupons, backups or private PDFs.
+
+The builder writes `.nojekyll` so GitHub Pages (Jekyll) does not skip `.well-known/security.txt`.
