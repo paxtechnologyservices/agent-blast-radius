@@ -32,3 +32,35 @@ A deny list is a seatbelt, not a wall. The sandbox is what stops a process reach
 - Full course, Ship It Safe, launches Dec 15 (affiliation: made by PTS).
 
 README drafted with an AI assistant (Grox) and reviewed by PTS.
+
+
+## Educational site
+
+The public guide is a static site at [paxtechnologyservices.github.io/agent-blast-radius](https://paxtechnologyservices.github.io/agent-blast-radius/), built from `site/` and published from the `docs/` folder on `main`. GitHub Pages is set to `main` + `/docs`. There are no GitHub Actions in this repo.
+
+### Developing the site
+
+Python 3 and the standard library are enough to build. Node 20+ is only for lint, link, Lighthouse and axe checks.
+
+```bash
+# build into docs/ (what Pages serves)
+make build
+
+# preview at the same path prefix Pages uses
+make serve
+# open http://127.0.0.1:8765/agent-blast-radius/
+
+# after npm install (one-time, for QA tools)
+make lint
+# with make serve running in another terminal:
+make links
+make lighthouse
+make axe
+
+# curl the live URLs (safe for a daily routine)
+./scripts/uptime-check.sh
+```
+
+More detail is in [`site/README.md`](site/README.md). Do not add `.github/workflows`. Do not commit secrets, coupons, backups or private PDFs.
+
+The site uses no cookies, forms or third-party scripts. Email capture happens on Gumroad.
