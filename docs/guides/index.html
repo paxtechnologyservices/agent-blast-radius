@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guides | PTS security notes</title>
+<meta name="description" content="Plain-English guides on Claude Code, Codex and Cursor security, with official docs and named limits.">
+
+<link rel="canonical" href="https://paxtechnologyservices.github.io/agent-blast-radius/guides/">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-ct2lWUyqGdYQMgbzmgoZ/KeHPgDK3IZa2df3lD+iHFk=' 'sha256-9nExNHgrmCMJlZ8jaJ0TTuBARz/BCif7eI7qit6LaeE='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Guides | PTS security notes">
+<meta property="og:description" content="Plain-English guides on Claude Code, Codex and Cursor security, with official docs and named limits.">
+<meta property="og:url" content="https://paxtechnologyservices.github.io/agent-blast-radius/guides/">
+<meta property="og:image" content="https://paxtechnologyservices.github.io/agent-blast-radius/assets/og.75f5ceb761.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Guides | PTS security notes">
+<meta name="twitter:description" content="Plain-English guides on Claude Code, Codex and Cursor security, with official docs and named limits.">
+<meta name="twitter:image" content="https://paxtechnologyservices.github.io/agent-blast-radius/assets/og.75f5ceb761.png">
+<link rel="icon" href="/agent-blast-radius/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/agent-blast-radius/favicon.ico" sizes="any">
+<link rel="icon" href="/agent-blast-radius/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/agent-blast-radius/apple-touch-icon.png">
+<link rel="manifest" href="/agent-blast-radius/site.webmanifest">
+<link rel="stylesheet" href="/agent-blast-radius/assets/site.361db604c3.css" integrity="sha384-6wBwc68NZbdOTsjt0lDZFN0C+x69tsrsAan9hi1dO+4pCkC5t18sV3lvlk9fVtYB" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Guides","url":"https://paxtechnologyservices.github.io/agent-blast-radius/guides/","isPartOf":{"@id":"https://paxtechnologyservices.github.io/agent-blast-radius/#website"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://paxtechnologyservices.github.io/agent-blast-radius/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://paxtechnologyservices.github.io/agent-blast-radius/guides/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/agent-blast-radius/" aria-label="PTS security notes home">PTS<span class="dot" aria-hidden="true"></span></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Primary">
+    <a href="/agent-blast-radius/guides/" aria-current="page">Guides</a>
+    <a href="/agent-blast-radius/#check">Self-check</a>
+    <a href="/agent-blast-radius/#about">About</a>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=guides-nav&amp;utm_campaign=blast-radius-1">Get the free checklist</a>
+  </nav>
+</div></header>
+<main id="main">
+  <div class="wrap article-hero guides-hero">
+    <p class="crumb"><a href="/agent-blast-radius/">PTS security notes</a> / Guides</p>
+    <h1>Guides</h1>
+    <p class="lede">Plain-English notes on AI coding agent security. Official docs, named limits, no invented stats.</p>
+  </div>
+  <section class="block block-tight"><div class="wrap"><h2 class="sr-only">All guides</h2><div class="cards"><a class="card reveal" href="/agent-blast-radius/articles/ai-coding-agent-permissions-audit.html">
+        <p class="kicker">2026-12-03</p>
+        <h3>A 10-minute AI coding agent permissions audit</h3>
+        <p>A short audit of Claude Code permissions, Codex sandbox settings and Cursor ignore files, with official docs to check against.</p>
+        <span class="more">Read the guide</span>
+        </a><a class="card reveal" href="/agent-blast-radius/articles/stop-ai-agent-reading-env-secrets.html">
+        <p class="kicker">2026-12-03</p>
+        <h3>How to stop your AI coding agent reading .env and secrets</h3>
+        <p>Deny lists, ignore files and sandboxes for Claude Code, Codex and Cursor, including what each control does not block.</p>
+        <span class="more">Read the guide</span>
+        </a><a class="card reveal" href="/agent-blast-radius/articles/what-can-your-coding-agent-read.html">
+        <p class="kicker">2026-12-03</p>
+        <h3>What can your coding agent actually read? A 15-minute inventory for Claude Code and Codex</h3>
+        <p>Your coding agent inherits your terminal. Here is a 15-minute check of the keys, files and commands it can reach, and how to shrink them.</p>
+        <span class="more">Read the guide</span>
+        </a></div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark">PTS<span class="dot" aria-hidden="true"></span><br>
+    <span class="tagline">IT consulting and security since 2017</span></p>
+    <nav aria-label="Footer">
+      <a href="/agent-blast-radius/">Home</a>
+      <a href="/agent-blast-radius/guides/">Guides</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=blast-radius-1">Free checklist</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Starter repo</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=blast-radius-1">PTS store</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices on X</a>
+    </nav>
+  </div>
+  <p class="fine">Articles are drafted with an AI assistant (Grox) and reviewed by PTS. Educational only, not legal advice. Not affiliated with Anthropic, OpenAI or Cursor. Setting names last checked against official docs on December 3, 2026. Test changes on a non-production project first. This site uses no cookies, trackers or forms.</p>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Checklist shortcut">
+  <div class="wrap">
+    <p>Free 9-page checklist and starter files.</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=guides-sticky&amp;utm_campaign=blast-radius-1">Get the free checklist</a>
+  </div>
+</aside>
+<script src="/agent-blast-radius/assets/site.c523771b5f.js" defer integrity="sha384-45H4iGp+PSP99v3BUVhmWzM4aAiad6zQiXcqSJtFO8pQ68dC4o3otzW6LGO+qYRi" crossorigin="anonymous"></script>
+</body>
+</html>

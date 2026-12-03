@@ -1,0 +1,9 @@
+/* TEAM */
+PTS
+X: https://x.com/paxtechservices
+Store: https://paxtechservices.gumroad.com
+
+/* SITE */
+Standards: HTML5, CSS3
+Components: vanilla JS, no third-party scripts
+Language: English
