@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Submit published site URLs to IndexNow (Bing, Yandex and other participants)."""
+"""Submit published site URLs to IndexNow (Bing, Yandex and other participants). The legacy Bing sitemap ping is retired.."""
 from __future__ import annotations
 
 import json
@@ -13,8 +13,6 @@ HOST = "agents.paxtechnologyservices.com"
 BASE = f"https://{HOST}"
 KEY_FILE = ROOT / "site" / "indexnow.key"
 ENDPOINT = "https://api.indexnow.org/indexnow"
-BING_SITEMAP_PING = "https://www.bing.com/indexnow"  # IndexNow is the current path; also try the sitemap ping below.
-SITEMAP_PING = "https://www.bing.com/ping?sitemap="
 
 
 def urls() -> list[str]:
@@ -57,12 +55,6 @@ def main() -> int:
     print(f"IndexNow POST {ENDPOINT} -> {status}")
     if body:
         print(body)
-    # Optional sitemap ping (legacy; some engines still accept it)
-    ping = SITEMAP_PING + f"{BASE}/sitemap.xml"
-    pstatus, pbody = post(ping)
-    print(f"Bing sitemap ping -> {pstatus}")
-    if pbody:
-        print(pbody[:300])
     # 200 or 202 are success for IndexNow
     if status not in (200, 202):
         return 1
