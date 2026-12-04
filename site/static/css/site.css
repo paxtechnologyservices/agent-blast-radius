@@ -386,3 +386,4 @@ body.sticky-on{padding-bottom:5.25rem}
 @media (max-width:700px){
   .brand-watermark{display:none}
 }
+.aib-card picture img{width:100%;height:auto;border-radius:10px;margin-bottom:12px}.aib-box{margin-bottom:var(--space-5,32px)}.cta-box picture img{max-width:280px;height:auto;border-radius:10px}

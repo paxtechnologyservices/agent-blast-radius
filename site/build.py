@@ -33,6 +33,84 @@ DGD = "https://paxtechservices.gumroad.com/l/dont-get-drained"
 CHECKED = "December 3, 2026"
 TODAY = "2026-12-03"
 
+# AI + blockchain guide series (Gumroad, $12 each, bundle $39). Flip AIB_LIVE to True once every product below is published.
+AIB_DATE = "2026-12-04"
+AIB_LIVE = os.environ.get("AIB_LIVE", "1" if False else "0") == "1"  # change False to True once all products are live
+AIB_BUNDLE = "ai-blockchain-guides-bundle"
+AIB = [
+ [
+  "01",
+  "AI Agents With Wallets",
+  "how agents pay with stablecoins and x402, and how to keep the money safe",
+  "ai-agents-with-wallets"
+ ],
+ [
+  "02",
+  "Agent Identity and Trust Onchain",
+  "how ERC-8004 lets you check an AI agent before you trust it",
+  "agent-identity-and-trust"
+ ],
+ [
+  "03",
+  "Decentralized Compute for AI",
+  "Akash, Render and io.net in plain English",
+  "decentralized-compute"
+ ],
+ [
+  "04",
+  "Data Provenance and Deepfake Defense",
+  "C2PA Content Credentials and onchain anchoring, explained",
+  "data-provenance-deepfake-defense"
+ ],
+ [
+  "05",
+  "Verifiable AI and Zero-Knowledge Proofs",
+  "zkML explained without the maths",
+  "verifiable-ai-zkml"
+ ],
+ [
+  "06",
+  "Oracles Feeding AI Data Onchain",
+  "Chainlink, Flare FTSO and the Flare Data Connector explained",
+  "oracles-ai-data-onchain"
+ ],
+ [
+  "07",
+  "AI for Smart Contract Security and Drainer Detection",
+  "what AI catches, what it misses",
+  "ai-smart-contract-security"
+ ],
+ [
+  "08",
+  "Tokenized Real-World Assets With AI",
+  "funds and treasuries on the XRP Ledger, explained",
+  "tokenized-rwa-ai-xrpl"
+ ],
+ [
+  "09",
+  "Decentralized AI Marketplaces",
+  "Bittensor and the ASI Alliance explained, with no token talk",
+  "decentralized-ai-marketplaces"
+ ],
+ [
+  "10",
+  "Agent Security When Agents Hold Keys",
+  "the plain-English playbook for wallets, tokens and signing power",
+  "agent-security-keys-signing"
+ ],
+ [
+  "10",
+  "Agent Security When Agents Hold Keys",
+  "the plain-English playbook for wallets, tokens and signing power",
+  "agent-security-keys-signing"
+ ]
+]
+
+
+def aib_url(slug: str, medium: str) -> str:
+    return f"{STORE}/l/{slug}?utm_source=site&utm_medium={medium}&utm_campaign=ai-blockchain-guides"
+
+
 # File stems that have both png and webp (plus dimensions for width/height)
 # One link, two free products (Gumroad multi-product checkout, Dec 1 2026). Unique permalinks: checklist ksqoti, Don't Get Drained frtqgf.
 BUNDLE_FREE = "https://gumroad.com/checkout?product=ksqoti&product=frtqgf&wanted=true"
@@ -45,6 +123,8 @@ IMAGES = {
     "dont-get-drained-cover": (960, 540),
     "og": (1200, 630),
     "pts-logo": (1024, 736),
+    **{f"aib-{g[0]}": (480, 480) for g in AIB},
+    "aib-bundle": (480, 480),
 }
 
 
@@ -351,6 +431,7 @@ def nav(current: str, cta_medium: str) -> str:
   <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
   <nav class="nav-links" id="site-nav" aria-label="Primary">
     {item(u('guides') + '/', 'Guides', 'guides')}
+    {item(u('ai-blockchain') + '/', 'AI + blockchain', 'aib') if AIB_LIVE else ''}
     {item(u('/') + '#check', 'Self-check', 'check')}
     {item(u('/') + '#about', 'About', 'about')}
     <a class="btn" href="{html.escape(checklist(cta_medium), True)}">Get the free checklist</a>
@@ -366,6 +447,7 @@ def footer() -> str:
     <nav aria-label="Footer">
       <a href="{u('/')}">Home</a>
       <a href="{u('guides')}/">Guides</a>
+      {f'<a href="{u("ai-blockchain")}/">AI + blockchain guides</a>' if AIB_LIVE else ''}
       <a href="{html.escape(checklist('footer'), True)}">Free checklist</a>
       <a href="{REPO}">Starter repo</a>
       <a href="{html.escape(store('footer'), True)}">PTS store</a>
@@ -670,6 +752,7 @@ def home(posts: list[dict]) -> str:
   </div>
 </section>
 
+{aib_teaser('home') if AIB_LIVE else ''}
 <section class="block band has-watermark" id="about">
   {brand_watermark("left", kind="about")}
   <div class="wrap split">
@@ -738,6 +821,7 @@ def guides_page(posts: list[dict]) -> str:
   </div>
   </section>
   <section class="block block-tight"><div class="wrap"><h2 class="sr-only">All guides</h2><div class="cards">{cards}</div></div></section>
+  {aib_teaser('guides') if AIB_LIVE else ''}
 </main>"""
     crumbs = {
         "@context": "https://schema.org",
@@ -822,6 +906,7 @@ def article_page(post: dict, posts: list[dict]) -> str:
       <p><a class="btn" href="{html.escape(checklist('article-box'), True)}">Get the free checklist</a></p>
       <p class="fine">Or <a href="{html.escape(BUNDLE_FREE, True)}">get both free guides in one checkout</a>.</p>
     </div>
+    {aib_article_box() if AIB_LIVE else ''}
     <h2>Keep reading</h2>
     <div class="related">{rel}</div>
   </div>
@@ -836,6 +921,91 @@ def article_page(post: dict, posts: list[dict]) -> str:
         sticky_medium="article-sticky",
         sticky_blurb="Take the inventory with the free checklist.",
         current="guides",
+    )
+
+
+def aib_card(g, medium: str) -> str:
+    n, title, sub, slug = g
+    return f"""<a class="card aib-card reveal" href="{html.escape(aib_url(slug, medium), True)}">
+        {picture('aib-' + n, 'Cover of PTS guide ' + n + ': ' + title)}
+        <p class="kicker">Guide {n} · $12 PDF</p>
+        <h3>{html.escape(title)}</h3>
+        <p>{html.escape(sub[0].upper() + sub[1:])}.</p>
+        <span class="more">See the guide</span>
+        </a>"""
+
+
+def aib_teaser(medium: str) -> str:
+    picks = [g for g in AIB if g[0] in ("10", "01", "07")]
+    return f"""<section class="block" id="ai-blockchain">
+  <div class="wrap">
+    <p class="kicker">New: AI + blockchain guides</p>
+    <h2 class="reveal">Agents with wallets, keys and signing power</h2>
+    <p class="lede reveal">Ten plain-English PDF guides on where AI meets blockchain, each with real projects, sources and a security checklist. <a class="nowrap" href="{u('ai-blockchain')}/">See all 10</a>.</p>
+    <div class="cards">{''.join(aib_card(g, medium + '-teaser') for g in picks)}</div>
+  </div>
+</section>"""
+
+
+def aib_article_box() -> str:
+    g = [x for x in AIB if x[0] == "10"][0]
+    return f"""<div class="cta-box aib-box reveal">
+      <p class="kicker">Related guide</p>
+      <h2>When your agent holds keys</h2>
+      <p>If your agent can sign transactions, spend from a wallet or hold API tokens, the blast radius gets real. Guide 10 is the plain-English playbook: session keys, limits outside the model, and a 15-point checklist.</p>
+      <p><a class="btn btn-ghost" href="{html.escape(aib_url(g[3], 'article-related'), True)}">See Agent Security When Agents Hold Keys</a> <a class="nowrap" href="{u('ai-blockchain')}/">All 10 AI + blockchain guides</a></p>
+    </div>"""
+
+
+def aib_page() -> str:
+    cards = "".join(aib_card(g, "aib-page") for g in AIB)
+    body = f"""<main id="main">
+  <section class="page-hero has-watermark" aria-label="AI and blockchain guides">
+  {brand_watermark("right", kind="page")}
+  <div class="wrap article-hero guides-hero">
+    <p class="crumb"><a href="{u('/')}">PTS security notes</a> / AI + blockchain guides</p>
+    <h1>AI + blockchain guides</h1>
+    <p class="lede">Ten plain-English PDF guides on where AI meets blockchain: agent payments, identity, compute, provenance, zkML, oracles, drainer defense, tokenized assets, AI marketplaces and agent key security. Real projects, public sources, a checklist in every guide. Educational, not financial advice.</p>
+    <p><a class="btn" href="{html.escape(aib_url(AIB_BUNDLE, 'aib-page-hero'), True)}">Get all 10 for $39</a> <a class="btn btn-ghost" href="{html.escape(checklist('aib-page'), True)}">Start with the free checklist</a></p>
+  </div>
+  </section>
+  <section class="block block-tight"><div class="wrap"><h2 class="sr-only">All AI and blockchain guides</h2><div class="cards">{cards}</div></div></section>
+  <section class="block block-tight"><div class="wrap-narrow">
+    <div class="cta-box reveal">
+      <h2>The full set: $39 for all 10</h2>
+      <p>Each guide is $12 on its own. The bundle has all ten for about the price of three. Every guide has a short version, how it works, the main real projects, use cases, risks, a security checklist, a glossary and a source list. 30-day refund on Gumroad.</p>
+      <p>{picture('aib-bundle', 'PTS AI + blockchain guides bundle cover')}</p>
+      <p><a class="btn" href="{html.escape(aib_url(AIB_BUNDLE, 'aib-page-box'), True)}">Get the bundle</a></p>
+      <p class="fine">Educational, not financial advice. No price talk and no token picks, in any guide.</p>
+    </div>
+  </div></section>
+</main>"""
+    crumbs = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "PTS security notes", "item": absurl("/")},
+            {"@type": "ListItem", "position": 2, "name": "AI + blockchain guides", "item": absurl("/ai-blockchain/")},
+        ],
+    }
+    items = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "PTS AI + blockchain guides",
+        "url": absurl("/ai-blockchain/"),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": g[1], "url": f"{STORE}/l/{g[3]}"} for i, g in enumerate(AIB)
+        ],
+    }
+    return page(
+        "AI + blockchain guides | PTS",
+        "Ten plain-English guides on AI agents with wallets, onchain identity, decentralized compute, deepfake defense, zkML, oracles, drainer detection, tokenized assets, AI marketplaces and agent key security.",
+        "/ai-blockchain/",
+        body,
+        [items, crumbs],
+        cta_medium="aib-nav",
+        sticky_medium="aib-sticky",
+        current="aib",
     )
 
 
@@ -899,7 +1069,7 @@ def write_static() -> None:
 
     img_dir = STATIC / "img"
     for img in img_dir.iterdir():
-        if img.suffix.lower() in {".png", ".webp", ".ico", ".svg"}:
+        if img.suffix.lower() in {".png", ".webp", ".ico", ".svg", ".jpg"}:
             bag.add(img, img.name)
 
     for name in ("favicon.ico", "favicon.svg", "favicon-32.png", "favicon-16.png", "apple-touch-icon.png"):
@@ -911,7 +1081,7 @@ def write_static() -> None:
 def write_meta(posts: list[dict]) -> None:
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {absurl('/sitemap.xml')}\n", encoding="utf-8")
     newest = max(p["updated"] for p in posts)
-    urls = [("/", "1.0", newest), ("/guides/", "0.9", newest)] + [(p["path"], "0.8", p["updated"]) for p in posts]
+    urls = [("/", "1.0", newest), ("/guides/", "0.9", newest)] + ([("/ai-blockchain/", "0.9", AIB_DATE)] if AIB_LIVE else []) + [(p["path"], "0.8", p["updated"]) for p in posts]
     parts = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, pri, mod in urls:
         loc = absurl(path if path != "/" else "/")
@@ -926,6 +1096,13 @@ def write_meta(posts: list[dict]) -> None:
         % (html.escape(p["title"]), html.escape(absurl(p["path"]), True), html.escape(absurl(p["path"])), p["updated"], p["date"], html.escape(p["description"]))
         for p in posts
     )
+    if AIB_LIVE:
+        entries = (
+            "<entry><title>AI + blockchain guides: ten plain-English PDFs</title><link href=\"%s\"/><id>%s</id><updated>%sT00:00:00Z</updated><published>%sT00:00:00Z</published>"
+            "<author><name>PTS</name></author><summary>Ten guides on agent payments, onchain identity, decentralized compute, provenance, zkML, oracles, drainer detection, tokenized assets, AI marketplaces and agent key security.</summary></entry>"
+            % (html.escape(absurl("/ai-blockchain/"), True), html.escape(absurl("/ai-blockchain/")), AIB_DATE, AIB_DATE)
+        ) + entries
+        newest = max(newest, AIB_DATE)
     feed = (
         '<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom">'
         "<title>PTS security notes</title><subtitle>Plain-English guides on AI coding agent security</subtitle>"
@@ -935,6 +1112,10 @@ def write_meta(posts: list[dict]) -> None:
     (OUT / "feed.xml").write_text(feed, encoding="utf-8")
     lines = ["# PTS security notes", "", "> Plain-English guides on keeping Claude Code, Codex and Cursor from reaching more than they should. Official docs, named limits, no invented stats. Made by PTS.", "", "## Guides", ""]
     lines += ["- [%s](%s): %s" % (p["title"], absurl(p["path"]), p["description"]) for p in posts]
+    if AIB_LIVE:
+        lines += ["", "## AI + blockchain guides (paid PDFs on Gumroad)", "", "- [All 10 guides](%s): overview page" % absurl("/ai-blockchain/")]
+        lines += ["- [%s](%s/l/%s): %s" % (g[1], STORE, g[3], g[2]) for g in AIB]
+        lines += ["- [Bundle of all 10](%s/l/%s)" % (STORE, AIB_BUNDLE)]
     lines += ["", "## Optional", "", "- [Free checklist and starter files (open source)](%s)" % REPO, ""]
     (OUT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
     (OUT / "humans.txt").write_text(
@@ -979,6 +1160,9 @@ def main() -> None:
     (OUT / "articles").mkdir(exist_ok=True)
     for p in posts:
         (OUT / "articles" / f"{p['slug']}.html").write_text(article_page(p, posts), encoding="utf-8")
+    if AIB_LIVE:
+        (OUT / "ai-blockchain").mkdir(exist_ok=True)
+        (OUT / "ai-blockchain" / "index.html").write_text(aib_page(), encoding="utf-8")
     (OUT / "404.html").write_text(not_found(), encoding="utf-8")
     write_meta(posts)
     print("built", len(posts), "articles ->", OUT, "BASE=", BASE, "PREFIX=", PREFIX)
