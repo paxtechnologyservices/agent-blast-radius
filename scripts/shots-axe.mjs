@@ -3,7 +3,7 @@ import path from 'node:path';
 import puppeteer from 'puppeteer-core';
 
 const CHROME = '/usr/bin/google-chrome-stable';
-const BASE = 'http://127.0.0.1:8766/agent-blast-radius';
+const BASE = 'http://127.0.0.1:8765';
 const OUT = '/workspace/revenue/off-x/site-shots';
 const AXE = fs.readFileSync('/workspace/revenue/off-x/node_modules/axe-core/axe.min.js', 'utf8');
 fs.mkdirSync(OUT, { recursive: true });

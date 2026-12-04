@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Curl the live PTS security notes URLs. Suitable for a daily routine.
-# Usage: LIVE=https://paxtechnologyservices.github.io/agent-blast-radius ./scripts/uptime-check.sh
+# Usage: LIVE=https://agents.paxtechnologyservices.com ./scripts/uptime-check.sh
 set -euo pipefail
-LIVE="${LIVE:-https://paxtechnologyservices.github.io/agent-blast-radius}"
+LIVE="${LIVE:-https://agents.paxtechnologyservices.com}"
 LIVE="${LIVE%/}"
 fail=0
 check() {

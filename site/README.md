@@ -2,7 +2,7 @@
 
 Static educational site for the Agent Blast Radius checklist, published to GitHub Pages from `/docs` on `main`.
 
-Live URL: https://paxtechnologyservices.github.io/agent-blast-radius/
+Live URL: https://agents.paxtechnologyservices.com/
 
 ## Build
 
@@ -15,7 +15,7 @@ python3 site/build.py
 make build SITE_OUT=docs
 ```
 
-`BASE_URL` defaults to the GitHub Pages URL and controls canonical tags, Open Graph URLs, and the path prefix (`/agent-blast-radius`).
+`BASE_URL` defaults to https://agents.paxtechnologyservices.com and controls canonical tags, Open Graph URLs, JSON-LD, the sitemap, and the path prefix (none on the custom domain). The builder also writes `CNAME` and `.nojekyll`.
 
 Output goes to `SITE_OUT` (default `site/public` when you run the script from this folder; the Makefile in the repo uses `docs`). Commit the built `/docs` folder. This project does not use GitHub Actions, because the repo token has no Workflows permission.
 
@@ -23,7 +23,7 @@ To preview locally under the same prefix Pages uses:
 
 ```bash
 make serve
-# then open http://127.0.0.1:8765/agent-blast-radius/
+# then open http://127.0.0.1:8765/
 ```
 
 ## QA

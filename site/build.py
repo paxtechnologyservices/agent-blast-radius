@@ -3,7 +3,7 @@
 
 Usage:
   SITE_OUT=../docs python3 site/build.py
-  BASE_URL=https://paxtechnologyservices.github.io/agent-blast-radius python3 site/build.py
+  BASE_URL=https://agents.paxtechnologyservices.com python3 site/build.py
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ import shutil
 from pathlib import Path
 from urllib.parse import urlparse
 
-BASE = os.environ.get("BASE_URL", "https://paxtechnologyservices.github.io/agent-blast-radius").rstrip("/")
+BASE = os.environ.get("BASE_URL", "https://agents.paxtechnologyservices.com").rstrip("/")
 PREFIX = urlparse(BASE).path.rstrip("/") if BASE else ""
 ROOT = Path(__file__).resolve().parent
 OUT = Path(os.environ.get("SITE_OUT", ROOT / "public")).resolve()
@@ -800,6 +800,8 @@ def write_static() -> None:
                 child.unlink()
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
+    host = urlparse(BASE).hostname or "agents.paxtechnologyservices.com"
+    (OUT / "CNAME").write_text(host + "\n", encoding="utf-8")
     ASSETS.mkdir(parents=True, exist_ok=True)
 
     font_map = {}

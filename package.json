@@ -19,9 +19,9 @@
     "lint:html": "html-validate site/public/**/*.html",
     "lint:css": "stylelint site/static/css/**/*.css",
     "lint:js": "eslint site/static/js/**/*.js",
-    "links": "linkinator http://127.0.0.1:8765/agent-blast-radius/ --recurse",
-    "lighthouse": "lighthouse http://127.0.0.1:8765/agent-blast-radius/ --only-categories=performance,accessibility,best-practices,seo --chrome-flags=--headless,--no-sandbox,--disable-gpu --preset=desktop --budget-path=lighthouse-budget.json",
-    "axe": "axe http://127.0.0.1:8765/agent-blast-radius/ --timeout 30000 --exit"
+    "links": "linkinator http://127.0.0.1:8765/ --recurse",
+    "lighthouse": "lighthouse http://127.0.0.1:8765/ --only-categories=performance,accessibility,best-practices,seo --chrome-flags=--headless,--no-sandbox,--disable-gpu --preset=desktop --budget-path=lighthouse-budget.json",
+    "axe": "axe http://127.0.0.1:8765/ --timeout 30000 --exit"
   },
   "type": "module"
 }

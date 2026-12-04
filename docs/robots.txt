@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://paxtechnologyservices.github.io/agent-blast-radius/sitemap.xml
+Sitemap: https://agents.paxtechnologyservices.com/sitemap.xml

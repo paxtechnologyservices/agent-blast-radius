@@ -36,7 +36,7 @@ README drafted with an AI assistant (Grox) and reviewed by PTS.
 
 ## Educational site
 
-The public guide is a static site at [paxtechnologyservices.github.io/agent-blast-radius](https://paxtechnologyservices.github.io/agent-blast-radius/), built from `site/` and published from the `docs/` folder on `main`. GitHub Pages is set to `main` + `/docs`. There are no GitHub Actions in this repo.
+The public guide is a static site at [agents.paxtechnologyservices.com](https://agents.paxtechnologyservices.com/), built from `site/` and published from the `docs/` folder on `main`. GitHub Pages is set to `main` + `/docs`, with the custom domain `agents.paxtechnologyservices.com` (a `CNAME` file is generated on each build). There are no GitHub Actions in this repo.
 
 ### Developing the site
 
@@ -48,7 +48,7 @@ make build
 
 # preview at the same path prefix Pages uses
 make serve
-# open http://127.0.0.1:8765/agent-blast-radius/
+# open http://127.0.0.1:8765/
 
 # after npm install (one-time, for QA tools)
 make lint

@@ -1,4 +1,4 @@
 Contact: https://x.com/paxtechservices
 Expires: 2027-12-03T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://paxtechnologyservices.github.io/agent-blast-radius/.well-known/security.txt
+Canonical: https://agents.paxtechnologyservices.com/.well-known/security.txt
