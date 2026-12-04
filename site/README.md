@@ -45,7 +45,7 @@ make axe
 
 - Articles live in `site/content/*.md`
 - CSS and JS live in `site/static/`
-- Product images are generated into `site/static/img/` and hashed into `/docs/assets/` at build time
+- Product images are built into `site/static/img/` and hashed into `/docs/assets/` at build time
 
 Do not add `.github/workflows`. Do not commit secrets, coupons, backups or private PDFs.
 
