@@ -1,12 +1,12 @@
-PTS logo sources (user-uploaded attachments, not the company-website or X gear).
+PTS logo source (do not redraw).
 
-Primary loose attachment (800x800 avatar, PTS + gold dot on navy):
-  attachments/b5a3ed6b410dfc535758688b84bb996fab83caace786efee7cb113bd36146077.png
-  (identical to 00-store-profile/avatar-800-optional.png in the kit zips)
+Primary: 1024x1024 gold gear logo published on paxtechnologyservices.com as the
+og:image (social-images/.../Gold.png), the same artwork as the site header logo and
+favicon there, at higher resolution than the 150px header file and 64px favicon.
+No SVG is published on the site.
 
-Horizontal wordmark (900x360) from the same kit zip
-  08e513570268f702f8ed2dd1e23f7aad13e5b9cb0eb3699318871db6e604e8fe.zip
-  00-store-profile/wordmark-on-navy.png and wordmark-on-white.png
+Fallback (identical artwork, 325x325): attachment aee9087a03589f815a7596e74a8996b633dbfc37b6b4f889399ae8a9461996f3.jpg
+(the X avatar).
 
-Only processing applied: navy/white background knockout to transparency, crop, and resize.
-The mark itself is not redrawn.
+Only processing: black background knockout to transparency, crop, resize.
+Run scripts/prepare-pts-logo.py to regenerate site/static/img/.

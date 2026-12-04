@@ -41,7 +41,7 @@ IMAGES = {
     "ship-it-safe-cover": (960, 540),
     "dont-get-drained-cover": (960, 540),
     "og": (1200, 630),
-    "pts-logo": (1164, 513),
+    "pts-logo": (1024, 736),
 }
 
 
@@ -536,7 +536,7 @@ def home(posts: list[dict]) -> str:
     body = f"""<main id="main">
 <section class="hero has-watermark" aria-label="Introduction">
   <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
-  {brand_watermark("left", eager=True, kind="hero")}
+  {brand_watermark("left", kind="hero")}
   <div class="wrap">
     <div>
       <p class="eyebrow">Free checklist from PTS</p>

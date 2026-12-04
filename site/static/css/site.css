@@ -84,7 +84,7 @@ p{margin:0 0 var(--space-4)}
   color:var(--white);text-decoration:none;line-height:0;
 }
 .logo picture,.logo img,.brand-logo{
-  display:block;height:56px;width:auto;max-width:200px;flex-shrink:0;
+  display:block;height:60px;width:auto;max-width:200px;flex-shrink:0;
 }
 .nav-links{display:flex;align-items:center;gap:1.25rem}
 .nav-links a:not(.btn){color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;font-family:var(--font-sans);letter-spacing:0}
@@ -258,7 +258,7 @@ footer.site a{color:var(--ink)}
 footer.site .row{display:flex;flex-wrap:wrap;gap:var(--space-5);justify-content:space-between}
 footer.site .mark{color:var(--white);margin:0}
 .footer-logo{display:inline-flex;align-items:center;text-decoration:none;line-height:0}
-.footer-logo picture,.footer-logo img,.footer-logo .brand-logo{display:block;height:64px;width:auto;max-width:200px}
+.footer-logo picture,.footer-logo img,.footer-logo .brand-logo{display:block;height:76px;width:auto;max-width:220px}
 footer.site nav{display:flex;flex-wrap:wrap;gap:.8rem 1.15rem}
 .fine{margin-top:var(--space-5);color:var(--quiet);font-size:.8rem;max-width:48rem}
 
@@ -375,8 +375,8 @@ body.sticky-on{padding-bottom:5.25rem}
 .brand-watermark-left{left:-6rem}
 .brand-watermark-right{right:-6rem}
 .brand-watermark-hero{width:36rem;opacity:.045;left:-8rem;right:auto}
-.brand-watermark-how{width:24rem;opacity:.04;right:-3rem}
-.brand-watermark-about{width:24rem;opacity:.04;left:-4rem;right:auto}
+.brand-watermark-how{width:30rem;opacity:.04;right:-9rem}
+.brand-watermark-about{width:30rem;opacity:.04;left:-12rem;right:auto}
 .brand-watermark-page{width:28rem;opacity:.05}
 @media (min-width:701px){
   @media (prefers-reduced-motion:no-preference){
@@ -384,8 +384,5 @@ body.sticky-on{padding-bottom:5.25rem}
   }
 }
 @media (max-width:700px){
-  .brand-watermark{width:16rem;opacity:.035;will-change:auto;transform:translate3d(0,-50%,0)}
-  .brand-watermark-hero{width:18rem;left:-4rem}
-  .brand-watermark-left{left:-3rem}
-  .brand-watermark-right{right:-3rem}
+  .brand-watermark{display:none}
 }
