@@ -30,12 +30,13 @@ X_URL = "https://x.com/paxtechservices"
 STORE = "https://paxtechservices.gumroad.com"
 CHECKLIST = "https://paxtechservices.gumroad.com/l/agent-blast-radius"
 DGD = "https://paxtechservices.gumroad.com/l/dont-get-drained"
+MAP = "https://paxtechservices.gumroad.com/l/ai-blockchain-map"
 CHECKED = "December 3, 2026"
-TODAY = "2026-12-03"
+TODAY = "2026-12-04"
 
 # AI + blockchain guide series (Gumroad, $12 each, bundle $39). Flip AIB_LIVE to True once every product below is published.
-AIB_DATE = "2026-12-03"
-# Live for guides 01-09. Re-add guide 10 (agent-security-keys-signing) and bundle CTAs once those products exist.
+AIB_DATE = "2026-12-04"
+# Live for guides 01-09 plus the free starter map. Re-add guide 10 (agent-security-keys-signing) and bundle CTAs once those products exist.
 AIB_LIVE = os.environ.get("AIB_LIVE", "1") == "1"
 AIB = [
  [
@@ -99,6 +100,10 @@ def aib_url(slug: str, medium: str) -> str:
     return f"{STORE}/l/{slug}?utm_source=site&utm_medium={medium}&utm_campaign=ai-blockchain-guides"
 
 
+def map_url(medium: str) -> str:
+    return f"{MAP}?utm_source=site&utm_medium={medium}&utm_campaign=ai-blockchain-map"
+
+
 # File stems that have both png and webp (plus dimensions for width/height)
 # One link, two free products (Gumroad multi-product checkout, Dec 1 2026). Unique permalinks: checklist ksqoti, Don't Get Drained frtqgf.
 BUNDLE_FREE = "https://gumroad.com/checkout?product=ksqoti&product=frtqgf&wanted=true"
@@ -112,6 +117,7 @@ IMAGES = {
     "og": (1200, 630),
     "pts-logo": (1024, 736),
     **{f"aib-{g[0]}": (480, 480) for g in AIB},
+    "aib-map": (480, 480),
     "aib-bundle": (480, 480),
 }
 
@@ -927,10 +933,19 @@ def aib_teaser(medium: str) -> str:
     picks = [g for g in AIB if g[0] in ("01", "07", "04")]
     return f"""<section class="block" id="ai-blockchain">
   <div class="wrap">
-    <p class="kicker">New: AI + blockchain guides</p>
-    <h2 class="reveal">Agents with wallets, drainers and deepfakes</h2>
-    <p class="lede reveal">Nine plain-English PDF guides on where AI meets blockchain, each with real projects, sources and a security checklist. <a class="nowrap" href="{u('ai-blockchain')}/">See all nine</a>.</p>
-    <div class="cards">{''.join(aib_card(g, medium + '-teaser') for g in picks)}</div>
+    <p class="kicker">New: AI + blockchain</p>
+    <h2 class="reveal">Start with the free map</h2>
+    <p class="lede reveal">Ten topics in 10 minutes, plus one thing to try for each. Then nine deeper PDF guides if you want the checklists and the sources. <a class="nowrap" href="{html.escape(map_url(medium + '-teaser-map'), True)}">Get the free map</a>. <a class="nowrap" href="{u('ai-blockchain')}/">See all nine guides</a>.</p>
+    <div class="cards">
+      <a class="card aib-card reveal" href="{html.escape(map_url(medium + '-teaser-map'), True)}">
+        {picture('aib-map', 'Cover of The AI + Blockchain Map, a free PTS starter guide.')}
+        <p class="kicker">Free starter · pay what you want</p>
+        <h3>The AI + Blockchain Map</h3>
+        <p>10 topics in 10 minutes, plus one thing to try for each.</p>
+        <span class="more">Get the free map</span>
+      </a>
+      {''.join(aib_card(g, medium + '-teaser') for g in picks)}
+    </div>
   </div>
 </section>"""
 
@@ -941,7 +956,7 @@ def aib_article_box() -> str:
       <p class="kicker">Related guide</p>
       <h2>AI for contract security and drainers</h2>
       <p>AI can help audit smart contracts and spot wallet drainers, but it also gives false confidence. Guide 07 covers what the tools catch, what they miss, and the signing habits that still matter most.</p>
-      <p><a class="btn btn-ghost" href="{html.escape(aib_url(g[3], 'article-related'), True)}">See AI for Smart Contract Security and Drainer Detection</a> <a class="nowrap" href="{u('ai-blockchain')}/">All nine AI + blockchain guides</a></p>
+      <p><a class="btn btn-ghost" href="{html.escape(aib_url(g[3], 'article-related'), True)}">See AI for Smart Contract Security and Drainer Detection</a> <a class="nowrap" href="{html.escape(map_url('article-related'), True)}">Start with the free map</a> <a class="nowrap" href="{u('ai-blockchain')}/">All nine AI + blockchain guides</a></p>
     </div>"""
 
 
@@ -953,11 +968,23 @@ def aib_page() -> str:
   <div class="wrap article-hero guides-hero">
     <p class="crumb"><a href="{u('/')}">PTS security notes</a> / AI + blockchain guides</p>
     <h1>AI + blockchain guides</h1>
-    <p class="lede">Nine plain-English PDF guides on where AI meets blockchain: agent payments, identity, compute, provenance, zkML, oracles, drainer defense, tokenized assets and AI marketplaces. Real projects, public sources, a checklist in every guide. Educational, not financial advice.</p>
-    <p><a class="btn btn-ghost" href="{html.escape(checklist('aib-page'), True)}">Start with the free checklist</a></p>
+    <p class="lede">Start with the free map: 10 topics in 10 minutes, plus one thing to try for each. Then go deeper with nine plain-English PDF guides on agent payments, identity, compute, provenance, zkML, oracles, drainer defense, tokenized assets and AI marketplaces. Real projects, public sources, a checklist in every guide. Educational, not financial advice.</p>
+    <p><a class="btn" href="{html.escape(map_url('aib-page'), True)}">Get the free map</a> <a class="btn btn-ghost" href="#aib-guides">See the full guides</a></p>
   </div>
   </section>
-  <section class="block block-tight"><div class="wrap"><h2 class="sr-only">All AI and blockchain guides</h2><div class="cards">{cards}</div></div></section>
+  <section class="block block-tight"><div class="wrap">
+    <div class="cards" style="margin-bottom:2rem">
+      <a class="card aib-card reveal" href="{html.escape(map_url('aib-page'), True)}">
+        {picture('aib-map', 'Cover of The AI + Blockchain Map, a free PTS starter guide.')}
+        <p class="kicker">Free starter · pay what you want</p>
+        <h3>The AI + Blockchain Map</h3>
+        <p>10 topics in 10 minutes, plus one thing to try for each. A plain-English snapshot, one action, and a link to the full guide.</p>
+        <span class="more">Get the free map</span>
+      </a>
+    </div>
+    <h2 id="aib-guides">The full guides</h2>
+    <div class="cards">{cards}</div>
+  </div></section>
 </main>"""
     crumbs = {
         "@context": "https://schema.org",
@@ -978,7 +1005,7 @@ def aib_page() -> str:
     }
     return page(
         "AI + blockchain guides | PTS",
-        "Nine plain-English guides on AI agents with wallets, onchain identity, decentralized compute, deepfake defense, zkML, oracles, drainer detection, tokenized assets and AI marketplaces.",
+        "Start with the free AI + Blockchain Map, then nine plain-English guides on AI agents with wallets, onchain identity, decentralized compute, deepfake defense, zkML, oracles, drainer detection, tokenized assets and AI marketplaces.",
         "/ai-blockchain/",
         body,
         [items, crumbs],
@@ -1077,8 +1104,8 @@ def write_meta(posts: list[dict]) -> None:
     )
     if AIB_LIVE:
         entries = (
-            "<entry><title>AI + blockchain guides: nine plain-English PDFs</title><link href=\"%s\"/><id>%s</id><updated>%sT00:00:00Z</updated><published>%sT00:00:00Z</published>"
-            "<author><name>PTS</name></author><summary>Nine guides on agent payments, onchain identity, decentralized compute, provenance, zkML, oracles, drainer detection, tokenized assets and AI marketplaces.</summary></entry>"
+            "<entry><title>AI + blockchain guides: start with the free map</title><link href=\"%s\"/><id>%s</id><updated>%sT00:00:00Z</updated><published>%sT00:00:00Z</published>"
+            "<author><name>PTS</name></author><summary>A free 10-topic starter map, plus nine guides on agent payments, onchain identity, decentralized compute, provenance, zkML, oracles, drainer detection, tokenized assets and AI marketplaces.</summary></entry>"
             % (html.escape(absurl("/ai-blockchain/"), True), html.escape(absurl("/ai-blockchain/")), AIB_DATE, AIB_DATE)
         ) + entries
         newest = max(newest, AIB_DATE)
@@ -1092,7 +1119,7 @@ def write_meta(posts: list[dict]) -> None:
     lines = ["# PTS security notes", "", "> Plain-English guides on keeping Claude Code, Codex and Cursor from reaching more than they should. Official docs, named limits, no invented stats. Made by PTS.", "", "## Guides", ""]
     lines += ["- [%s](%s): %s" % (p["title"], absurl(p["path"]), p["description"]) for p in posts]
     if AIB_LIVE:
-        lines += ["", "## AI + blockchain guides (paid PDFs on Gumroad)", "", "- [All nine guides](%s): overview page" % absurl("/ai-blockchain/")]
+        lines += ["", "## AI + blockchain guides (Gumroad)", "", "- [The AI + Blockchain Map (free)](%s): 10 topics in 10 minutes, plus one thing to try for each" % MAP, "- [All nine guides](%s): overview page" % absurl("/ai-blockchain/")]
         lines += ["- [%s](%s/l/%s): %s" % (g[1], STORE, g[3], g[2]) for g in AIB]
     lines += ["", "## Optional", "", "- [Free checklist and starter files (open source)](%s)" % REPO, ""]
     (OUT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")

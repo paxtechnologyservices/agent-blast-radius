@@ -11,8 +11,9 @@
 - [How to stop your AI coding agent reading .env and secrets](https://agents.paxtechnologyservices.com/articles/stop-ai-agent-reading-env-secrets.html): Deny lists, ignore files and sandboxes for Claude Code, Codex and Cursor, including what each control does not block.
 - [What can your coding agent actually read? A 15-minute inventory for Claude Code and Codex](https://agents.paxtechnologyservices.com/articles/what-can-your-coding-agent-read.html): Your coding agent inherits your terminal. Here is a 15-minute check of the keys, files and commands it can reach, and how to shrink them.
 
-## AI + blockchain guides (paid PDFs on Gumroad)
+## AI + blockchain guides (Gumroad)
 
+- [The AI + Blockchain Map (free)](https://paxtechservices.gumroad.com/l/ai-blockchain-map): 10 topics in 10 minutes, plus one thing to try for each
 - [All nine guides](https://agents.paxtechnologyservices.com/ai-blockchain/): overview page
 - [AI Agents With Wallets](https://paxtechservices.gumroad.com/l/ai-agents-with-wallets): how agents pay with stablecoins and x402, and how to keep the money safe
 - [Agent Identity and Trust Onchain](https://paxtechservices.gumroad.com/l/agent-identity-and-trust): how ERC-8004 lets you check an AI agent before you trust it

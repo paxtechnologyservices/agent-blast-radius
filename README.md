@@ -39,8 +39,9 @@ Plain-English guides with official-doc links, on the [PTS security notes site](h
 
 ## AI + blockchain guides
 
-Nine plain-English PDF guides on where AI meets blockchain, with real projects, sources and a security checklist in each. $12 each on Gumroad. Educational, not financial advice. Overview: [agents.paxtechnologyservices.com/ai-blockchain](https://agents.paxtechnologyservices.com/ai-blockchain/?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides).
+Start with the free map, then go deeper with nine plain-English PDF guides on where AI meets blockchain. Each full guide has real projects, sources and a security checklist. $12 each on Gumroad, or start free. Educational, not financial advice. Overview: [agents.paxtechnologyservices.com/ai-blockchain](https://agents.paxtechnologyservices.com/ai-blockchain/?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides).
 
+- [The AI + Blockchain Map (free)](https://paxtechservices.gumroad.com/l/ai-blockchain-map?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-map): 10 topics in 10 minutes, plus one thing to try for each
 - [AI Agents With Wallets](https://paxtechservices.gumroad.com/l/ai-agents-with-wallets?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
 - [Agent Identity and Trust Onchain](https://paxtechservices.gumroad.com/l/agent-identity-and-trust?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
 - [Decentralized Compute for AI](https://paxtechservices.gumroad.com/l/decentralized-compute?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
