@@ -49,7 +49,7 @@ A starter config is in the [open-source starter repo](https://github.com/paxtech
 
 1. Confirm `.cursorignore` exists if you have secrets that are not already covered by `.gitignore` or by Cursor's default list (which includes `.env*`).
 2. Read the ignore patterns. Cursor blocks Agent, Tab and `@` mentions for those paths. It does not block the terminal or MCP tools ([ignore file](https://cursor.com/docs/reference/ignore-file)).
-3. Check your MCP config and write down each server's scope, the same way you would for Codex or Claude Code.
+3. Check your MCP config and write down each server's scope, the same way you would for Codex or Claude Code. The [MCP server security checklist](/articles/mcp-server-security-checklist.html) covers inventory, pinning, credentials and isolation.
 4. Keep terminal command approval on unless you are in a disposable workspace. Cursor's [agent security](https://cursor.com/docs/agent/security) docs describe run modes as best-effort guardrails, not a hard security boundary, and note that workspace trust is disabled by default.
 
 If a secret has to stay in the repo folder, ignore files are not enough. Use filesystem permissions, a secrets manager, or a dedicated environment that never sees production credentials.

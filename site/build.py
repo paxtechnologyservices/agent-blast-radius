@@ -160,6 +160,23 @@ def picture_eager(stem: str, alt: str) -> str:
 
 
 
+def verification_metas() -> str:
+    """Optional Google Search Console / Bing Webmaster HTML-tag verification (site/verification.json)."""
+    path = ROOT / "verification.json"
+    if not path.exists():
+        return ""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError:
+        return ""
+    out = []
+    if data.get("google"):
+        out.append('<meta name="google-site-verification" content="%s">' % html.escape(data["google"], True))
+    if data.get("bing"):
+        out.append('<meta name="msvalidate.01" content="%s">' % html.escape(data["bing"], True))
+    return "\n".join(out)
+
+
 def brand_logo() -> str:
     w, h = IMAGES["pts-logo"]
     webp = bag.url("pts-logo.webp")
@@ -395,6 +412,7 @@ def page(title, desc, path, body, jsonld, *, cta_medium="nav", noindex=False, st
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
+{verification_metas()}
 {robots}
 {canon_tag}
 <meta name="theme-color" content="#082B66">
@@ -842,6 +860,10 @@ def write_static() -> None:
                 child.unlink()
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
+    key_file = ROOT / "indexnow.key"
+    if key_file.exists():
+        key = key_file.read_text(encoding="utf-8").strip()
+        (OUT / f"{key}.txt").write_text(key + "\n", encoding="utf-8")
     host = urlparse(BASE).hostname or "agents.paxtechnologyservices.com"
     (OUT / "CNAME").write_text(host + "\n", encoding="utf-8")
     ASSETS.mkdir(parents=True, exist_ok=True)

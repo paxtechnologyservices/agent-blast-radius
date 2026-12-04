@@ -110,7 +110,7 @@ The same docs, and Cursor's [agent security](https://cursor.com/docs/agent/secur
 2. Put deny rules and a starter sandbox in your Claude Code settings, or the Codex config above, or a `.cursorignore` if that is your tool.
 3. Run the [15-minute inventory](/articles/what-can-your-coding-agent-read.html) in the same terminal you use for the agent. Confirm the accounts and env names you expect, and only those.
 4. Try a harmless prompt that asks the agent to read `.env`. You want a denial, a prompt, or a sandbox error, not the file contents.
-5. Rerun when you add an MCP server, a cloud login or a new agent. The [permissions audit](/articles/ai-coding-agent-permissions-audit.html) is a 10-minute companion.
+5. Rerun when you add an MCP server, a cloud login or a new agent. The [permissions audit](/articles/ai-coding-agent-permissions-audit.html) is a 10-minute companion. For the servers themselves, use the [MCP server security checklist](/articles/mcp-server-security-checklist.html).
 
 Skip-all-prompts modes, including bypass-permissions or a full-access sandbox with approvals off, belong only inside a throwaway container or VM that holds no production credentials.
 

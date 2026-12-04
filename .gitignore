@@ -4,3 +4,4 @@ node_modules/
 .lighthouseci/
 .cache/
 site/public/
+__pycache__/

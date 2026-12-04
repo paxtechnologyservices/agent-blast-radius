@@ -54,7 +54,7 @@ ls -a | grep -E '^\.env'
 grep -oE '^[A-Za-z_][A-Za-z0-9_]*' .env
 ```
 
-Write down each account and role you find. A logged-in admin role is a big blast radius. Also list your MCP servers: run `/mcp` in a Claude Code session, look for `[mcp_servers.*]` in `~/.codex/config.toml`, or open `.cursor/mcp.json`.
+Write down each account and role you find. A logged-in admin role is a big blast radius. Also list your MCP servers: run `/mcp` in a Claude Code session, look for `[mcp_servers.*]` in `~/.codex/config.toml`, or open `.cursor/mcp.json`. A longer pass over those servers is in the [MCP server security checklist](/articles/mcp-server-security-checklist.html).
 
 A ready-to-run version of this inventory, which prints names only, is in the [open-source starter repo](https://github.com/paxtechnologyservices/agent-blast-radius).
 
