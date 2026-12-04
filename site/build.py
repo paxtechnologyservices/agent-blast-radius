@@ -34,6 +34,9 @@ CHECKED = "December 3, 2026"
 TODAY = "2026-12-03"
 
 # File stems that have both png and webp (plus dimensions for width/height)
+# One link, two free products (Gumroad multi-product checkout, Dec 1 2026). Unique permalinks: checklist ksqoti, Don't Get Drained frtqgf.
+BUNDLE_FREE = "https://gumroad.com/checkout?product=ksqoti&product=frtqgf&wanted=true"
+
 IMAGES = {
     "checklist-mockup": (880, 880),
     "checklist-cover": (1280, 720),
@@ -690,6 +693,7 @@ def home(posts: list[dict]) -> str:
       <h3>If you are protecting a wallet, not a terminal</h3>
       {picture_eager('dont-get-drained-cover', "Cover of Don't Get Drained, a free PTS guide to common crypto scam patterns.")}
       <p><a href="{html.escape(dgd('related'), True)}">Don&apos;t Get Drained</a> is a free guide to wallet and scam-link safety. More tools live on the <a href="{html.escape(store('related'), True)}">PTS store</a>.</p>
+      <p><a class="btn btn-ghost" href="{html.escape(BUNDLE_FREE, True)}">Get both free guides in one checkout</a></p>
     </div>
     <div class="reveal">
       <p class="kicker">FAQ</p>
