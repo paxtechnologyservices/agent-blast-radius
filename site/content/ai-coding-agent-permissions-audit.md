@@ -4,6 +4,7 @@ slug: ai-coding-agent-permissions-audit
 date: 2026-12-03
 updated: 2026-12-03
 author: PTS
+related: codex-config-toml-security-settings,dangerously-skip-permissions-safe,stop-ai-agent-reading-env-secrets,what-can-your-coding-agent-read
 description: A short audit of Claude Code permissions, Codex sandbox settings and Cursor ignore files, with official docs to check against.
 ---
 

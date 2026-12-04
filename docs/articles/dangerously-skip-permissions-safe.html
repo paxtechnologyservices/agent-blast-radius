@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is --dangerously-skip-permissions safe? Running Claude Code and Codex without prompts | PTS</title>
+<meta name="description" content="What Claude Code&#x27;s bypass mode and Codex&#x27;s yolo flag actually turn off, what still protects you, and a safer way to get fewer prompts.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/articles/dangerously-skip-permissions-safe.html">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-wIWqWJWSGf8rk82WTbd3FAw4gh5TfGbHcPiyMY2UYnE=' 'sha256-+K+PImRH9kwPVKEBIYcVQ9dttOQ1YRjf6hQPUs61A/Y='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Is --dangerously-skip-permissions safe? Running Claude Code and Codex without prompts | PTS">
+<meta property="og:description" content="What Claude Code&#x27;s bypass mode and Codex&#x27;s yolo flag actually turn off, what still protects you, and a safer way to get fewer prompts.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/articles/dangerously-skip-permissions-safe.html">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Is --dangerously-skip-permissions safe? Running Claude Code and Codex without prompts | PTS">
+<meta name="twitter:description" content="What Claude Code&#x27;s bypass mode and Codex&#x27;s yolo flag actually turn off, what still protects you, and a safer way to get fewer prompts.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.dca8ff6a24.css" integrity="sha384-lAKPrHvbZK308CtS12Cdgt5035lv2P+3E7pzfuNwNnXkCI9gwZGER9EyHq7fyyi1" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Is --dangerously-skip-permissions safe? Running Claude Code and Codex without prompts","description":"What Claude Code's bypass mode and Codex's yolo flag actually turn off, what still protects you, and a safer way to get fewer prompts.","datePublished":"2026-12-03","dateModified":"2026-12-03","mainEntityOfPage":"https://agents.paxtechnologyservices.com/articles/dangerously-skip-permissions-safe.html","image":"https://agents.paxtechnologyservices.com/assets/og.06bc422518.png","author":{"@type":"Organization","name":"PTS","@id":"https://agents.paxtechnologyservices.com/#org"},"publisher":{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"IT consulting and advisory since 2017, covering cloud, managed services and security, and helping teams adopt AI and web3 safely.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},"inLanguage":"en"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agents.paxtechnologyservices.com/guides/"},{"@type":"ListItem","position":3,"name":"Is --dangerously-skip-permissions safe? Running Claude Code and Codex without prompts","item":"https://agents.paxtechnologyservices.com/articles/dangerously-skip-permissions-safe.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/" aria-label="PTS security notes home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Primary">
+    <a href="/guides/" aria-current="page">Guides</a>
+    <a href="/#check">Self-check</a>
+    <a href="/#about">About</a>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article-nav&amp;utm_campaign=blast-radius-1">Get the free checklist</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="page-hero has-watermark" aria-label="Article header">
+  <div class="brand-watermark brand-watermark-right brand-watermark-page" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap-narrow article-hero">
+    <p class="crumb"><a href="/">PTS security notes</a> / <a href="/guides/">Guides</a></p>
+    <h1>Is --dangerously-skip-permissions safe? Running Claude Code and Codex without prompts</h1>
+    <p class="meta">By PTS · Published 2026-12-03 · Updated 2026-12-03 · Docs checked December 3, 2026</p>
+    <nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#what-claude-code-s-bypass-mode-does">What Claude Code&#x27;s bypass mode does</a></li><li><a href="#what-still-applies-in-bypass-mode">What still applies in bypass mode</a></li><li><a href="#built-in-guardrails-around-the-switch">Built-in guardrails around the switch</a></li><li><a href="#a-middle-path-fewer-prompts-without-bypass">A middle path: fewer prompts without bypass</a></li><li><a href="#what-the-codex-equivalent-does">What the Codex equivalent does</a></li><li><a href="#when-no-prompt-mode-is-reasonable">When no-prompt mode is reasonable</a></li><li><a href="#quick-answer-for-your-setup">Quick answer for your setup</a></li><li><a href="#want-the-checklist">Want the checklist?</a></li></ol></nav>
+  </div>
+  </section>
+  <article class="prose wrap-narrow"><p>Short answer: not on your everyday machine. Both Anthropic and OpenAI say so in their own docs, and the reasons are specific. This guide shows what the "skip all prompts" switches turn off, what still applies, and how to cut the prompt fatigue without handing your whole account to the agent.</p>
+<h2 id="what-claude-code-s-bypass-mode-does">What Claude Code's bypass mode does</h2>
+<p>Claude Code has several permission modes. The most permissive is <code>bypassPermissions</code>. Anthropic's table lists what runs without asking as "Everything" and the best use as "Isolated containers and VMs only" (<a href="https://code.claude.com/docs/en/permission-modes">permission modes</a>).</p>
+<p>You turn it on at launch, with <code>claude --permission-mode bypassPermissions</code> or the older flag <code>--dangerously-skip-permissions</code>. You cannot switch into it from a session that started without it.</p>
+<p>The docs carry a plain warning: <code>bypassPermissions</code> "offers no protection against prompt injection or unintended actions." Prompt injection is when text the agent reads, such as a web page, an issue or a file in a repo you cloned, contains instructions the agent then follows. With prompts off, nothing stops it.</p>
+<h2 id="what-still-applies-in-bypass-mode">What still applies in bypass mode</h2>
+<p>Not everything is switched off. According to the same page:</p>
+<ul><li>Deny rules still block in every mode, including <code>bypassPermissions</code>.</li><li>Allow rules have no effect in this mode, because everything is already allowed.</li><li>Tools matched by an explicit ask rule still prompt.</li><li>Recognized <code>rm</code> and <code>rmdir</code> removals of critical paths still prompt.</li></ul>
+<p>So a deny list in your settings is still worth having, even when you plan to run without prompts. Remember its limits: deny rules cover Claude's built-in tools and some shell commands, not every way a script can read a file. The sandbox is what enforces limits at the operating-system level. More on that in <a href="/articles/stop-ai-agent-reading-env-secrets.html">How to stop your AI coding agent reading .env and secrets</a>.</p>
+<h2 id="built-in-guardrails-around-the-switch">Built-in guardrails around the switch</h2>
+<p>Claude Code adds a few guardrails of its own:</p>
+<ul><li>On Linux and macOS it refuses to start in bypass mode as root or under <code>sudo</code>. That check is skipped inside a recognized sandbox. For autonomous runs in a container, Anthropic points to its dev container setup, which runs Claude Code as a non-root user (<a href="https://code.claude.com/docs/en/devcontainer">dev container docs</a>).</li><li>A repository cannot switch it on for you. If <code>"bypassPermissions"</code> is set as <code>defaultMode</code> in <code>.claude/settings.json</code> or <code>.claude/settings.local.json</code>, it does not take effect and the session starts in Manual mode.</li><li>Administrators can block the mode entirely by setting <code>permissions.disableBypassPermissionsMode</code> to <code>"disable"</code> in managed settings.</li></ul>
+<h2 id="a-middle-path-fewer-prompts-without-bypass">A middle path: fewer prompts without bypass</h2>
+<p>If your real problem is "too many prompts," Anthropic suggests auto mode instead. In auto mode a second model, the classifier, reviews actions in place of you, with background safety checks. The docs say that from Claude Code v2.1.283 it is the starting mode for interactive terminal and VS Code sessions, and earlier versions use it on certain paid plans. Check your version and your own mode with <code>Shift+Tab</code>.</p>
+<p>Other options from the same page:</p>
+<ul><li><code>acceptEdits</code>: file edits and common filesystem commands run without asking, everything else still asks. A good fit when you are reviewing the diff anyway.</li><li><code>plan</code>: the agent explores and proposes, without editing your source.</li><li><code>dontAsk</code>: anything that would prompt is denied, which suits locked-down CI.</li></ul>
+<h2 id="what-the-codex-equivalent-does">What the Codex equivalent does</h2>
+<p>Codex has two separate layers: a sandbox mode (what it can technically do) and an approval policy (when it must ask). That split gives you a useful distinction (<a href="https://developers.openai.com/codex/agent-approvals-security">agent approvals and security</a>).</p>
+<ul><li><code>--ask-for-approval never</code> (or <code>-a never</code>) only stops the questions. It works with every sandbox mode, so <code>--sandbox workspace-write --ask-for-approval never</code> still keeps the OS sandbox on.</li><li><code>--dangerously-bypass-approvals-and-sandbox</code>, alias <code>--yolo</code>, is different. The docs list it as "No sandbox; no approvals (not recommended)." It is the same as <code>--sandbox danger-full-access</code> with no prompts.</li></ul>
+<p>If you want fewer interruptions, change the approval side and keep the sandbox. The docs also describe a granular approval policy, which keeps some prompt categories interactive while rejecting the others, and an Auto-review mode that sends eligible approval requests to a reviewer agent instead of to you.</p>
+<p>One more Codex rule worth knowing: destructive app or MCP tool calls always require approval when the tool advertises a destructive annotation, unless the tool advertises a read annotation.</p>
+<h2 id="when-no-prompt-mode-is-reasonable">When no-prompt mode is reasonable</h2>
+<p>Both vendors point to the same place: an isolated environment. OpenAI notes that inside a container you may need <code>danger-full-access</code> because the Linux sandbox can fail to start under Docker, and then the container is your boundary. It also warns that a malicious project can exfiltrate anything available inside the dev container, including Codex credentials, so use that pattern only with trusted repositories.</p>
+<p>Our checklist for a throwaway environment, based on those warnings:</p>
+<ol><li>Use a container or VM you can delete. Do not use your daily laptop session.</li><li>Put only the project folder in it. Do not mount <code>~/.ssh</code>, <code>~/.aws</code>, <code>~/.kube</code> or your cloud CLI config.</li><li>Give it a narrowly scoped, short-lived token for the one job, never an admin login or production credentials.</li><li>Keep the repo trusted. Do not point a no-prompt agent at code you just cloned from a stranger.</li><li>Limit outbound network access if you can, since that is how data leaves.</li><li>Review the result like any other pull request before it goes near <code>main</code>.</li></ol>
+<h2 id="quick-answer-for-your-setup">Quick answer for your setup</h2>
+<ul><li>Everyday machine: stay in the default or auto mode, keep a deny list, turn the sandbox on.</li><li>Want fewer prompts: try auto mode, <code>acceptEdits</code>, or Codex <code>on-request</code> with <code>workspace-write</code>.</li><li>Unattended or batch work: a disposable container or VM, no production credentials, trusted repo only.</li></ul>
+<p>To see what your agent could reach today, run the <a href="/articles/what-can-your-coding-agent-read.html">15-minute inventory</a>. For the settings themselves, see the <a href="/articles/ai-coding-agent-permissions-audit.html">10-minute permissions audit</a>. If your agent also uses MCP servers, read the <a href="/articles/mcp-server-security-checklist.html">MCP server security checklist</a>.</p>
+<p>Setting names and flags in this article were checked against official Claude Code and Codex docs on December 3, 2026. Tools change fast, so check your version.</p>
+<h2 id="want-the-checklist">Want the checklist?</h2>
+<p>PTS wrote a free 9-page checklist with a worksheet and starter files for Claude Code and Codex: <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article&amp;utm_campaign=blast-radius-5">Agent Blast Radius Checklist on Gumroad</a>.</p></article>
+  <div class="wrap-narrow">
+    <div class="cta-box reveal">
+      <h2>Get the free checklist</h2>
+      <p>A 9-page worksheet plus starter files for Claude Code and Codex. Download it on Gumroad. This site does not collect email.</p>
+      <p><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article-box&amp;utm_campaign=blast-radius-1">Get the free checklist</a></p>
+      <p class="fine">Or <a href="https://gumroad.com/checkout?product=ksqoti&amp;product=frtqgf&amp;wanted=true">get both free guides in one checkout</a>.</p>
+    </div>
+    <h2>Keep reading</h2>
+    <div class="related"><a class="card reveal" href="/articles/codex-config-toml-security-settings.html"><h3>Codex config.toml security settings explained: sandbox_mode, approval_policy and network access</h3><p>A plain-English guide to the Codex settings that control what the agent can touch, when it asks, and whether it can reach the network.</p><span class="more">Read the guide</span></a><a class="card reveal" href="/articles/ai-coding-agent-permissions-audit.html"><h3>A 10-minute AI coding agent permissions audit</h3><p>A short audit of Claude Code permissions, Codex sandbox settings and Cursor ignore files, with official docs to check against.</p><span class="more">Read the guide</span></a><a class="card reveal" href="/articles/stop-ai-agent-reading-env-secrets.html"><h3>How to stop your AI coding agent reading .env and secrets</h3><p>Deny lists, ignore files and sandboxes for Claude Code, Codex and Cursor, including what each control does not block.</p><span class="more">Read the guide</span></a><a class="card reveal" href="/articles/what-can-your-coding-agent-read.html"><h3>What can your coding agent actually read? A 15-minute inventory for Claude Code and Codex</h3><p>Your coding agent inherits your terminal. Here is a 15-minute check of the keys, files and commands it can reach, and how to shrink them.</p><span class="more">Read the guide</span></a></div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/" aria-label="PTS home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">IT consulting and security since 2017</span></p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=blast-radius-1">Free checklist</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Starter repo</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=blast-radius-1">PTS store</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices on X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Privacy Policy</a>
+      <a href="https://paxtechnologyservices.com/terms">Terms and Conditions</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Checklist shortcut">
+  <div class="wrap">
+    <p>Take the inventory with the free checklist.</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article-sticky&amp;utm_campaign=blast-radius-1">Get the free checklist</a>
+  </div>
+</aside>
+<script src="/assets/site.a3812b0fb5.js" defer integrity="sha384-YbyAV7xEEpPdR2qBQRkAnif4/91QUT0y9A/HU+0Wo8P+G7H45kO0LzBPKFSXdSeE" crossorigin="anonymous"></script>
+</body>
+</html>

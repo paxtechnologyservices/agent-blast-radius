@@ -26,13 +26,22 @@ A deny list is a seatbelt, not a wall. The sandbox is what stops a process reach
 - Why this matters: Apiiro found 100,000+ Claude Code `settings.local.json` files in public repos, about 1,100 holding secrets ([Ars Technica, Nov 9, 2026](https://arstechnica.com/ai/2026/11/claude-code-settings-files-expose-thousands-of-secrets-on-github/)).
 - Educational only, not legal advice. Not affiliated with Anthropic, OpenAI or Cursor.
 
+## Guides
+
+Plain-English guides with official-doc links, on the [PTS security notes site](https://agents.paxtechnologyservices.com/guides/?utm_source=github&utm_medium=repo&utm_campaign=readme):
+
+- [What can your coding agent actually read?](https://agents.paxtechnologyservices.com/articles/what-can-your-coding-agent-read.html?utm_source=github&utm_medium=repo) A 15-minute inventory for Claude Code and Codex.
+- [How to stop your AI coding agent reading .env and secrets](https://agents.paxtechnologyservices.com/articles/stop-ai-agent-reading-env-secrets.html?utm_source=github&utm_medium=repo)
+- [A 10-minute AI coding agent permissions audit](https://agents.paxtechnologyservices.com/articles/ai-coding-agent-permissions-audit.html?utm_source=github&utm_medium=repo)
+- [An MCP server security checklist](https://agents.paxtechnologyservices.com/articles/mcp-server-security-checklist.html?utm_source=github&utm_medium=repo)
+- [Is --dangerously-skip-permissions safe?](https://agents.paxtechnologyservices.com/articles/dangerously-skip-permissions-safe.html?utm_source=github&utm_medium=repo)
+- [Codex config.toml security settings explained](https://agents.paxtechnologyservices.com/articles/codex-config-toml-security-settings.html?utm_source=github&utm_medium=repo)
+
 ## More
 
 - Free 9-page checklist with a worksheet: [Agent Blast Radius Checklist](https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=github&utm_medium=repo&utm_campaign=blast-radius-1)
 - Full course, Ship It Safe, launches Dec 15 (affiliation: made by PTS).
-
-README drafted with an AI assistant (Grox) and reviewed by PTS.
-
+- Found something wrong or out of date? Please open an issue. Tools change fast and we recheck against the official docs.
 
 ## Educational site
 

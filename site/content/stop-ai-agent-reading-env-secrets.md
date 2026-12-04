@@ -4,6 +4,7 @@ slug: stop-ai-agent-reading-env-secrets
 date: 2026-12-03
 updated: 2026-12-03
 author: PTS
+related: what-can-your-coding-agent-read,ai-coding-agent-permissions-audit,dangerously-skip-permissions-safe,mcp-server-security-checklist
 description: Deny lists, ignore files and sandboxes for Claude Code, Codex and Cursor, including what each control does not block.
 ---
 

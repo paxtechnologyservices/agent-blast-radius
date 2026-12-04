@@ -4,6 +4,7 @@ slug: what-can-your-coding-agent-read
 date: 2026-12-03
 updated: 2026-12-03
 author: PTS
+related: stop-ai-agent-reading-env-secrets,ai-coding-agent-permissions-audit,dangerously-skip-permissions-safe,mcp-server-security-checklist
 description: Your coding agent inherits your terminal. Here is a 15-minute check of the keys, files and commands it can reach, and how to shrink them.
 ---
 

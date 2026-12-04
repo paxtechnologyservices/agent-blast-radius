@@ -772,6 +772,11 @@ def article_page(post: dict, posts: list[dict]) -> str:
         items = "".join(f'<li><a href="#{hid}">{html.escape(title)}</a></li>' for hid, title in toc)
         toc_html = f'<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol>{items}</ol></nav>'
     others = [p for p in posts if p["slug"] != post["slug"]]
+    wanted = [x.strip() for x in post.get("related", "").split(",") if x.strip()]
+    if wanted:
+        by_slug = {p["slug"]: p for p in others}
+        others = [by_slug[x] for x in wanted if x in by_slug]
+    others = others[:4]
     rel = "".join(
         f'<a class="card reveal" href="{u("articles", p["slug"] + ".html")}"><h3>{html.escape(p["title"])}</h3><p>{html.escape(p["description"])}</p><span class="more">Read the guide</span></a>'
         for p in others
@@ -814,6 +819,7 @@ def article_page(post: dict, posts: list[dict]) -> str:
       <h2>Get the free checklist</h2>
       <p>A 9-page worksheet plus starter files for Claude Code and Codex. Download it on Gumroad. This site does not collect email.</p>
       <p><a class="btn" href="{html.escape(checklist('article-box'), True)}">Get the free checklist</a></p>
+      <p class="fine">Or <a href="{html.escape(BUNDLE_FREE, True)}">get both free guides in one checkout</a>.</p>
     </div>
     <h2>Keep reading</h2>
     <div class="related">{rel}</div>

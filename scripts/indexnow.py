@@ -18,15 +18,13 @@ SITEMAP_PING = "https://www.bing.com/ping?sitemap="
 
 
 def urls() -> list[str]:
-    return [
-        f"{BASE}/",
-        f"{BASE}/guides/",
-        f"{BASE}/articles/what-can-your-coding-agent-read.html",
-        f"{BASE}/articles/stop-ai-agent-reading-env-secrets.html",
-        f"{BASE}/articles/ai-coding-agent-permissions-audit.html",
-        f"{BASE}/articles/mcp-server-security-checklist.html",
-        f"{BASE}/sitemap.xml",
-    ]
+    """Every URL in the built sitemap, so new guides are always submitted."""
+    import re
+    from pathlib import Path
+
+    sm = Path(__file__).resolve().parent.parent / "docs" / "sitemap.xml"
+    found = re.findall(r"<loc>([^<]+)</loc>", sm.read_text(encoding="utf-8"))
+    return found or [f"{BASE}/"]
 
 
 def post(url: str, data: bytes | None = None, content_type: str | None = None) -> tuple[int, str]:

@@ -4,6 +4,7 @@ slug: mcp-server-security-checklist
 date: 2026-12-03
 updated: 2026-12-03
 author: PTS
+related: ai-coding-agent-permissions-audit,codex-config-toml-security-settings,what-can-your-coding-agent-read,dangerously-skip-permissions-safe
 description: A practical checklist for MCP servers in Claude Code, Codex and Cursor, drawn from official MCP and vendor docs, including what a local server can actually touch.
 ---
 
