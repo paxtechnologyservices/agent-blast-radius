@@ -28,6 +28,11 @@ CONTENT = ROOT / "site" / "content"
 BASE = "https://agents.paxtechnologyservices.com"
 API = "https://dev.to/api"
 DEFAULT_TAGS = ["security", "ai", "claude", "devops"]
+TAGS_BY_SLUG = {
+    "mcp-server-security-checklist": ["security", "mcp", "ai", "devops"],
+    "codex-config-toml-security-settings": ["security", "openai", "ai", "devops"],
+    "ai-coding-agent-permissions-audit": ["security", "ai", "claude", "devops"],
+}
 # Guide 5: keep the flag readable in the title without an em dash.
 TITLE_OVERRIDE = {
     "dangerously-skip-permissions-safe": "Is the --dangerously-skip-permissions flag safe?",
@@ -115,9 +120,11 @@ def body_markdown(post: dict) -> str:
     )
     outro = (
         "\n\n---\n\n"
-        "If you want the free script and starter configs, the repo is here: "
-        "https://github.com/paxtechnologyservices/agent-blast-radius . "
-        f"More guides: {BASE}/guides/\n"
+        "The free [AI + Blockchain Map](https://paxtechservices.gumroad.com/l/ai-blockchain-map?utm_source=devto) "
+        "is a starting point for this series. More guides live on the "
+        f"[PTS site]({BASE}/guides/).\n\n"
+        "If you want new notes like this in your inbox, the newsletter is at "
+        "https://paxtechservices.substack.com\n"
     )
     return intro + body + outro
 
@@ -134,7 +141,7 @@ def article_payload(post: dict) -> dict:
             "body_markdown": body_markdown(post),
             "canonical_url": f"{BASE}/articles/{slug}.html",
             "description": post.get("description", ""),
-            "tags": DEFAULT_TAGS,
+            "tags": TAGS_BY_SLUG.get(slug, DEFAULT_TAGS),
             "main_image": COVER,
         }
     }
