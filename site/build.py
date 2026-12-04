@@ -418,6 +418,7 @@ def page(title, desc, path, body, jsonld, *, cta_medium="nav", noindex=False, st
 {verification_metas()}
 {robots}
 {canon_tag}
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="{html.escape(absurl('/feed.xml'), True)}">
 <meta name="theme-color" content="#082B66">
 <meta name="color-scheme" content="dark">
 <meta name="author" content="PTS">
@@ -909,15 +910,33 @@ def write_static() -> None:
 
 def write_meta(posts: list[dict]) -> None:
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {absurl('/sitemap.xml')}\n", encoding="utf-8")
-    urls = [("/", "1.0"), ("/guides/", "0.9")] + [(p["path"], "0.8") for p in posts]
+    newest = max(p["updated"] for p in posts)
+    urls = [("/", "1.0", newest), ("/guides/", "0.9", newest)] + [(p["path"], "0.8", p["updated"]) for p in posts]
     parts = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for path, pri in urls:
+    for path, pri, mod in urls:
         loc = absurl(path if path != "/" else "/")
         parts.append(
-            f"<url><loc>{html.escape(loc)}</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq><priority>{pri}</priority></url>"
+            f"<url><loc>{html.escape(loc)}</loc><lastmod>{mod}</lastmod><changefreq>weekly</changefreq><priority>{pri}</priority></url>"
         )
     parts.append("</urlset>\n")
     (OUT / "sitemap.xml").write_text("".join(parts), encoding="utf-8")
+    entries = "".join(
+        "<entry><title>%s</title><link href=\"%s\"/><id>%s</id><updated>%sT00:00:00Z</updated><published>%sT00:00:00Z</published>"
+        "<author><name>PTS</name></author><summary>%s</summary></entry>"
+        % (html.escape(p["title"]), html.escape(absurl(p["path"]), True), html.escape(absurl(p["path"])), p["updated"], p["date"], html.escape(p["description"]))
+        for p in posts
+    )
+    feed = (
+        '<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom">'
+        "<title>PTS security notes</title><subtitle>Plain-English guides on AI coding agent security</subtitle>"
+        '<link href="%s" rel="self"/><link href="%s"/><id>%s</id><updated>%sT00:00:00Z</updated>%s</feed>\n'
+        % (html.escape(absurl("/feed.xml"), True), html.escape(absurl("/"), True), html.escape(absurl("/")), newest, entries)
+    )
+    (OUT / "feed.xml").write_text(feed, encoding="utf-8")
+    lines = ["# PTS security notes", "", "> Plain-English guides on keeping Claude Code, Codex and Cursor from reaching more than they should. Official docs, named limits, no invented stats. Made by PTS.", "", "## Guides", ""]
+    lines += ["- [%s](%s): %s" % (p["title"], absurl(p["path"]), p["description"]) for p in posts]
+    lines += ["", "## Optional", "", "- [Free checklist and starter files (open source)](%s)" % REPO, ""]
+    (OUT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
     (OUT / "humans.txt").write_text(
         "/* TEAM */\nPTS\nX: https://x.com/paxtechservices\nStore: https://paxtechservices.gumroad.com\n\n"
         "/* SITE */\nStandards: HTML5, CSS3\nComponents: vanilla JS, no third-party scripts\nLanguage: English\n",
