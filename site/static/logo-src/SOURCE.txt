@@ -1,0 +1,12 @@
+PTS logo sources (user-uploaded attachments, not the company-website or X gear).
+
+Primary loose attachment (800x800 avatar, PTS + gold dot on navy):
+  attachments/b5a3ed6b410dfc535758688b84bb996fab83caace786efee7cb113bd36146077.png
+  (identical to 00-store-profile/avatar-800-optional.png in the kit zips)
+
+Horizontal wordmark (900x360) from the same kit zip
+  08e513570268f702f8ed2dd1e23f7aad13e5b9cb0eb3699318871db6e604e8fe.zip
+  00-store-profile/wordmark-on-navy.png and wordmark-on-white.png
+
+Only processing applied: navy/white background knockout to transparency, crop, and resize.
+The mark itself is not redrawn.

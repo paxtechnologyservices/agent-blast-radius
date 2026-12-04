@@ -41,6 +41,7 @@ IMAGES = {
     "ship-it-safe-cover": (960, 540),
     "dont-get-drained-cover": (960, 540),
     "og": (1200, 630),
+    "pts-logo": (1164, 513),
 }
 
 
@@ -155,6 +156,36 @@ def picture_eager(stem: str, alt: str) -> str:
         f'<source type="image/webp" srcset="{html.escape(webp, True)}">'
         f'<img src="{html.escape(png, True)}" width="{w}" height="{h}" alt="{html.escape(alt, True)}" decoding="async" fetchpriority="high">'
         f"</picture>"
+    )
+
+
+
+def brand_logo() -> str:
+    w, h = IMAGES["pts-logo"]
+    webp = bag.url("pts-logo.webp")
+    png = bag.url("pts-logo.png")
+    return (
+        f"<picture>"
+        f'<source type="image/webp" srcset="{html.escape(webp, True)}">'
+        f'<img class="brand-logo" src="{html.escape(png, True)}" width="{w}" height="{h}" alt="PTS" decoding="async">'
+        f"</picture>"
+    )
+
+
+def brand_watermark(side: str = "right", *, eager: bool = False, kind: str = "") -> str:
+    w, h = IMAGES["pts-logo"]
+    webp = bag.url("pts-logo.webp")
+    png = bag.url("pts-logo.png")
+    loading = "" if eager else ' loading="lazy"'
+    pri = ' fetchpriority="low"' if eager else ""
+    extra = f" brand-watermark-{kind}" if kind else ""
+    return (
+        f'<div class="brand-watermark brand-watermark-{side}{extra}" data-parallax="1" aria-hidden="true">'
+        f"<picture>"
+        f'<source type="image/webp" srcset="{html.escape(webp, True)}">'
+        f'<img src="{html.escape(png, True)}" width="{w}" height="{h}" alt="" decoding="async"{loading}{pri}>'
+        f"</picture>"
+        f"</div>"
     )
 
 
@@ -283,6 +314,7 @@ def org_ld() -> dict:
         "@id": absurl("/#org"),
         "name": "PTS",
         "url": absurl("/"),
+        "logo": absurl("/assets/" + bag.names["pts-logo.png"]),
         "description": "IT consulting and advisory since 2017, covering cloud, managed services and security, and helping teams adopt AI and web3 safely.",
         "sameAs": [X_URL, STORE, REPO],
     }
@@ -295,7 +327,7 @@ def nav(current: str, cta_medium: str) -> str:
 
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap bar">
-  <a class="logo" href="{u('/')}" aria-label="PTS security notes home">PTS<span class="dot" aria-hidden="true"></span></a>
+  <a class="logo" href="{u('/')}" aria-label="PTS security notes home">{brand_logo()}</a>
   <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
   <nav class="nav-links" id="site-nav" aria-label="Primary">
     {item(u('guides') + '/', 'Guides', 'guides')}
@@ -309,7 +341,7 @@ def nav(current: str, cta_medium: str) -> str:
 def footer() -> str:
     return f"""<footer class="site"><div class="wrap">
   <div class="row">
-    <p class="mark">PTS<span class="dot" aria-hidden="true"></span><br>
+    <p class="mark"><a class="footer-logo" href="{u('/')}" aria-label="PTS home">{brand_logo()}</a><br>
     <span class="tagline">IT consulting and security since 2017</span></p>
     <nav aria-label="Footer">
       <a href="{u('/')}">Home</a>
@@ -484,8 +516,9 @@ def home(posts: list[dict]) -> str:
     }
     term_attr = html.escape(TERM, quote=True)
     body = f"""<main id="main">
-<section class="hero" aria-label="Introduction">
+<section class="hero has-watermark" aria-label="Introduction">
   <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+  {brand_watermark("left", eager=True, kind="hero")}
   <div class="wrap">
     <div>
       <p class="eyebrow">Free checklist from PTS</p>
@@ -565,7 +598,8 @@ def home(posts: list[dict]) -> str:
   </div>
 </section>
 
-<section class="block block-tight" id="how">
+<section class="block block-tight has-watermark" id="how">
+  {brand_watermark("right", kind="how")}
   <div class="wrap">
     <p class="kicker">How to shrink it</p>
     <h2 class="reveal">Three moves, in order</h2>
@@ -614,7 +648,8 @@ def home(posts: list[dict]) -> str:
   </div>
 </section>
 
-<section class="block band" id="about">
+<section class="block band has-watermark" id="about">
+  {brand_watermark("left", kind="about")}
   <div class="wrap split">
     <div class="reveal">
       <p class="kicker">About PTS</p>
@@ -671,11 +706,14 @@ def guides_page(posts: list[dict]) -> str:
         for p in posts
     )
     body = f"""<main id="main">
+  <section class="page-hero has-watermark" aria-label="Guides">
+  {brand_watermark("right", kind="page")}
   <div class="wrap article-hero guides-hero">
     <p class="crumb"><a href="{u('/')}">PTS security notes</a> / Guides</p>
     <h1>Guides</h1>
     <p class="lede">Plain-English notes on AI coding agent security. Official docs, named limits, no invented stats.</p>
   </div>
+  </section>
   <section class="block block-tight"><div class="wrap"><h2 class="sr-only">All guides</h2><div class="cards">{cards}</div></div></section>
 </main>"""
     crumbs = {
@@ -739,12 +777,15 @@ def article_page(post: dict, posts: list[dict]) -> str:
         ],
     }
     body = f"""<main id="main">
+  <section class="page-hero has-watermark" aria-label="Article header">
+  {brand_watermark("right", kind="page")}
   <div class="wrap-narrow article-hero">
     <p class="crumb"><a href="{u('/')}">PTS security notes</a> / <a href="{u('guides')}/">Guides</a></p>
     <h1>{html.escape(post['title'])}</h1>
     <p class="meta">By {html.escape(post['author'])} · Published {html.escape(post['date'])} · Updated {html.escape(post['updated'])} · Docs checked {CHECKED}</p>
     {toc_html}
   </div>
+  </section>
   <article class="prose wrap-narrow">{body_html}</article>
   <div class="wrap-narrow">
     <div class="cta-box reveal">
