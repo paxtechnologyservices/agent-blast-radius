@@ -11,6 +11,19 @@
 - [How to stop your AI coding agent reading .env and secrets](https://agents.paxtechnologyservices.com/articles/stop-ai-agent-reading-env-secrets.html): Deny lists, ignore files and sandboxes for Claude Code, Codex and Cursor, including what each control does not block.
 - [What can your coding agent actually read? A 15-minute inventory for Claude Code and Codex](https://agents.paxtechnologyservices.com/articles/what-can-your-coding-agent-read.html): Your coding agent inherits your terminal. Here is a 15-minute check of the keys, files and commands it can reach, and how to shrink them.
 
+## AI + blockchain guides (paid PDFs on Gumroad)
+
+- [All nine guides](https://agents.paxtechnologyservices.com/ai-blockchain/): overview page
+- [AI Agents With Wallets](https://paxtechservices.gumroad.com/l/ai-agents-with-wallets): how agents pay with stablecoins and x402, and how to keep the money safe
+- [Agent Identity and Trust Onchain](https://paxtechservices.gumroad.com/l/agent-identity-and-trust): how ERC-8004 lets you check an AI agent before you trust it
+- [Decentralized Compute for AI](https://paxtechservices.gumroad.com/l/decentralized-compute): Akash, Render and io.net in plain English
+- [Data Provenance and Deepfake Defense](https://paxtechservices.gumroad.com/l/data-provenance-deepfake-defense): C2PA Content Credentials and onchain anchoring, explained
+- [Verifiable AI and Zero-Knowledge Proofs](https://paxtechservices.gumroad.com/l/verifiable-ai-zkml): zkML explained without the maths
+- [Oracles Feeding AI Data Onchain](https://paxtechservices.gumroad.com/l/oracles-ai-data-onchain): Chainlink, Flare FTSO and the Flare Data Connector explained
+- [AI for Smart Contract Security and Drainer Detection](https://paxtechservices.gumroad.com/l/ai-smart-contract-security): what AI catches, what it misses
+- [Tokenized Real-World Assets With AI](https://paxtechservices.gumroad.com/l/tokenized-rwa-ai-xrpl): funds and treasuries on the XRP Ledger, explained
+- [Decentralized AI Marketplaces](https://paxtechservices.gumroad.com/l/decentralized-ai-marketplaces): Bittensor and the ASI Alliance explained, with no token talk
+
 ## Optional
 
 - [Free checklist and starter files (open source)](https://github.com/paxtechnologyservices/agent-blast-radius)

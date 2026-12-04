@@ -37,6 +37,20 @@ Plain-English guides with official-doc links, on the [PTS security notes site](h
 - [Is --dangerously-skip-permissions safe?](https://agents.paxtechnologyservices.com/articles/dangerously-skip-permissions-safe.html?utm_source=github&utm_medium=repo)
 - [Codex config.toml security settings explained](https://agents.paxtechnologyservices.com/articles/codex-config-toml-security-settings.html?utm_source=github&utm_medium=repo)
 
+## AI + blockchain guides
+
+Nine plain-English PDF guides on where AI meets blockchain, with real projects, sources and a security checklist in each. $12 each on Gumroad. Educational, not financial advice. Overview: [agents.paxtechnologyservices.com/ai-blockchain](https://agents.paxtechnologyservices.com/ai-blockchain/?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides).
+
+- [AI Agents With Wallets](https://paxtechservices.gumroad.com/l/ai-agents-with-wallets?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+- [Agent Identity and Trust Onchain](https://paxtechservices.gumroad.com/l/agent-identity-and-trust?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+- [Decentralized Compute for AI](https://paxtechservices.gumroad.com/l/decentralized-compute?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+- [Data Provenance and Deepfake Defense](https://paxtechservices.gumroad.com/l/data-provenance-deepfake-defense?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+- [Verifiable AI and Zero-Knowledge Proofs](https://paxtechservices.gumroad.com/l/verifiable-ai-zkml?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+- [Oracles Feeding AI Data Onchain](https://paxtechservices.gumroad.com/l/oracles-ai-data-onchain?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+- [AI for Smart Contract Security and Drainer Detection](https://paxtechservices.gumroad.com/l/ai-smart-contract-security?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+- [Tokenized Real-World Assets With AI](https://paxtechservices.gumroad.com/l/tokenized-rwa-ai-xrpl?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+- [Decentralized AI Marketplaces](https://paxtechservices.gumroad.com/l/decentralized-ai-marketplaces?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+
 ## More
 
 - Free 9-page checklist with a worksheet: [Agent Blast Radius Checklist](https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=github&utm_medium=repo&utm_campaign=blast-radius-1)
