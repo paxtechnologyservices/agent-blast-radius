@@ -102,5 +102,3 @@ Setting names in this article were checked against official Claude Code, Codex a
 ## Want the checklist?
 
 PTS wrote a free 9-page checklist with a worksheet and the starter files: [Agent Blast Radius Checklist on Gumroad](https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&utm_medium=article&utm_campaign=blast-radius-1).
-
-*This article was drafted with an AI assistant (Grox) and reviewed and published under the PTS name. It is educational, not legal advice. Test any change on a non-production project first. PTS is not affiliated with Anthropic, OpenAI or Cursor.*

@@ -71,5 +71,3 @@ Rerun this audit when you add an agent, an MCP server or a cloud account, and on
 ## Get the worksheet
 
 PTS publishes a free [Agent Blast Radius Checklist](https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&utm_medium=article&utm_campaign=blast-radius-1) with a 9-page worksheet and the starter files. Download it on Gumroad. This site has no forms and does not collect email.
-
-*This article was drafted with an AI assistant (Grox) and reviewed and published under the PTS name. It is educational, not legal advice. Test any change on a non-production project first. PTS is not affiliated with Anthropic, OpenAI or Cursor.*

@@ -117,5 +117,3 @@ Skip-all-prompts modes, including bypass-permissions or a full-access sandbox wi
 ## Want the checklist and starter files?
 
 The free [Agent Blast Radius Checklist](https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&utm_medium=article&utm_campaign=blast-radius-1) is a 9-page worksheet plus these starter files. It lives on Gumroad. This site does not collect email.
-
-*This article was drafted with an AI assistant (Grox) and reviewed and published under the PTS name. It is educational, not legal advice. PTS is not affiliated with Anthropic, OpenAI or Cursor.*

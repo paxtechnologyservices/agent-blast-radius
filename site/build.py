@@ -318,9 +318,10 @@ def footer() -> str:
       <a href="{REPO}">Starter repo</a>
       <a href="{html.escape(store('footer'), True)}">PTS store</a>
       <a href="{X_URL}">@paxtechservices on X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Privacy Policy</a>
+      <a href="https://paxtechnologyservices.com/terms">Terms and Conditions</a>
     </nav>
   </div>
-  <p class="fine">Articles are drafted with an AI assistant (Grox) and reviewed by PTS. Educational only, not legal advice. Not affiliated with Anthropic, OpenAI or Cursor. Setting names last checked against official docs on {CHECKED}. Test changes on a non-production project first. This site uses no cookies, trackers or forms.</p>
 </div></footer>"""
 
 
