@@ -39,7 +39,7 @@ Plain-English guides with official-doc links, on the [PTS security notes site](h
 
 ## AI + blockchain guides
 
-Start with the free map, then go deeper with nine plain-English PDF guides on where AI meets blockchain. Each full guide has real projects, sources and a security checklist. $12 each on Gumroad, or start free. Educational, not financial advice. Overview: [agents.paxtechnologyservices.com/ai-blockchain](https://agents.paxtechnologyservices.com/ai-blockchain/?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides).
+Start with the free map, then go deeper with ten plain-English PDF guides on where AI meets blockchain. Each full guide has real projects, sources and a security checklist. $12 each on Gumroad, or get all 10 for $39, or start free. Educational, not financial advice. Overview: [agents.paxtechnologyservices.com/ai-blockchain](https://agents.paxtechnologyservices.com/ai-blockchain/?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides).
 
 - [The AI + Blockchain Map (free)](https://paxtechservices.gumroad.com/l/ai-blockchain-map?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-map): 10 topics in 10 minutes, plus one thing to try for each
 - [AI Agents With Wallets](https://paxtechservices.gumroad.com/l/ai-agents-with-wallets?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
@@ -51,6 +51,8 @@ Start with the free map, then go deeper with nine plain-English PDF guides on wh
 - [AI for Smart Contract Security and Drainer Detection](https://paxtechservices.gumroad.com/l/ai-smart-contract-security?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
 - [Tokenized Real-World Assets With AI](https://paxtechservices.gumroad.com/l/tokenized-rwa-ai-xrpl?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
 - [Decentralized AI Marketplaces](https://paxtechservices.gumroad.com/l/decentralized-ai-marketplaces?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+- [Agent Security When Agents Hold Keys](https://paxtechservices.gumroad.com/l/agent-security-keys-signing?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+- [All 10 guides (bundle, $39)](https://paxtechservices.gumroad.com/l/ai-blockchain-guides-bundle?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
 
 ## More
 
