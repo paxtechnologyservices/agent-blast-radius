@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pts-claude-settings-scan"
+version = "0.2.0"
+description = "Scan Claude Code settings files for risky keys and secret-like values."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "PTS" }]
+keywords = ["claude-code", "security", "settings"]
+
+[project.urls]
+Homepage = "https://github.com/paxtechnologyservices/agent-blast-radius"
+Documentation = "https://agents.paxtechnologyservices.com/tools/"
+Issues = "https://github.com/paxtechnologyservices/agent-blast-radius/issues"
+
+[project.scripts]
+claude-settings-scan = "claude_settings_scan:main"
+
+[tool.setuptools]
+py-modules = ["claude_settings_scan"]

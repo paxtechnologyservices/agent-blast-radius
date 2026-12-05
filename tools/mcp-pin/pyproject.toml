@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pts-mcp-pin"
+version = "0.2.0"
+description = "Pin and diff the tool list an MCP stdio server advertises."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "PTS" }]
+keywords = ["mcp", "security", "lockfile"]
+
+[project.urls]
+Homepage = "https://github.com/paxtechnologyservices/agent-blast-radius"
+Documentation = "https://agents.paxtechnologyservices.com/tools/"
+Issues = "https://github.com/paxtechnologyservices/agent-blast-radius/issues"
+
+[project.scripts]
+mcp-pin = "mcp_pin:main"
+
+[tool.setuptools]
+py-modules = ["mcp_pin"]

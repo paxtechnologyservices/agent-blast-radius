@@ -26,6 +26,19 @@ A deny list is a seatbelt, not a wall. The sandbox is what stops a process reach
 - Why this matters: Apiiro found 100,000+ Claude Code `settings.local.json` files in public repos, about 1,100 holding secrets ([Ars Technica, Nov 9, 2026](https://arstechnica.com/ai/2026/11/claude-code-settings-files-expose-thousands-of-secrets-on-github/)).
 - Educational only, not legal advice. Not affiliated with Anthropic, OpenAI or Cursor.
 
+## Free tools
+
+Small Python 3 CLIs, no extra packages. Details and install notes are in [`tools/README.md`](tools/README.md). In-browser versions, when published, live on the [tools page](https://agents.paxtechnologyservices.com/tools/?utm_source=github&utm_medium=repo&utm_campaign=readme).
+
+- [MCP pin](tools/mcp-pin/README.md): pin an MCP server's tool list and fail if it changes, including new tools.
+- [Bitcoin script type](tools/btc-script-type/README.md): classify a scriptPubKey and say whether a public key is on-chain.
+- [Claude Code settings scan](tools/claude-settings-scan/README.md): check settings files for risky keys and secret-like values, without printing the secrets.
+
+Free guides that go with them:
+
+- [Agent Blast Radius Checklist](https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=github&utm_medium=repo&utm_campaign=free-tools)
+- [Don't Get Drained](https://paxtechservices.gumroad.com/l/dont-get-drained?utm_source=github&utm_medium=repo&utm_campaign=free-tools)
+
 ## Guides
 
 Plain-English guides with official-doc links, on the [PTS security notes site](https://agents.paxtechnologyservices.com/guides/?utm_source=github&utm_medium=repo&utm_campaign=readme):

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pts-btc-script-type"
+version = "0.2.0"
+description = "Classify a Bitcoin scriptPubKey and say whether a public key is on-chain."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "PTS" }]
+keywords = ["bitcoin", "script", "scriptPubKey"]
+
+[project.urls]
+Homepage = "https://github.com/paxtechnologyservices/agent-blast-radius"
+Documentation = "https://agents.paxtechnologyservices.com/tools/"
+Issues = "https://github.com/paxtechnologyservices/agent-blast-radius/issues"
+
+[project.scripts]
+btc-script-type = "btc_script_type:main"
+
+[tool.setuptools]
+py-modules = ["btc_script_type"]
