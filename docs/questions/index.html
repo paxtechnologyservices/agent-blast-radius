@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Questions about AI coding agent security | PTS</title>
+<meta name="description" content="Short answers on Claude Code, Codex, Cursor, MCP servers and wallet keys, with the settings to use and links to the official docs.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/questions/">
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-4q6PA8EhC9UHoQLoPgladcOVuHLPEb/m98A12ID2Hl8=' 'sha256-mlAl+JhvHzin8tEqBYBc7dUT2m5hyFOQdPmbyHJf5eg=' 'sha256-Jp2NXSogm6axOxtHHr9NbUBiZN7jpDBIgaTW/4vwAj0='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Questions about AI coding agent security | PTS">
+<meta property="og:description" content="Short answers on Claude Code, Codex, Cursor, MCP servers and wallet keys, with the settings to use and links to the official docs.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/questions/">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Questions about AI coding agent security | PTS">
+<meta name="twitter:description" content="Short answers on Claude Code, Codex, Cursor, MCP servers and wallet keys, with the settings to use and links to the official docs.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.08cb446b57.css" integrity="sha384-M9Wt7J1UYxgJFCkSyEVxYE0ZlWFfAP5HBcDT4SW75cBhu3EghA70CEcxYDKtrx/O" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Questions about AI coding agent security","url":"https://agents.paxtechnologyservices.com/questions/","isPartOf":{"@id":"https://agents.paxtechnologyservices.com/#website"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Is it safe to let Claude Code run without approvals?","url":"https://agents.paxtechnologyservices.com/questions/is-it-safe-to-let-claude-code-run-without-approvals/"},{"@type":"ListItem","position":2,"name":"Claude Code vs Codex CLI: permission settings compared","url":"https://agents.paxtechnologyservices.com/questions/claude-code-vs-codex-cli-permissions/"},{"@type":"ListItem","position":3,"name":"Is an MCP server safe to install?","url":"https://agents.paxtechnologyservices.com/questions/is-an-mcp-server-safe-to-install/"},{"@type":"ListItem","position":4,"name":"Is Cursor's YOLO mode safe?","url":"https://agents.paxtechnologyservices.com/questions/is-cursor-yolo-mode-safe/"},{"@type":"ListItem","position":5,"name":"Can AI coding agents read my .env file and SSH keys?","url":"https://agents.paxtechnologyservices.com/questions/can-ai-coding-agents-read-my-env-file-and-ssh-keys/"},{"@type":"ListItem","position":6,"name":"Should I give an AI agent my seed phrase or private key?","url":"https://agents.paxtechnologyservices.com/questions/should-i-give-an-ai-agent-my-seed-phrase-or-private-key/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/"},{"@type":"ListItem","position":2,"name":"Questions","item":"https://agents.paxtechnologyservices.com/questions/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/" aria-label="PTS security notes home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Primary">
+    <a href="/guides/">Guides</a>
+    <a href="/tools/">Tools</a>
+    <a href="/questions/" aria-current="page">Questions</a>
+    <a href="/ai-blockchain/">AI + blockchain</a>
+    <a href="/#check">Self-check</a>
+    <a href="/#about">About</a>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=questions-nav&amp;utm_campaign=questions">Get the free checklist</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="page-hero has-watermark" aria-label="Questions">
+  <div class="brand-watermark brand-watermark-right brand-watermark-page" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap article-hero guides-hero q-hero">
+    <p class="crumb"><a href="/">PTS security notes</a> / Questions</p>
+    <h1>Questions about AI coding agent security</h1>
+    <p class="lede">Straight answers about Claude Code, Codex, Cursor, MCP servers and wallet keys. Each one starts with the answer, shows the setting, and links the official docs. New to the terms? Try the <a href="/glossary/">glossary</a>.</p>
+  </div>
+  </section>
+  <section class="block block-tight"><div class="wrap"><h2 class="sr-only">All questions</h2><div class="cards"><a class="card reveal" href="/questions/is-it-safe-to-let-claude-code-run-without-approvals/"><h3>Is it safe to let Claude Code run without approvals?</h3><p>Auto mode cuts prompts with a safety check. Bypass mode skips them all. What each one still blocks, where it is fine to use, and a safer setup.</p><span class="more">Read the answer</span></a><a class="card reveal" href="/questions/claude-code-vs-codex-cli-permissions/"><h3>Claude Code vs Codex CLI: permission settings compared</h3><p>Codex splits sandbox_mode from approval_policy. Claude Code uses permission modes and an optional sandbox. Side-by-side settings, defaults and safer configs for both.</p><span class="more">Read the answer</span></a><a class="card reveal" href="/questions/is-an-mcp-server-safe-to-install/"><h3>Is an MCP server safe to install?</h3><p>A local MCP server runs with your account&#x27;s access. Six checks before you install one, how to catch a changed tool list, and how to run it in a container.</p><span class="more">Read the answer</span></a><a class="card reveal" href="/questions/is-cursor-yolo-mode-safe/"><h3>Is Cursor&#x27;s YOLO mode safe?</h3><p>What people call YOLO mode is Run Everything. What each Cursor run mode allows, why Auto-review is not a security boundary, and how to set it up safely.</p><span class="more">Read the answer</span></a><a class="card reveal" href="/questions/can-ai-coding-agents-read-my-env-file-and-ssh-keys/"><h3>Can AI coding agents read my .env file and SSH keys?</h3><p>Yes, by default. What Claude Code, Codex and Cursor can read, the settings that block it, and a quick test to confirm your deny rules work.</p><span class="more">Read the answer</span></a><a class="card reveal" href="/questions/should-i-give-an-ai-agent-my-seed-phrase-or-private-key/"><h3>Should I give an AI agent my seed phrase or private key?</h3><p>No. Wallet makers say never share a seed phrase or enter it into software. Three safer ways to let an agent work with a wallet, and what to do if you pasted one.</p><span class="more">Read the answer</span></a></div>
+    <div class="cta-box reveal">
+      <h2>Start with the free checklist</h2>
+      <p>Map what your coding agent can reach in 15 minutes, then shrink it. A 9-page worksheet and starter files. This site does not collect email.</p>
+      <p><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=questions-box&amp;utm_campaign=questions">Get the free checklist</a></p>
+      <p class="fine">Protecting a wallet instead? <a href="https://paxtechservices.gumroad.com/l/dont-get-drained?utm_source=site&amp;utm_medium=questions-box-secondary&amp;utm_campaign=questions">Get Don&apos;t Get Drained</a>, also free.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/" aria-label="PTS home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">IT consulting and security since 2017</span></p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/tools/">Free tools</a>
+      <a href="/questions/">Questions</a>
+      <a href="/glossary/">Glossary</a>
+      <a href="/ai-blockchain/">AI + blockchain guides</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=questions">Free checklist</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Starter repo</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=questions">PTS store</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices on X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Privacy Policy</a>
+      <a href="https://paxtechnologyservices.com/terms">Terms and Conditions</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Free guide shortcut">
+  <div class="wrap">
+    <p>Free 9-page checklist and starter files.</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=questions-sticky&amp;utm_campaign=questions">Get the free checklist</a>
+  </div>
+</aside>
+<script src="/assets/site.a3812b0fb5.js" defer integrity="sha384-YbyAV7xEEpPdR2qBQRkAnif4/91QUT0y9A/HU+0Wo8P+G7H45kO0LzBPKFSXdSeE" crossorigin="anonymous"></script>
+
+</body>
+</html>

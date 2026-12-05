@@ -34,6 +34,17 @@
 - [Agent Security When Agents Hold Keys](https://paxtechservices.gumroad.com/l/agent-security-keys-signing): the plain-English playbook for wallets, tokens and signing power
 - [Bundle of all 10](https://paxtechservices.gumroad.com/l/ai-blockchain-guides-bundle): all ten PDFs for $39
 
+## Questions and glossary
+
+- [All questions](https://agents.paxtechnologyservices.com/questions/): short answers on AI coding agent security
+- [Is it safe to let Claude Code run without approvals?](https://agents.paxtechnologyservices.com/questions/is-it-safe-to-let-claude-code-run-without-approvals/): Auto mode cuts prompts with a safety check. Bypass mode skips them all. What each one still blocks, where it is fine to use, and a safer setup.
+- [Claude Code vs Codex CLI: permission settings compared](https://agents.paxtechnologyservices.com/questions/claude-code-vs-codex-cli-permissions/): Codex splits sandbox_mode from approval_policy. Claude Code uses permission modes and an optional sandbox. Side-by-side settings, defaults and safer configs for both.
+- [Is an MCP server safe to install?](https://agents.paxtechnologyservices.com/questions/is-an-mcp-server-safe-to-install/): A local MCP server runs with your account's access. Six checks before you install one, how to catch a changed tool list, and how to run it in a container.
+- [Is Cursor's YOLO mode safe?](https://agents.paxtechnologyservices.com/questions/is-cursor-yolo-mode-safe/): What people call YOLO mode is Run Everything. What each Cursor run mode allows, why Auto-review is not a security boundary, and how to set it up safely.
+- [Can AI coding agents read my .env file and SSH keys?](https://agents.paxtechnologyservices.com/questions/can-ai-coding-agents-read-my-env-file-and-ssh-keys/): Yes, by default. What Claude Code, Codex and Cursor can read, the settings that block it, and a quick test to confirm your deny rules work.
+- [Should I give an AI agent my seed phrase or private key?](https://agents.paxtechnologyservices.com/questions/should-i-give-an-ai-agent-my-seed-phrase-or-private-key/): No. Wallet makers say never share a seed phrase or enter it into software. Three safer ways to let an agent work with a wallet, and what to do if you pasted one.
+- [Glossary](https://agents.paxtechnologyservices.com/glossary/): 31 plain-English definitions with sources
+
 ## Optional
 
 - [Free checklist and starter files (open source)](https://github.com/paxtechnologyservices/agent-blast-radius)

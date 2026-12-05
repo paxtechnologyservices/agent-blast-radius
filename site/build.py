@@ -14,8 +14,11 @@ import json
 import os
 import re
 import shutil
+import sys
 from pathlib import Path
 from urllib.parse import urlparse
+
+import seo_pages
 
 BASE = os.environ.get("BASE_URL", "https://agents.paxtechnologyservices.com").rstrip("/")
 PREFIX = urlparse(BASE).path.rstrip("/") if BASE else ""
@@ -494,6 +497,7 @@ def nav(current: str, cta_medium: str, offer=None) -> str:
   <nav class="nav-links" id="site-nav" aria-label="Primary">
     {item(u('guides') + '/', 'Guides', 'guides')}
     {item(u('tools') + '/', 'Tools', 'tools')}
+    {item(u('questions') + '/', 'Questions', 'questions')}
     {item(u('ai-blockchain') + '/', 'AI + blockchain', 'aib') if AIB_LIVE else ''}
     {item(u('/') + '#check', 'Self-check', 'check')}
     {item(u('/') + '#about', 'About', 'about')}
@@ -511,6 +515,8 @@ def footer() -> str:
       <a href="{u('/')}">Home</a>
       <a href="{u('guides')}/">Guides</a>
       <a href="{u('tools')}/">Free tools</a>
+      <a href="{u('questions')}/">Questions</a>
+      <a href="{u('glossary')}/">Glossary</a>
       {f'<a href="{u("ai-blockchain")}/">AI + blockchain guides</a>' if AIB_LIVE else ''}
       <a href="{html.escape(checklist('footer'), True)}">Free checklist</a>
       <a href="{REPO}">Starter repo</a>
@@ -1484,6 +1490,7 @@ def write_static() -> None:
     css = (STATIC / "css" / "site.css").read_text(encoding="utf-8")
     for name, hashed in font_map.items():
         css = css.replace(f'url("../fonts/{name}")', f'url("{hashed}")')
+    css += seo_pages.css()
     css_min = minify_css(css)
     tmp_css = Path("/tmp/pts-site.css")
     tmp_css.write_text(css_min, encoding="utf-8")
@@ -1516,6 +1523,7 @@ def write_meta(posts: list[dict]) -> None:
         + [(tool_path(t), "0.8", TOOLS_DATE) for t in TOOLS]
         + ([("/ai-blockchain/", "0.9", AIB_DATE)] if AIB_LIVE else [])
         + [(p["path"], "0.8", p["updated"]) for p in posts]
+        + seo_pages.sitemap_urls()
     )
     parts = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, pri, mod in urls:
@@ -1546,6 +1554,8 @@ def write_meta(posts: list[dict]) -> None:
     )
     entries = tool_entries + entries
     newest = max(newest, TOOLS_DATE)
+    entries = seo_pages.feed_entries(sys.modules[__name__]) + entries
+    newest = max(newest, seo_pages.PUBLISHED)
     feed = (
         '<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom">'
         "<title>PTS security notes</title><subtitle>Plain-English guides on AI coding agent security</subtitle>"
@@ -1561,6 +1571,7 @@ def write_meta(posts: list[dict]) -> None:
         lines += ["", "## AI + blockchain guides (Gumroad)", "", "- [The AI + Blockchain Map (free)](%s): 10 topics in 10 minutes, plus one thing to try for each" % MAP, "- [All ten guides](%s): overview page" % absurl("/ai-blockchain/")]
         lines += ["- [%s](%s/l/%s): %s" % (g[1], STORE, g[3], g[2]) for g in AIB]
         lines += ["- [Bundle of all 10](%s/l/%s): all ten PDFs for $39" % (STORE, AIB_BUNDLE)]
+    lines += seo_pages.llms_lines(sys.modules[__name__])
     lines += ["", "## Optional", "", "- [Free checklist and starter files (open source)](%s)" % REPO, ""]
     (OUT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
     (OUT / "humans.txt").write_text(
@@ -1613,6 +1624,7 @@ def main() -> None:
     if AIB_LIVE:
         (OUT / "ai-blockchain").mkdir(exist_ok=True)
         (OUT / "ai-blockchain" / "index.html").write_text(aib_page(), encoding="utf-8")
+    seo_pages.build(sys.modules[__name__], posts)
     (OUT / "404.html").write_text(not_found(), encoding="utf-8")
     write_meta(posts)
     print("built", len(posts), "articles ->", OUT, "BASE=", BASE, "PREFIX=", PREFIX)
