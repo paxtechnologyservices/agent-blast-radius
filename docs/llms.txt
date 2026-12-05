@@ -11,6 +11,13 @@
 - [How to stop your AI coding agent reading .env and secrets](https://agents.paxtechnologyservices.com/articles/stop-ai-agent-reading-env-secrets.html): Deny lists, ignore files and sandboxes for Claude Code, Codex and Cursor, including what each control does not block.
 - [What can your coding agent actually read? A 15-minute inventory for Claude Code and Codex](https://agents.paxtechnologyservices.com/articles/what-can-your-coding-agent-read.html): Your coding agent inherits your terminal. Here is a 15-minute check of the keys, files and commands it can reach, and how to shrink them.
 
+## Free tools (run in the browser, nothing uploaded)
+
+- [All free tools](https://agents.paxtechnologyservices.com/tools/)
+- [MCP tool-list diff checker](https://agents.paxtechnologyservices.com/tools/mcp-tool-diff/): Paste two tools/list results. See what is new, removed or changed, down to a flipped readOnlyHint.
+- [Claude Code settings scanner](https://agents.paxtechnologyservices.com/tools/claude-code-settings-scanner/): Paste settings.json or settings.local.json. Flags wide allow rules, saved secrets and missing guardrails.
+- [Bitcoin script-type checker](https://agents.paxtechnologyservices.com/tools/bitcoin-script-type-checker/): Paste a scriptPubKey or an address. See the output type and whether a public key is on-chain.
+
 ## AI + blockchain guides (Gumroad)
 
 - [The AI + Blockchain Map (free)](https://paxtechservices.gumroad.com/l/ai-blockchain-map): 10 topics in 10 minutes, plus one thing to try for each

@@ -32,7 +32,7 @@
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/site.de174807a0.css" integrity="sha384-Uj8fZZslV7txYiUjo4VTd7MneCv3wjo/8cJ+1dpjfl1ZkpvpDru4itfeJkq77JkR" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/site.ffd51f5030.css" integrity="sha384-2O2jT/3uiENzIo6YSealx4WS0p8/s8ezXwoif8NnNo0Aj5YImTCTUsC7ifBOyvdP" crossorigin="anonymous">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"IT consulting and advisory since 2017, covering cloud, managed services and security, and helping teams adopt AI and web3 safely.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},{"@type":"WebSite","@id":"https://agents.paxtechnologyservices.com/#website","name":"PTS security notes","url":"https://agents.paxtechnologyservices.com/","description":"Plain-English guides for people building with AI coding agents.","publisher":{"@id":"https://agents.paxtechnologyservices.com/#org"}},{"@type":"WebPage","@id":"https://agents.paxtechnologyservices.com/#home","url":"https://agents.paxtechnologyservices.com/","name":"See what your coding agent can reach","isPartOf":{"@id":"https://agents.paxtechnologyservices.com/#website"}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is an agent blast radius?","acceptedAnswer":{"@type":"Answer","text":"It is everything your coding agent can reach because it inherits your user account and terminal: files, environment variables, cloud logins, MCP servers and the commands it can run."}},{"@type":"Question","name":"Does a deny list stop every leak?","acceptedAnswer":{"@type":"Answer","text":"No. Official Claude Code docs say deny rules are not a complete block. Cursor ignore files do not block the terminal or MCP tools. Use a sandbox as well, and keep skip-all-prompts modes off on any machine that holds real keys."}},{"@type":"Question","name":"Do I have to give you my email on this site?","acceptedAnswer":{"@type":"Answer","text":"No. This site has no forms, cookies or trackers. The free checklist is on Gumroad, which handles the download."}},{"@type":"Question","name":"Is this affiliated with Anthropic, OpenAI or Cursor?","acceptedAnswer":{"@type":"Answer","text":"No. PTS publishes independent security notes. We link official docs so you can check setting names yourself."}},{"@type":"Question","name":"What is Ship It Safe?","acceptedAnswer":{"@type":"Answer","text":"A course from PTS that launches December 15. The free checklist is the first step, and the place to start if you want to hear when the course is live."}},{"@type":"Question","name":"Will the starter files work on my machine?","acceptedAnswer":{"@type":"Answer","text":"They are small templates and a bash inventory script. Read them first, then test on a non-production project. Check the vendor docs for your tool version."}}]}</script>
 </head>
 <body>
@@ -42,6 +42,7 @@
   <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
   <nav class="nav-links" id="site-nav" aria-label="Primary">
     <a href="/guides/">Guides</a>
+    <a href="/tools/">Tools</a>
     <a href="/ai-blockchain/">AI + blockchain</a>
     <a href="/#check">Self-check</a>
     <a href="/#about">About</a>
@@ -243,6 +244,29 @@ found: .cursor/mcp.json
   </div>
 </section>
 
+<section class="block band" id="tools">
+  <div class="wrap">
+    <p class="kicker">Free tools</p>
+    <h2 class="reveal">Check it here, in your browser</h2>
+    <p class="lede reveal">Three small checkers. Nothing you paste is uploaded. <a class="nowrap" href="/tools/">See all tools</a>.</p>
+    <div class="cards"><a class="card reveal" href="/tools/mcp-tool-diff/">
+        <p class="kicker">Free tool</p>
+        <h3>MCP tool-list diff checker</h3>
+        <p>Paste two tools/list results. See what is new, removed or changed, down to a flipped readOnlyHint.</p>
+        <span class="more">Open the tool</span>
+        </a><a class="card reveal" href="/tools/claude-code-settings-scanner/">
+        <p class="kicker">Free tool</p>
+        <h3>Claude Code settings scanner</h3>
+        <p>Paste settings.json or settings.local.json. Flags wide allow rules, saved secrets and missing guardrails.</p>
+        <span class="more">Open the tool</span>
+        </a><a class="card reveal" href="/tools/bitcoin-script-type-checker/">
+        <p class="kicker">Free tool</p>
+        <h3>Bitcoin script-type checker</h3>
+        <p>Paste a scriptPubKey or an address. See the output type and whether a public key is on-chain.</p>
+        <span class="more">Open the tool</span>
+        </a></div>
+  </div>
+</section>
 <section class="block" id="ai-blockchain">
   <div class="wrap">
     <p class="kicker">New: AI + blockchain</p>
@@ -320,6 +344,7 @@ found: .cursor/mcp.json
     <nav aria-label="Footer">
       <a href="/">Home</a>
       <a href="/guides/">Guides</a>
+      <a href="/tools/">Free tools</a>
       <a href="/ai-blockchain/">AI + blockchain guides</a>
       <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=blast-radius-1">Free checklist</a>
       <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Starter repo</a>
@@ -330,12 +355,13 @@ found: .cursor/mcp.json
     </nav>
   </div>
 </div></footer>
-<aside class="sticky-cta" id="sticky-cta" aria-label="Checklist shortcut">
+<aside class="sticky-cta" id="sticky-cta" aria-label="Free guide shortcut">
   <div class="wrap">
     <p>Free 9-page checklist, worksheet and starter files.</p>
     <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=home-sticky&amp;utm_campaign=blast-radius-1">Get the free checklist</a>
   </div>
 </aside>
 <script src="/assets/site.a3812b0fb5.js" defer integrity="sha384-YbyAV7xEEpPdR2qBQRkAnif4/91QUT0y9A/HU+0Wo8P+G7H45kO0LzBPKFSXdSeE" crossorigin="anonymous"></script>
+
 </body>
 </html>

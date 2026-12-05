@@ -50,3 +50,15 @@ make axe
 Do not add `.github/workflows`. Do not commit secrets, coupons, backups or private PDFs.
 
 The builder writes `.nojekyll` so GitHub Pages (Jekyll) does not skip `.well-known/security.txt`.
+
+## Free tools
+
+`/tools/` holds three in-browser tools: the MCP tool-list diff checker, the Claude Code settings scanner and the Bitcoin script-type checker. They are plain vanilla JS in `site/static/js/tools/`, copied into `docs/assets` with a content hash and SRI by the builder (they are not minified, because the simple minifier is not safe for regex-heavy code). Nothing is uploaded: the page CSP sets `connect-src 'none'`.
+
+The logic in each file is exposed on `globalThis` (`PTSMcpDiff`, `PTSSettingsScan`, `PTSBtcScript`) and tested without a browser:
+
+```bash
+npm run test:tools
+```
+
+The MCP and Bitcoin tests cross-check the JS against `tools/mcp_pin.py` and `tools/classify_spk.py` when `python3` is available. To add a tool, add an entry to `TOOLS` and the copy in `TOOL_UI` and `TOOL_COPY` in `site/build.py`.

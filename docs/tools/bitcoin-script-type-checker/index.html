@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bitcoin script-type checker | PTS</title>
+<meta name="description" content="Free Bitcoin script-type checker. Paste a scriptPubKey hex or an address to see if it is P2PK, P2PKH, P2SH, P2WPKH, P2WSH or P2TR and whether the public key is exposed. Runs in your browser.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/tools/bitcoin-script-type-checker/">
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-n0EQEXV9mc6JoHQLTvirNlfzWdEtoLeRAiH0WAQM6RQ=' 'sha256-GMlb0Ce4NtM25ux4qgz8RkQVV6+WwAtR8JH8T+fua+8='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Bitcoin script-type checker | PTS">
+<meta property="og:description" content="Free Bitcoin script-type checker. Paste a scriptPubKey hex or an address to see if it is P2PK, P2PKH, P2SH, P2WPKH, P2WSH or P2TR and whether the public key is exposed. Runs in your browser.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/tools/bitcoin-script-type-checker/">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Bitcoin script-type checker | PTS">
+<meta name="twitter:description" content="Free Bitcoin script-type checker. Paste a scriptPubKey hex or an address to see if it is P2PK, P2PKH, P2SH, P2WPKH, P2WSH or P2TR and whether the public key is exposed. Runs in your browser.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.ffd51f5030.css" integrity="sha384-2O2jT/3uiENzIo6YSealx4WS0p8/s8ezXwoif8NnNo0Aj5YImTCTUsC7ifBOyvdP" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","SoftwareApplication"],"@id":"https://agents.paxtechnologyservices.com/tools/bitcoin-script-type-checker/#app","name":"Bitcoin script-type checker","url":"https://agents.paxtechnologyservices.com/tools/bitcoin-script-type-checker/","description":"Free Bitcoin script-type checker. Paste a scriptPubKey hex or an address to see if it is P2PK, P2PKH, P2SH, P2WPKH, P2WSH or P2TR and whether the public key is exposed. Runs in your browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","author":{"@type":"Organization","name":"PTS","@id":"https://agents.paxtechnologyservices.com/#org"},"publisher":{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"IT consulting and advisory since 2017, covering cloud, managed services and security, and helping teams adopt AI and web3 safely.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},"isPartOf":{"@id":"https://agents.paxtechnologyservices.com/#website"},"datePublished":"2026-12-05","dateModified":"2026-12-05"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://agents.paxtechnologyservices.com/tools/"},{"@type":"ListItem","position":3,"name":"Bitcoin script-type checker","item":"https://agents.paxtechnologyservices.com/tools/bitcoin-script-type-checker/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/" aria-label="PTS security notes home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Primary">
+    <a href="/guides/">Guides</a>
+    <a href="/tools/" aria-current="page">Tools</a>
+    <a href="/ai-blockchain/">AI + blockchain</a>
+    <a href="/#check">Self-check</a>
+    <a href="/#about">About</a>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/dont-get-drained?utm_source=site&amp;utm_medium=tool-nav&amp;utm_campaign=tool-bitcoin-script">Get Don&#x27;t Get Drained, free</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="page-hero has-watermark" aria-label="Tool header">
+  <div class="brand-watermark brand-watermark-right brand-watermark-page" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap article-hero guides-hero">
+    <p class="crumb"><a href="/">PTS security notes</a> / <a href="/tools/">Free tools</a> / Bitcoin script-type checker</p>
+    <h1>Bitcoin script-type checker</h1>
+    <p class="lede">Every Bitcoin output is locked by a script. Paste a scriptPubKey or an address and see the output type, and whether a public key is sitting on-chain or stays hidden until the coins are spent.</p>
+  </div>
+  </section>
+  <section class="block block-tight"><div class="wrap">
+    <h2 class="sr-only">The tool</h2>
+    <div class="tool-privacy"><p><strong>Runs in your browser. Nothing is uploaded.</strong> What you paste stays on this page. It is not sent, stored or logged. The page's Content-Security-Policy blocks network requests from scripts, and you can confirm that in view source.</p></div><noscript><p class="tool-noscript">This tool needs JavaScript. It never contacts a server, so turning scripts on for this page is safe.</p></noscript>
+    <div class="tool-shell">
+  <div class="tool-field">
+    <label class="tool-label" for="btc-input">scriptPubKey (hex) or a Bitcoin address</label>
+    <p class="tool-hint" id="btc-hint">Never paste a private key or seed words. This tool refuses them, but no website needs them. Press Ctrl+Enter to check.</p>
+    <textarea id="btc-input" class="tool-input tool-input-short" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="btc-hint" placeholder="76a91462e907b15cbf27d5425399ebf6f0fb50ebb88f1888ac"></textarea>
+  </div>
+  <div class="tool-actions">
+    <button type="button" class="tool-btn" id="btc-run">Check</button>
+    <button type="button" class="tool-btn tool-btn-quiet" id="btc-clear">Clear</button>
+  </div>
+  <p class="tool-hint" id="btc-examples-label">Try an example:</p>
+  <div class="tool-examples" id="btc-examples" role="group" aria-labelledby="btc-examples-label"></div>
+  <div id="btc-result" class="tool-result" aria-live="polite"></div>
+</div>
+  </div></section>
+  <article class="prose wrap-narrow">
+    <h2 id="how-to-use">How to use it</h2>
+    <ol><li>Get a scriptPubKey in hex, for example from <code>bitcoin-cli getrawtransaction &lt;txid&gt; 1</code> (the <code>scriptPubKey.hex</code> of an output) or a block explorer's raw view. Or use a plain address.</li><li>Paste it into the box and press <strong>Check</strong>.</li><li>Read the type, the exposure line and the note under it. An address is first turned back into its script.</li></ol>
+    <p>Reads P2PK, P2PKH, P2SH, P2WPKH, P2WSH and P2TR, plus bare multisig and OP_RETURN. Base58 and bech32 or bech32m addresses are checksum-checked on mainnet and testnet.</p>
+    <h2 id="what-it-checks">What the types mean</h2>
+    <ul><li>P2PK and bare multisig show a public key in the output from the start.</li><li>P2TR (taproot) puts a 32-byte output key in the output from the start.</li><li>P2PKH and P2WPKH hold only a hash of the key until the first spend. P2SH and P2WSH hold a hash of a script.</li><li>Shapes follow the templates matched by Solver() in Bitcoin Core (<code>src/script/solver.cpp</code>). The classifier is a port of <a href="https://github.com/paxtechnologyservices/agent-blast-radius/blob/main/tools/classify_spk.py"><code>classify_spk.py</code></a>, tested on the same vectors and cross-checked against the Python version.</li></ul>
+    <h2 id="limits">Honest limits</h2>
+    <ul><li>It reads the script only. It cannot see the chain, so it cannot tell whether an address has already spent. A reused address can have its key public already.</li><li>It matches standard script shapes. It does not run or fully validate scripts, and anything unusual shows as nonstandard.</li><li>It says nothing about balances, ownership or what you should do with coins.</li><li>Whether quantum computers will matter, and when, is an open question. This tool only shows which outputs show a key today.</li><li>Educational only. Not financial advice.</li></ul>
+    <h2 id="read-more">Read more</h2>
+    <ul><li><a href="https://dev.to/paxtechnologyservices/is-bitcoin-freezing-satoshis-coins-what-the-draft-bips-say-down-to-the-script-level-5c41">Is Bitcoin freezing Satoshi&#x27;s coins? What the draft BIPs say, down to the script level</a></li><li><a href="https://github.com/paxtechnologyservices/agent-blast-radius/blob/main/tools/btc-script-type/README.md">Prefer a terminal? The btc-script-type command line tool</a></li></ul>
+  </article>
+  <div class="wrap-narrow">
+    <div class="cta-box reveal">
+      <h2>Protect the wallet, not just understand the script</h2>
+      <p>Fake wallet-upgrade notices and drainer links reach real wallets today. Don&#x27;t Get Drained is a free PTS guide to spotting them before you sign anything.</p>
+      <p><a class="btn" href="https://paxtechservices.gumroad.com/l/dont-get-drained?utm_source=site&amp;utm_medium=tool-cta&amp;utm_campaign=tool-bitcoin-script">Get Don&#x27;t Get Drained, free</a></p>
+      <p class="fine">Free on Gumroad. This site has no forms, cookies or trackers. Prefer a weekly note? <a href="https://paxtechservices.substack.com">Read the PTS newsletter on Substack</a>.</p>
+    </div>
+    <h2>More free tools</h2>
+    <div class="tool-more"><a class="btn btn-ghost" href="/tools/mcp-tool-diff/">MCP tool-list diff checker</a><a class="btn btn-ghost" href="/tools/claude-code-settings-scanner/">Claude Code settings scanner</a></div>
+    <p class="fine">Tool checked December 5, 2026. Educational, not financial or legal advice.</p>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/" aria-label="PTS home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">IT consulting and security since 2017</span></p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/tools/">Free tools</a>
+      <a href="/ai-blockchain/">AI + blockchain guides</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=blast-radius-1">Free checklist</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Starter repo</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=blast-radius-1">PTS store</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices on X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Privacy Policy</a>
+      <a href="https://paxtechnologyservices.com/terms">Terms and Conditions</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Free guide shortcut">
+  <div class="wrap">
+    <p>Free guide to wallet and scam-link safety.</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/dont-get-drained?utm_source=site&amp;utm_medium=tool-nav&amp;utm_campaign=tool-bitcoin-script">Get Don&#x27;t Get Drained, free</a>
+  </div>
+</aside>
+<script src="/assets/site.a3812b0fb5.js" defer integrity="sha384-YbyAV7xEEpPdR2qBQRkAnif4/91QUT0y9A/HU+0Wo8P+G7H45kO0LzBPKFSXdSeE" crossorigin="anonymous"></script>
+<script src="/assets/btc-script.a891c72956.js" defer integrity="sha384-JnTH9XNMuOOoFpF1hZKC8bTr1F4eFCT2N748AnU6I1dWu20mmkqqGC3H+pBIzoAF" crossorigin="anonymous"></script>
+</body>
+</html>

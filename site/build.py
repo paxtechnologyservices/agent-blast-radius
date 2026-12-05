@@ -115,6 +115,62 @@ def bundle_url(medium: str) -> str:
     return aib_url(AIB_BUNDLE, medium)
 
 
+# Free in-browser tools (100% client-side JS, nothing uploaded).
+TOOLS_DATE = "2026-12-05"
+TOOLS_CHECKED = "December 5, 2026"
+SUBSTACK = "https://paxtechservices.substack.com"
+CC_DOCS = "https://code.claude.com/docs/en"
+TOOLS = [
+    {
+        "slug": "mcp-tool-diff",
+        "name": "MCP tool-list diff checker",
+        "campaign": "tool-mcp-diff",
+        "js": "mcp-diff.js",
+        "blurb": "Paste two tools/list results. See what is new, removed or changed, down to a flipped readOnlyHint.",
+        "desc": "Free MCP tool-list diff checker. Paste two tools/list results or a lockfile and see new, removed and changed tools, including annotations like readOnlyHint. Runs in your browser.",
+        "offer": "checklist",
+    },
+    {
+        "slug": "claude-code-settings-scanner",
+        "name": "Claude Code settings scanner",
+        "campaign": "tool-settings-scanner",
+        "js": "settings-scan.js",
+        "blurb": "Paste settings.json or settings.local.json. Flags wide allow rules, saved secrets and missing guardrails.",
+        "desc": "Free Claude Code settings scanner. Paste settings.json or settings.local.json to flag risky allow rules, secrets, and missing deny rules, with safer rules to add. Runs in your browser.",
+        "offer": "checklist",
+    },
+    {
+        "slug": "bitcoin-script-type-checker",
+        "name": "Bitcoin script-type checker",
+        "campaign": "tool-bitcoin-script",
+        "js": "btc-script.js",
+        "blurb": "Paste a scriptPubKey or an address. See the output type and whether a public key is on-chain.",
+        "desc": "Free Bitcoin script-type checker. Paste a scriptPubKey hex or an address to see if it is P2PK, P2PKH, P2SH, P2WPKH, P2WSH or P2TR and whether the public key is exposed. Runs in your browser.",
+        "offer": "dgd",
+    },
+]
+
+
+def tool_path(t) -> str:
+    return f"/tools/{t['slug']}/"
+
+
+def tool_href(t) -> str:
+    return u("tools", t["slug"]) + "/"
+
+
+def tool_offer_url(t, medium: str = "tool-page") -> str:
+    base = DGD if t["offer"] == "dgd" else CHECKLIST
+    return f"{base}?utm_source=site&utm_medium={medium}&utm_campaign={t['campaign']}"
+
+
+def tool_offer(t, medium: str):
+    """(url, button label, sticky blurb) for the free item matched to this tool."""
+    if t["offer"] == "dgd":
+        return (tool_offer_url(t, medium), "Get Don't Get Drained, free", "Free guide to wallet and scam-link safety.")
+    return (tool_offer_url(t, medium), "Get the free checklist", "Free 9-page checklist and starter files.")
+
+
 # File stems that have both png and webp (plus dimensions for width/height)
 # One link, two free products (Gumroad multi-product checkout, Dec 1 2026). Unique permalinks: checklist ksqoti, Don't Get Drained frtqgf.
 BUNDLE_FREE = "https://gumroad.com/checkout?product=ksqoti&product=frtqgf&wanted=true"
@@ -425,7 +481,8 @@ def org_ld() -> dict:
     }
 
 
-def nav(current: str, cta_medium: str) -> str:
+def nav(current: str, cta_medium: str, offer=None) -> str:
+    cta_url, cta_label = (offer[0], offer[1]) if offer else (checklist(cta_medium), "Get the free checklist")
     def item(href, label, key):
         aria = ' aria-current="page"' if current == key else ""
         return f'<a href="{href}"{aria}>{label}</a>'
@@ -436,10 +493,11 @@ def nav(current: str, cta_medium: str) -> str:
   <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
   <nav class="nav-links" id="site-nav" aria-label="Primary">
     {item(u('guides') + '/', 'Guides', 'guides')}
+    {item(u('tools') + '/', 'Tools', 'tools')}
     {item(u('ai-blockchain') + '/', 'AI + blockchain', 'aib') if AIB_LIVE else ''}
     {item(u('/') + '#check', 'Self-check', 'check')}
     {item(u('/') + '#about', 'About', 'about')}
-    <a class="btn" href="{html.escape(checklist(cta_medium), True)}">Get the free checklist</a>
+    <a class="btn" href="{html.escape(cta_url, True)}">{html.escape(cta_label)}</a>
   </nav>
 </div></header>"""
 
@@ -452,6 +510,7 @@ def footer() -> str:
     <nav aria-label="Footer">
       <a href="{u('/')}">Home</a>
       <a href="{u('guides')}/">Guides</a>
+      <a href="{u('tools')}/">Free tools</a>
       {f'<a href="{u("ai-blockchain")}/">AI + blockchain guides</a>' if AIB_LIVE else ''}
       <a href="{html.escape(checklist('footer'), True)}">Free checklist</a>
       <a href="{REPO}">Starter repo</a>
@@ -464,16 +523,17 @@ def footer() -> str:
 </div></footer>"""
 
 
-def sticky(medium: str, blurb: str) -> str:
-    return f"""<aside class="sticky-cta" id="sticky-cta" aria-label="Checklist shortcut">
+def sticky(medium: str, blurb: str, offer=None) -> str:
+    url, label = (offer[0], offer[1]) if offer else (checklist(medium), "Get the free checklist")
+    return f"""<aside class="sticky-cta" id="sticky-cta" aria-label="Free guide shortcut">
   <div class="wrap">
     <p>{blurb}</p>
-    <a class="btn" href="{html.escape(checklist(medium), True)}">Get the free checklist</a>
+    <a class="btn" href="{html.escape(url, True)}">{html.escape(label)}</a>
   </div>
 </aside>"""
 
 
-def page(title, desc, path, body, jsonld, *, cta_medium="nav", noindex=False, sticky_medium="sticky", sticky_blurb="Free 9-page checklist and starter files.", current=""):
+def page(title, desc, path, body, jsonld, *, cta_medium="nav", noindex=False, sticky_medium="sticky", sticky_blurb="Free 9-page checklist and starter files.", current="", offer=None, extra_js=()):
     canon = absurl(path if path != "/" else "/")
     og = absurl("/assets/" + bag.names["og.png"])
     robots = '<meta name="robots" content="noindex">' if noindex else ""
@@ -495,6 +555,9 @@ def page(title, desc, path, body, jsonld, *, cta_medium="nav", noindex=False, st
     ).format(shas=" ".join("'%s'" % h for h in hashes))
     css = bag.url("site.css")
     js = bag.url("site.js")
+    extra_scripts = "\n".join(
+        f'<script src="{html.escape(bag.url(name), True)}" defer {bag.sri_attr(name)}></script>' for name in extra_js
+    )
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -533,11 +596,12 @@ def page(title, desc, path, body, jsonld, *, cta_medium="nav", noindex=False, st
 {''.join(blocks)}
 </head>
 <body>
-{nav(current, cta_medium)}
+{nav(current, cta_medium, offer)}
 {body}
 {footer()}
-{sticky(sticky_medium, sticky_blurb)}
+{sticky(sticky_medium, sticky_blurb, offer)}
 <script src="{html.escape(js, True)}" defer {bag.sri_attr('site.js')}></script>
+{extra_scripts}
 </body>
 </html>
 """
@@ -757,6 +821,7 @@ def home(posts: list[dict]) -> str:
   </div>
 </section>
 
+{tools_teaser('home')}
 {aib_teaser('home') if AIB_LIVE else ''}
 <section class="block band has-watermark" id="about">
   {brand_watermark("left", kind="about")}
@@ -984,7 +1049,7 @@ def aib_page() -> str:
   </div>
   </section>
   <section class="block block-tight"><div class="wrap">
-    <div class="cards" style="margin-bottom:2rem">
+    <div class="cards cards-spaced">
       <a class="card aib-card reveal" href="{html.escape(map_url('aib-page'), True)}">
         {picture('aib-map', 'Cover of The AI + Blockchain Map, a free PTS starter guide.')}
         <p class="kicker">Free starter · pay what you want</p>
@@ -1033,6 +1098,342 @@ def aib_page() -> str:
         sticky_medium="aib-sticky",
         current="aib",
     )
+
+
+PRIVACY = (
+    '<div class="tool-privacy"><p><strong>Runs in your browser. Nothing is uploaded.</strong> '
+    "What you paste stays on this page. It is not sent, stored or logged. "
+    "The page's Content-Security-Policy blocks network requests from scripts, and you can confirm that in view source.</p></div>"
+    '<noscript><p class="tool-noscript">This tool needs JavaScript. It never contacts a server, so turning scripts on for this page is safe.</p></noscript>'
+)
+
+DEVTO_MCP = "https://dev.to/paxtechnologyservices/you-approved-that-mcp-tool-how-would-you-know-if-it-changed-33ec"
+DEVTO_APPROVALS = "https://dev.to/paxtechnologyservices/your-claude-code-approvals-can-hold-your-api-keys-check-your-repo-today-4g47"
+DEVTO_BTC = "https://dev.to/paxtechnologyservices/is-bitcoin-freezing-satoshis-coins-what-the-draft-bips-say-down-to-the-script-level-5c41"
+REPO_BLOB = REPO + "/blob/main/"
+
+TOOL_UI = {
+    "mcp-tool-diff": """
+<div class="tool-shell">
+  <div class="tool-grid">
+    <div class="tool-field">
+      <label class="tool-label" for="mcp-before">Before: the list you approved</label>
+      <p class="tool-hint" id="mcp-before-hint">A lockfile from mcp_pin.py, or a tools/list result.</p>
+      <textarea id="mcp-before" class="tool-input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="mcp-before-hint" placeholder='{"tools": [ ... ]}'></textarea>
+    </div>
+    <div class="tool-field">
+      <label class="tool-label" for="mcp-after">After: the list you have now</label>
+      <p class="tool-hint" id="mcp-after-hint">The same server, listed again today.</p>
+      <textarea id="mcp-after" class="tool-input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="mcp-after-hint" placeholder='{"tools": [ ... ]}'></textarea>
+    </div>
+  </div>
+  <div class="tool-actions">
+    <button type="button" class="tool-btn" id="mcp-run">Compare</button>
+    <button type="button" class="tool-btn tool-btn-quiet" id="mcp-example">Load an example</button>
+    <button type="button" class="tool-btn tool-btn-quiet" id="mcp-swap">Swap sides</button>
+    <button type="button" class="tool-btn tool-btn-quiet" id="mcp-clear">Clear</button>
+  </div>
+  <div id="mcp-result" class="tool-result" aria-live="polite"></div>
+</div>""",
+    "claude-code-settings-scanner": """
+<div class="tool-shell">
+  <div class="tool-field">
+    <label class="tool-label" for="scan-input">Paste your settings file</label>
+    <p class="tool-hint" id="scan-hint">The contents of .claude/settings.json, .claude/settings.local.json or ~/.claude/settings.json. Plain JSON only.</p>
+    <textarea id="scan-input" class="tool-input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="scan-hint" placeholder='{"permissions": {"allow": [ ... ]}}'></textarea>
+  </div>
+  <div class="tool-actions">
+    <button type="button" class="tool-btn" id="scan-run">Scan</button>
+    <button type="button" class="tool-btn tool-btn-quiet" id="scan-example">Load an example</button>
+    <button type="button" class="tool-btn tool-btn-quiet" id="scan-clear">Clear</button>
+  </div>
+  <div id="scan-result" class="tool-result" aria-live="polite"></div>
+</div>""",
+    "bitcoin-script-type-checker": """
+<div class="tool-shell">
+  <div class="tool-field">
+    <label class="tool-label" for="btc-input">scriptPubKey (hex) or a Bitcoin address</label>
+    <p class="tool-hint" id="btc-hint">Never paste a private key or seed words. This tool refuses them, but no website needs them. Press Ctrl+Enter to check.</p>
+    <textarea id="btc-input" class="tool-input tool-input-short" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="btc-hint" placeholder="76a91462e907b15cbf27d5425399ebf6f0fb50ebb88f1888ac"></textarea>
+  </div>
+  <div class="tool-actions">
+    <button type="button" class="tool-btn" id="btc-run">Check</button>
+    <button type="button" class="tool-btn tool-btn-quiet" id="btc-clear">Clear</button>
+  </div>
+  <p class="tool-hint" id="btc-examples-label">Try an example:</p>
+  <div class="tool-examples" id="btc-examples" role="group" aria-labelledby="btc-examples-label"></div>
+  <div id="btc-result" class="tool-result" aria-live="polite"></div>
+</div>""",
+}
+
+TOOL_COPY = {
+    "mcp-tool-diff": {
+        "lede": "Approved an MCP server last month? Paste the list you approved and the list it advertises now. You see what is new, what is gone and what changed, including a flipped readOnlyHint.",
+        "how": [
+            "Get the list you approved. If you pinned it with <a href=\"%(pin)s\"><code>mcp_pin.py</code></a>, that lockfile works as is. Otherwise copy the JSON result of a <code>tools/list</code> call from your MCP inspector or client logs.",
+            "Get the list the server advertises today, the same way.",
+            "Paste the first into <strong>Before</strong> and the second into <strong>After</strong>, then press <strong>Compare</strong>.",
+            "Read every <strong>NEW</strong>, <strong>REMOVED</strong> and <strong>CHANGED</strong> line before you approve again. For a change, the box shows which field moved and the old and new values.",
+        ],
+        "accepts": "It accepts a lockfile from <code>mcp_pin.py</code>, a full JSON-RPC response, <code>{\"tools\": [...]}</code>, a bare array of tools, or one JSON document per line for paginated lists.",
+        "checks": [
+            "Compares the whole tool object, not just the description. Annotations such as <code>readOnlyHint</code> are compared too, because the server declares them itself and a changed hint matters as much as a changed description.",
+            "Treats a new tool as a failure, the same as an edit, so the agent never sees a tool nobody approved.",
+            "Ignores key order. Array order counts, the same as in <code>mcp_pin.py</code>.",
+        ],
+        "limits": [
+            "It compares what the server says about its tools. It does not run the server, and a server can change what a tool does without changing its listing.",
+            "It is a diff, not a verdict. A changed description can be harmless. You decide.",
+            "It only sees what you paste. For a paginated list, paste every page.",
+            "Annotations are hints from the server. Do not treat them as a security control.",
+        ],
+        "reading": [("You approved that MCP tool. How would you know if it changed?", DEVTO_MCP), ("MCP server security checklist", "/articles/mcp-server-security-checklist.html"), ("Prefer a terminal? The mcp-pin command line tool", REPO_BLOB + "tools/mcp-pin/README.md")],
+        "cta_h": "Decide what each server should reach",
+        "cta_p": "The diff tells you what changed. The free Agent Blast Radius Checklist helps you decide what each MCP server, token and tool should be able to reach in the first place.",
+    },
+    "claude-code-settings-scanner": {
+        "lede": "Your settings file decides what Claude Code runs without asking. Paste it here and see which allow rules are wider than they look, whether a secret got saved, and which guardrails are missing.",
+        "how": [
+            "Open the file you want to check: <code>.claude/settings.json</code> (shared), <code>.claude/settings.local.json</code> (just you) or <code>~/.claude/settings.json</code> (every project).",
+            "Copy the whole file into the box and press <strong>Scan</strong>.",
+            "Work from the top. High items first. If a secret shows up, rotate it before anything else.",
+            "Merge the suggested rules into your existing lists. Do not replace your file with them.",
+        ],
+        "accepts": "Rule syntax was checked against the official Claude Code docs on " + "%(checked)s" + ": <a href=\"%(cc)s/permissions\">permissions</a> and <a href=\"%(cc)s/settings\">settings</a>.",
+        "checks": [
+            "Allow rules that are very wide: <code>Bash(*)</code>, <code>curl</code> and <code>wget</code>, <code>rm</code>, <code>git push</code>, interpreters and runners, cloud CLIs, <code>WebFetch</code> wildcards, whole-home file paths and server-wide MCP approvals.",
+            "Secret-looking strings anywhere in the file, including approved commands and the <code>env</code> block. Matches are shown redacted.",
+            "Missing deny and ask rules for secret files, <code>git push</code>, <code>curl</code>, <code>wget</code> and <code>rm -rf</code>, plus the sandbox and bypass-mode settings.",
+            "Rules Claude Code accepts but never applies, such as a <code>Write(path)</code> deny rule or an allow rule starting with <code>mcp__*</code>.",
+        ],
+        "limits": [
+            "Matching follows the docs and works on the rule text. The docs say a deny rule on a command is not a security boundary, because forms like <code>/usr/bin/curl</code> or <code>sh -c</code> slip past. Turn the sandbox on as well.",
+            "It reads one file. Claude Code merges user, project, local and managed settings, so a rule in another file can change the result.",
+            "Secret detection is pattern based. It can miss custom formats and can flag harmless strings.",
+            "Setting names change between versions. Check the docs for yours.",
+            "It is a quick review, not a security audit.",
+        ],
+        "reading": [("Your Claude Code approvals can hold your API keys. Check your repo today", DEVTO_APPROVALS), ("A 10-minute AI coding agent permissions audit", "/articles/ai-coding-agent-permissions-audit.html"), ("Prefer a terminal? The claude-settings-scan command line tool", REPO_BLOB + "tools/claude-settings-scan/README.md")],
+        "cta_h": "Start from a safe default",
+        "cta_p": "The free Agent Blast Radius Checklist includes a starter settings.json with deny, ask and sandbox rules, plus a worksheet for everything the scanner cannot see.",
+    },
+    "bitcoin-script-type-checker": {
+        "lede": "Every Bitcoin output is locked by a script. Paste a scriptPubKey or an address and see the output type, and whether a public key is sitting on-chain or stays hidden until the coins are spent.",
+        "how": [
+            "Get a scriptPubKey in hex, for example from <code>bitcoin-cli getrawtransaction &lt;txid&gt; 1</code> (the <code>scriptPubKey.hex</code> of an output) or a block explorer's raw view. Or use a plain address.",
+            "Paste it into the box and press <strong>Check</strong>.",
+            "Read the type, the exposure line and the note under it. An address is first turned back into its script.",
+        ],
+        "accepts": "Reads P2PK, P2PKH, P2SH, P2WPKH, P2WSH and P2TR, plus bare multisig and OP_RETURN. Base58 and bech32 or bech32m addresses are checksum-checked on mainnet and testnet.",
+        "checks": [
+            "P2PK and bare multisig show a public key in the output from the start.",
+            "P2TR (taproot) puts a 32-byte output key in the output from the start.",
+            "P2PKH and P2WPKH hold only a hash of the key until the first spend. P2SH and P2WSH hold a hash of a script.",
+            "Shapes follow the templates matched by Solver() in Bitcoin Core (<code>src/script/solver.cpp</code>). The classifier is a port of <a href=\"%(blob)stools/classify_spk.py\"><code>classify_spk.py</code></a>, tested on the same vectors and cross-checked against the Python version.",
+        ],
+        "limits": [
+            "It reads the script only. It cannot see the chain, so it cannot tell whether an address has already spent. A reused address can have its key public already.",
+            "It matches standard script shapes. It does not run or fully validate scripts, and anything unusual shows as nonstandard.",
+            "It says nothing about balances, ownership or what you should do with coins.",
+            "Whether quantum computers will matter, and when, is an open question. This tool only shows which outputs show a key today.",
+            "Educational only. Not financial advice.",
+        ],
+        "reading": [("Is Bitcoin freezing Satoshi's coins? What the draft BIPs say, down to the script level", DEVTO_BTC), ("Prefer a terminal? The btc-script-type command line tool", REPO_BLOB + "tools/btc-script-type/README.md")],
+        "cta_h": "Protect the wallet, not just understand the script",
+        "cta_p": "Fake wallet-upgrade notices and drainer links reach real wallets today. Don't Get Drained is a free PTS guide to spotting them before you sign anything.",
+    },
+}
+
+
+def tool_ld(t, c) -> list:
+    app = {
+        "@context": "https://schema.org",
+        "@type": ["WebApplication", "SoftwareApplication"],
+        "@id": absurl(tool_path(t)) + "#app",
+        "name": t["name"],
+        "url": absurl(tool_path(t)),
+        "description": t["desc"],
+        "applicationCategory": "SecurityApplication" if t["slug"] != "bitcoin-script-type-checker" else "DeveloperApplication",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "inLanguage": "en",
+        "author": {"@type": "Organization", "name": "PTS", "@id": absurl("/#org")},
+        "publisher": org_ld(),
+        "isPartOf": {"@id": absurl("/#website")},
+        "datePublished": TOOLS_DATE,
+        "dateModified": TOOLS_DATE,
+    }
+    crumbs = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "PTS security notes", "item": absurl("/")},
+            {"@type": "ListItem", "position": 2, "name": "Free tools", "item": absurl("/tools/")},
+            {"@type": "ListItem", "position": 3, "name": t["name"], "item": absurl(tool_path(t))},
+        ],
+    }
+    return [app, crumbs]
+
+
+def li_list(items) -> str:
+    return "<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
+
+
+def tool_page(t) -> str:
+    c = TOOL_COPY[t["slug"]]
+    fmt = {"pin": REPO_BLOB + "tools/mcp_pin.py", "cc": CC_DOCS, "checked": TOOLS_CHECKED, "blob": REPO_BLOB}
+    offer = tool_offer(t, "tool-nav")
+    cta_url = tool_offer_url(t, "tool-cta")
+    reading = "".join(
+        f'<li><a href="{html.escape(href_fix(h), True)}">{html.escape(label)}</a></li>' for label, h in c["reading"]
+    )
+    others = [x for x in TOOLS if x["slug"] != t["slug"]]
+    more = "".join(
+        f'<a class="btn btn-ghost" href="{tool_href(x)}">{html.escape(x["name"])}</a>' for x in others
+    )
+    checks_title = "What it checks" if t["slug"] != "bitcoin-script-type-checker" else "What the types mean"
+    cta_label = "Get the free checklist" if t["offer"] != "dgd" else "Get Don't Get Drained, free"
+    body = f"""<main id="main">
+  <section class="page-hero has-watermark" aria-label="Tool header">
+  {brand_watermark("right", kind="page")}
+  <div class="wrap article-hero guides-hero">
+    <p class="crumb"><a href="{u('/')}">PTS security notes</a> / <a href="{u('tools')}/">Free tools</a> / {html.escape(t['name'])}</p>
+    <h1>{html.escape(t['name'])}</h1>
+    <p class="lede">{html.escape(c['lede'])}</p>
+  </div>
+  </section>
+  <section class="block block-tight"><div class="wrap">
+    <h2 class="sr-only">The tool</h2>
+    {PRIVACY}
+    {TOOL_UI[t['slug']].strip()}
+  </div></section>
+  <article class="prose wrap-narrow">
+    <h2 id="how-to-use">How to use it</h2>
+    <ol>{''.join(f'<li>{x % fmt}</li>' for x in c['how'])}</ol>
+    <p>{c['accepts'] % fmt}</p>
+    <h2 id="what-it-checks">{checks_title}</h2>
+    {li_list([x % fmt for x in c['checks']])}
+    <h2 id="limits">Honest limits</h2>
+    {li_list([x % fmt for x in c['limits']])}
+    <h2 id="read-more">Read more</h2>
+    <ul>{reading}</ul>
+  </article>
+  <div class="wrap-narrow">
+    <div class="cta-box reveal">
+      <h2>{html.escape(c['cta_h'])}</h2>
+      <p>{html.escape(c['cta_p'])}</p>
+      <p><a class="btn" href="{html.escape(cta_url, True)}">{html.escape(cta_label)}</a></p>
+      <p class="fine">Free on Gumroad. This site has no forms, cookies or trackers. Prefer a weekly note? <a href="{SUBSTACK}">Read the PTS newsletter on Substack</a>.</p>
+    </div>
+    <h2>More free tools</h2>
+    <div class="tool-more">{more}</div>
+    <p class="fine">Tool checked {TOOLS_CHECKED}. Educational, not financial or legal advice.</p>
+  </div>
+</main>"""
+    return page(
+        f"{t['name']} | PTS",
+        t["desc"],
+        tool_path(t),
+        body,
+        tool_ld(t, c),
+        cta_medium="tool-nav",
+        sticky_medium="tool-sticky",
+        sticky_blurb=offer[2],
+        current="tools",
+        offer=offer,
+        extra_js=(t["js"],),
+    )
+
+
+def tools_page() -> str:
+    cards = "".join(
+        f"""<a class="card reveal" href="{tool_href(t)}">
+        <p class="kicker">Free tool</p>
+        <h3>{html.escape(t['name'])}</h3>
+        <p>{html.escape(t['blurb'])}</p>
+        <span class="more">Open the tool</span>
+        </a>"""
+        for t in TOOLS
+    )
+    body = f"""<main id="main">
+  <section class="page-hero has-watermark" aria-label="Free tools">
+  {brand_watermark("right", kind="page")}
+  <div class="wrap article-hero guides-hero">
+    <p class="crumb"><a href="{u('/')}">PTS security notes</a> / Free tools</p>
+    <h1>Free tools</h1>
+    <p class="lede">Small checkers for people building with AI coding agents and onchain tools. Each one runs in your browser, so what you paste never leaves the page.</p>
+  </div>
+  </section>
+  <section class="block block-tight"><div class="wrap">
+    {PRIVACY}
+    <h2 class="sr-only">All tools</h2>
+    <div class="cards tools-cards">{cards}</div>
+  </div></section>
+  <div class="wrap-narrow">
+    <div class="cta-box reveal">
+      <h2>Start with the checklist</h2>
+      <p>The tools find problems. The free 9-page Agent Blast Radius Checklist helps you map what your coding agent can reach and shrink it, with starter files you can use today.</p>
+      <p><a class="btn" href="{html.escape(checklist('tools-index'), True)}">Get the free checklist</a></p>
+      <p class="fine">Free on Gumroad. Want a short weekly note instead? <a href="{SUBSTACK}">Read the PTS newsletter on Substack</a>.</p>
+    </div>
+  </div>
+</main>"""
+    crumbs = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "PTS security notes", "item": absurl("/")},
+            {"@type": "ListItem", "position": 2, "name": "Free tools", "item": absurl("/tools/")},
+        ],
+    }
+    items = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "PTS free tools",
+        "url": absurl("/tools/"),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": t["name"], "url": absurl(tool_path(t))} for i, t in enumerate(TOOLS)
+        ],
+    }
+    collection = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Free tools",
+        "url": absurl("/tools/"),
+        "isPartOf": {"@id": absurl("/#website")},
+    }
+    return page(
+        "Free tools | PTS security notes",
+        "Free in-browser tools from PTS: an MCP tool-list diff checker, a Claude Code settings scanner and a Bitcoin script-type checker. Nothing you paste is uploaded.",
+        "/tools/",
+        body,
+        [collection, items, crumbs],
+        cta_medium="tools-nav",
+        sticky_medium="tools-sticky",
+        current="tools",
+    )
+
+
+def tools_teaser(medium: str) -> str:
+    cards = "".join(
+        f"""<a class="card reveal" href="{tool_href(t)}">
+        <p class="kicker">Free tool</p>
+        <h3>{html.escape(t['name'])}</h3>
+        <p>{html.escape(t['blurb'])}</p>
+        <span class="more">Open the tool</span>
+        </a>"""
+        for t in TOOLS
+    )
+    return f"""<section class="block band" id="tools">
+  <div class="wrap">
+    <p class="kicker">Free tools</p>
+    <h2 class="reveal">Check it here, in your browser</h2>
+    <p class="lede reveal">Three small checkers. Nothing you paste is uploaded. <a class="nowrap" href="{u('tools')}/">See all tools</a>.</p>
+    <div class="cards">{cards}</div>
+  </div>
+</section>"""
 
 
 def not_found() -> str:
@@ -1093,6 +1494,9 @@ def write_static() -> None:
     tmp_js.write_text(js_min, encoding="utf-8")
     bag.add(tmp_js, "site.js")
 
+    for t in TOOLS:
+        bag.add(STATIC / "js" / "tools" / t["js"], t["js"])
+
     img_dir = STATIC / "img"
     for img in img_dir.iterdir():
         if img.suffix.lower() in {".png", ".webp", ".ico", ".svg", ".jpg"}:
@@ -1107,7 +1511,12 @@ def write_static() -> None:
 def write_meta(posts: list[dict]) -> None:
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {absurl('/sitemap.xml')}\n", encoding="utf-8")
     newest = max(p["updated"] for p in posts)
-    urls = [("/", "1.0", newest), ("/guides/", "0.9", newest)] + ([("/ai-blockchain/", "0.9", AIB_DATE)] if AIB_LIVE else []) + [(p["path"], "0.8", p["updated"]) for p in posts]
+    urls = (
+        [("/", "1.0", max(newest, TOOLS_DATE)), ("/guides/", "0.9", newest), ("/tools/", "0.9", TOOLS_DATE)]
+        + [(tool_path(t), "0.8", TOOLS_DATE) for t in TOOLS]
+        + ([("/ai-blockchain/", "0.9", AIB_DATE)] if AIB_LIVE else [])
+        + [(p["path"], "0.8", p["updated"]) for p in posts]
+    )
     parts = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, pri, mod in urls:
         loc = absurl(path if path != "/" else "/")
@@ -1129,6 +1538,14 @@ def write_meta(posts: list[dict]) -> None:
             % (html.escape(absurl("/ai-blockchain/"), True), html.escape(absurl("/ai-blockchain/")), AIB_DATE, AIB_DATE)
         ) + entries
         newest = max(newest, AIB_DATE)
+    tool_entries = "".join(
+        "<entry><title>Free tool: %s</title><link href=\"%s\"/><id>%s</id><updated>%sT00:00:00Z</updated><published>%sT00:00:00Z</published>"
+        "<author><name>PTS</name></author><summary>%s</summary></entry>"
+        % (html.escape(t["name"]), html.escape(absurl(tool_path(t)), True), html.escape(absurl(tool_path(t))), TOOLS_DATE, TOOLS_DATE, html.escape(t["desc"]))
+        for t in TOOLS
+    )
+    entries = tool_entries + entries
+    newest = max(newest, TOOLS_DATE)
     feed = (
         '<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom">'
         "<title>PTS security notes</title><subtitle>Plain-English guides on AI coding agent security</subtitle>"
@@ -1138,6 +1555,8 @@ def write_meta(posts: list[dict]) -> None:
     (OUT / "feed.xml").write_text(feed, encoding="utf-8")
     lines = ["# PTS security notes", "", "> Plain-English guides on keeping Claude Code, Codex and Cursor from reaching more than they should. Official docs, named limits, no invented stats. Made by PTS.", "", "## Guides", ""]
     lines += ["- [%s](%s): %s" % (p["title"], absurl(p["path"]), p["description"]) for p in posts]
+    lines += ["", "## Free tools (run in the browser, nothing uploaded)", "", "- [All free tools](%s)" % absurl("/tools/")]
+    lines += ["- [%s](%s): %s" % (t["name"], absurl(tool_path(t)), t["blurb"]) for t in TOOLS]
     if AIB_LIVE:
         lines += ["", "## AI + blockchain guides (Gumroad)", "", "- [The AI + Blockchain Map (free)](%s): 10 topics in 10 minutes, plus one thing to try for each" % MAP, "- [All ten guides](%s): overview page" % absurl("/ai-blockchain/")]
         lines += ["- [%s](%s/l/%s): %s" % (g[1], STORE, g[3], g[2]) for g in AIB]
@@ -1183,6 +1602,11 @@ def main() -> None:
     (OUT / "index.html").write_text(home(posts), encoding="utf-8")
     (OUT / "guides").mkdir(exist_ok=True)
     (OUT / "guides" / "index.html").write_text(guides_page(posts), encoding="utf-8")
+    (OUT / "tools").mkdir(exist_ok=True)
+    (OUT / "tools" / "index.html").write_text(tools_page(), encoding="utf-8")
+    for t in TOOLS:
+        (OUT / "tools" / t["slug"]).mkdir(exist_ok=True)
+        (OUT / "tools" / t["slug"] / "index.html").write_text(tool_page(t), encoding="utf-8")
     (OUT / "articles").mkdir(exist_ok=True)
     for p in posts:
         (OUT / "articles" / f"{p['slug']}.html").write_text(article_page(p, posts), encoding="utf-8")
