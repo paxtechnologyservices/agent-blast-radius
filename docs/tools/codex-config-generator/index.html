@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codex config generator | PTS</title>
+<meta name="description" content="Free Codex config generator. Choose sandbox_mode, approval_policy and network access, then copy a config.toml with a link-back header, plus an optional rules file that blocks curl, rm -rf and git push. Runs in your browser.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/tools/codex-config-generator/">
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-/sAB2T6LMdc1FbhSh+n3LmBMLircu8WkVvXdxYaiMpM=' 'sha256-WO+979qtGUbIpcsXEaCZ/F9VBq1Cc4+KCHLZiXEQYb4='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Codex config generator | PTS">
+<meta property="og:description" content="Free Codex config generator. Choose sandbox_mode, approval_policy and network access, then copy a config.toml with a link-back header, plus an optional rules file that blocks curl, rm -rf and git push. Runs in your browser.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/tools/codex-config-generator/">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Codex config generator | PTS">
+<meta name="twitter:description" content="Free Codex config generator. Choose sandbox_mode, approval_policy and network access, then copy a config.toml with a link-back header, plus an optional rules file that blocks curl, rm -rf and git push. Runs in your browser.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.e13aee0c2f.css" integrity="sha384-lqdc+YsNJ4Fi5/e5MgwpurRTPWmgcS5e/1tkVsK8yx9Aw3Gz98FEhCz0bp4Oaj4p" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","SoftwareApplication"],"@id":"https://agents.paxtechnologyservices.com/tools/codex-config-generator/#app","name":"Codex config generator","url":"https://agents.paxtechnologyservices.com/tools/codex-config-generator/","description":"Free Codex config generator. Choose sandbox_mode, approval_policy and network access, then copy a config.toml with a link-back header, plus an optional rules file that blocks curl, rm -rf and git push. Runs in your browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","author":{"@type":"Organization","name":"PTS","@id":"https://agents.paxtechnologyservices.com/#org"},"publisher":{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"IT consulting and advisory since 2017, covering cloud, managed services and security, and helping teams adopt AI and web3 safely.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},"isPartOf":{"@id":"https://agents.paxtechnologyservices.com/#website"},"datePublished":"2026-12-05","dateModified":"2026-12-05"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://agents.paxtechnologyservices.com/tools/"},{"@type":"ListItem","position":3,"name":"Codex config generator","item":"https://agents.paxtechnologyservices.com/tools/codex-config-generator/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/" aria-label="PTS security notes home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Primary">
+    <a href="/guides/">Guides</a>
+    <a href="/tools/" aria-current="page">Tools</a>
+    <a href="/questions/">Questions</a>
+    <a href="/ai-blockchain/">AI + blockchain</a>
+    <a href="/#check">Self-check</a>
+    <a href="/#about">About</a>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=tool-nav&amp;utm_campaign=tool-codex-config-gen">Get the free checklist</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="page-hero has-watermark" aria-label="Tool header">
+  <div class="brand-watermark brand-watermark-right brand-watermark-page" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap article-hero guides-hero">
+    <p class="crumb"><a href="/">PTS security notes</a> / <a href="/tools/">Free tools</a> / Codex config generator</p>
+    <h1>Codex config generator</h1>
+    <p class="lede">Pick a sandbox, an approval policy and a network setting. You get a Codex config.toml with a link-back header, plus an optional rules file that blocks curl, wget, rm -rf and git push.</p>
+  </div>
+  </section>
+  <section class="block block-tight"><div class="wrap">
+    <h2 class="sr-only">The tool</h2>
+    <div class="tool-privacy"><p><strong>Runs in your browser. Nothing is uploaded.</strong> What you pick stays on this page. It is not sent, stored or logged. The page's Content-Security-Policy blocks network requests from scripts, and you can confirm that in view source.</p></div><noscript><p class="tool-noscript">This tool needs JavaScript. It never contacts a server, so turning scripts on for this page is safe.</p></noscript>
+    <div class="tool-shell gen-shell">
+  <form id="cx-form" class="gen-form" data-site="https://agents.paxtechnologyservices.com" novalidate>
+    <div class="gen-grid">
+      <div class="gen-controls">
+        <fieldset class="gen-fieldset"><legend>Sandbox mode</legend><p class="tool-hint">Operating-system limits on what commands can do. <code>danger-full-access</code> turns the sandbox off, so this tool does not offer it.</p><label class="gen-opt"><input type="radio" id="cx-sandbox-ww" name="sandbox" value="workspace-write" checked> <span><code>workspace-write</code>: edit files in the workspace and run commands there</span></label><label class="gen-opt"><input type="radio" id="cx-sandbox-ro" name="sandbox" value="read-only"> <span><code>read-only</code>: look around and plan, change nothing</span></label></fieldset>
+        <fieldset class="gen-fieldset"><legend>Approval policy</legend><label class="gen-opt"><input type="radio" id="cx-approval-or" name="approval" value="on-request" checked> <span><code>on-request</code>: Codex asks before going outside the sandbox</span></label><label class="gen-opt"><input type="radio" id="cx-approval-never" name="approval" value="never"> <span><code>never</code>: no prompts. The sandbox is the only guard</span></label></fieldset>
+        <fieldset class="gen-fieldset"><legend>Network access for commands</legend><p class="tool-hint">Read-only mode ignores this. The host allowlist uses the experimental <code>network_proxy</code> feature.</p><label class="gen-opt"><input type="radio" id="cx-net-off" name="network" value="off" checked> <span>Off. Commands can't reach the network</span></label><label class="gen-opt"><input type="radio" id="cx-net-allow" name="network" value="allowlist"> <span>Only the hosts I list</span></label><label class="gen-opt"><input type="radio" id="cx-net-open" name="network" value="open"> <span>Everything (not recommended)</span></label></fieldset>
+        <div id="cx-hosts" hidden><fieldset class="gen-fieldset"><legend>Hosts to allow</legend><div class="gen-chips"><label class="gen-opt gen-chip"><input type="checkbox" id="cx-preset-github" name="preset-github"> <span>GitHub</span></label><label class="gen-opt gen-chip"><input type="checkbox" id="cx-preset-npm" name="preset-npm"> <span>npm registry</span></label><label class="gen-opt gen-chip"><input type="checkbox" id="cx-preset-pypi" name="preset-pypi"> <span>PyPI</span></label><label class="gen-opt gen-chip"><input type="checkbox" id="cx-preset-go" name="preset-go"> <span>Go modules</span></label><label class="gen-opt gen-chip"><input type="checkbox" id="cx-preset-crates" name="preset-crates"> <span>crates.io</span></label></div><div class="gen-row"><label class="tool-label" for="cx-custom-hosts">Other hosts, one per line</label><textarea id="cx-custom-hosts" name="customHosts" class="tool-input tool-input-short" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="api.example.com&#10;*.internal.example.com"></textarea></div></fieldset></div>
+        <fieldset class="gen-fieldset"><legend>Web search</legend><label class="gen-opt"><input type="radio" id="cx-web-cached" name="web" value="cached" checked> <span>Cached: results from a pre-built index (the default)</span></label><label class="gen-opt"><input type="radio" id="cx-web-disabled" name="web" value="disabled"> <span>Disabled: remove the search tool</span></label><label class="gen-opt"><input type="radio" id="cx-web-live" name="web" value="live"> <span>Live: fetch pages as they are</span></label></fieldset>
+        <fieldset class="gen-fieldset"><legend>Secrets in the environment</legend><label class="gen-opt"><input type="checkbox" id="envFilter" name="envFilter" checked> <span>Trim the environment commands inherit, and drop <code>AWS_*</code>, <code>AZURE_*</code>, passwords and anything named KEY, SECRET or TOKEN</span></label></fieldset>
+        <fieldset class="gen-fieldset"><legend>Rules file: <code>curl</code> and <code>wget</code></legend><p class="tool-hint">A rules file decides what Codex may run outside the sandbox.</p><label class="gen-opt"><input type="radio" id="cx-curl-forbidden" name="curl" value="forbidden" checked> <span>Block</span></label><label class="gen-opt"><input type="radio" id="cx-curl-prompt" name="curl" value="prompt"> <span>Ask each time</span></label><label class="gen-opt"><input type="radio" id="cx-curl-none" name="curl" value="none"> <span>Leave alone</span></label></fieldset>
+        <fieldset class="gen-fieldset"><legend>Rules file: <code>rm -rf</code></legend><label class="gen-opt"><input type="radio" id="cx-rm-forbidden" name="rm" value="forbidden" checked> <span>Block</span></label><label class="gen-opt"><input type="radio" id="cx-rm-prompt" name="rm" value="prompt"> <span>Ask each time</span></label><label class="gen-opt"><input type="radio" id="cx-rm-none" name="rm" value="none"> <span>Leave alone</span></label></fieldset>
+        <fieldset class="gen-fieldset"><legend>Rules file: <code>git push</code></legend><label class="gen-opt"><input type="radio" id="cx-push-forbidden" name="push" value="forbidden" checked> <span>Block</span></label><label class="gen-opt"><input type="radio" id="cx-push-prompt" name="push" value="prompt"> <span>Ask each time</span></label><label class="gen-opt"><input type="radio" id="cx-push-none" name="push" value="none"> <span>Leave alone</span></label></fieldset>
+      </div>
+      <div class="gen-out">
+        <h3 id="cx-out-h">Your config.toml</h3>
+        <p class="tool-hint">Save it as <code>~/.codex/config.toml</code>, or <code>.codex/config.toml</code> in a trusted project. The header is a TOML comment with a link back.</p>
+        <pre class="tool-pre gen-pre" tabindex="0" aria-labelledby="cx-out-h"><code id="cx-out"></code></pre>
+        <div class="tool-actions">
+          <button type="submit" class="tool-btn" id="cx-copy">Copy with header</button>
+          <button type="button" class="tool-btn tool-btn-quiet" id="cx-copy-plain">Copy without header</button>
+          <button type="button" class="tool-btn tool-btn-quiet" id="cx-reset">Reset choices</button>
+        </div>
+        <ul class="gen-notes" id="cx-notes" hidden></ul>
+        <div id="cx-rules-wrap">
+          <h3 id="cx-rules-h">Your rules file</h3>
+          <p class="tool-hint">Save it as <code>~/.codex/rules/default.rules</code> and restart Codex.</p>
+          <pre class="tool-pre gen-pre" tabindex="0" aria-labelledby="cx-rules-h"><code id="cx-rules"></code></pre>
+          <div class="tool-actions">
+            <button type="button" class="tool-btn" id="cx-copy-rules">Copy rules with header</button>
+            <button type="button" class="tool-btn tool-btn-quiet" id="cx-copy-rules-plain">Copy rules without header</button>
+          </div>
+        </div>
+        <h3 id="cx-attr-h">Commit message</h3>
+        <pre class="tool-pre gen-pre gen-pre-short" tabindex="0" aria-labelledby="cx-attr-h"><code id="cx-commit"></code></pre>
+        <div class="tool-actions"><button type="button" class="tool-btn tool-btn-quiet" id="cx-copy-commit">Copy commit message</button></div>
+      </div>
+    </div>
+  </form>
+</div>
+  </div></section>
+  <article class="prose wrap-narrow">
+    <h2 id="how-to-use">How to use it</h2>
+    <ol><li>Choose the sandbox mode and the approval policy. <code>workspace-write</code> with <code>on-request</code> is the everyday setup.</li><li>Choose whether commands can reach the network. If they can, list the hosts instead of opening everything.</li><li>Press <strong>Copy with header</strong> and save it as <code>~/.codex/config.toml</code>, or as <code>.codex/config.toml</code> in a project you trust. Pick <strong>Copy without header</strong> if you don't want the comment lines.</li><li>If you turned the rules on, save that file as <code>~/.codex/rules/default.rules</code> and restart Codex. You can test a rule with <code>codex execpolicy check</code>.</li><li>Commit it with the suggested message so the next person knows where it came from.</li></ol>
+    <p>Every key was checked against the official OpenAI docs on December 5, 2026: <a href="https://developers.openai.com/codex/config-reference">configuration reference</a>, <a href="https://developers.openai.com/codex/agent-approvals-security">agent approvals and security</a>, <a href="https://developers.openai.com/codex/config-advanced">advanced configuration</a> and <a href="https://developers.openai.com/codex/rules">rules</a>. TOML allows comments, so the header goes in as comment lines. The rules file uses Starlark, which allows them too.</p>
+    <h2 id="what-it-checks">What it writes</h2>
+    <ul><li><code>sandbox_mode</code> is <code>read-only</code> or <code>workspace-write</code>. <code>danger-full-access</code> is not offered.</li><li><code>approval_policy</code> is <code>on-request</code> or <code>never</code>. The retired <code>untrusted</code> value is never written, and the docs say it can stop the client starting.</li><li><code>sandbox_workspace_write.network_access</code> turns command networking on or off. With a host list, <code>features.network_proxy</code> holds the allowed hosts and keeps everything else out.</li><li><code>web_search</code> is <code>cached</code>, <code>disabled</code> or <code>live</code>.</li><li><code>shell_environment_policy</code> sets <code>inherit = "core"</code>, turns on the automatic KEY, SECRET and TOKEN exclusions with <code>ignore_default_excludes = false</code>, and drops a few named variables.</li><li>The rules file uses <code>prefix_rule</code> with <code>decision = "forbidden"</code> or <code>"prompt"</code>, and a <code>match</code> example the docs say Codex checks when it loads the file.</li></ul>
+    <h2 id="limits">Honest limits</h2>
+    <ul><li>Rules only decide commands Codex asks to run outside the sandbox. A command that runs inside it is limited by the sandbox, and the docs mark rules as experimental.</li><li>The host allowlist filters commands Codex runs. The docs say it does not filter web search, apps or MCP servers, and the proxy feature is experimental.</li><li>The sandbox limits what commands can do. It does not hide your files from reads inside the allowed area, so keep secrets out of the workspace.</li><li><code>approval_policy = "never"</code> means Codex never stops to ask, so the sandbox is the only guard.</li><li>Settings change between Codex versions. Check the keys against the docs for your version. Educational, not a guarantee.</li></ul>
+    <h2 id="read-more">Read more</h2>
+    <ul><li><a href="/articles/codex-config-toml-security-settings.html">Codex config.toml security settings explained</a></li><li><a href="/articles/dangerously-skip-permissions-safe.html">Is --dangerously-skip-permissions safe?</a></li><li><a href="/tools/claude-code-config-generator/">Claude Code config generator</a></li><li><a href="/badges/">README badges for your repo</a></li></ul>
+  </article>
+  <div class="wrap-narrow">
+    <div class="cta-box reveal">
+      <h2>Map what your agent can reach first</h2>
+      <p>A config file only helps if it matches what your agent can actually reach. The free Agent Blast Radius Checklist walks you through that, with starter files for Claude Code and Codex.</p>
+      <p><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=tool-cta&amp;utm_campaign=tool-codex-config-gen">Get the free checklist</a></p>
+      <p class="fine">Free on Gumroad. This site has no forms, cookies or trackers. Prefer a weekly note? <a href="https://paxtechservices.substack.com">Read the PTS newsletter on Substack</a>.</p>
+    </div>
+    <h2>More free tools</h2>
+    <div class="tool-more"><a class="btn btn-ghost" href="/tools/mcp-tool-diff/">MCP tool-list diff checker</a><a class="btn btn-ghost" href="/tools/claude-code-settings-scanner/">Claude Code settings scanner</a><a class="btn btn-ghost" href="/tools/claude-code-config-generator/">Claude Code config generator</a><a class="btn btn-ghost" href="/tools/bitcoin-script-type-checker/">Bitcoin script-type checker</a></div>
+    <p class="fine">Tool checked December 5, 2026. Educational, not financial or legal advice.</p>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/" aria-label="PTS home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">IT consulting and security since 2017</span></p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/tools/">Free tools</a>
+      <a href="/questions/">Questions</a>
+      <a href="/glossary/">Glossary</a>
+      <a href="/ai-blockchain/">AI + blockchain guides</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=blast-radius-1">Free checklist</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Starter repo</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=blast-radius-1">PTS store</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices on X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Privacy Policy</a>
+      <a href="https://paxtechnologyservices.com/terms">Terms and Conditions</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Free guide shortcut">
+  <div class="wrap">
+    <p>Free 9-page checklist and starter files.</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=tool-nav&amp;utm_campaign=tool-codex-config-gen">Get the free checklist</a>
+  </div>
+</aside>
+<script src="/assets/site.a3812b0fb5.js" defer integrity="sha384-YbyAV7xEEpPdR2qBQRkAnif4/91QUT0y9A/HU+0Wo8P+G7H45kO0LzBPKFSXdSeE" crossorigin="anonymous"></script>
+<script src="/assets/codex-config-gen.3cbcf8c9d2.js" defer integrity="sha384-IlW5bbpNASQsc/hjaJgagyJHGvkpbjH8wufyVpeeRRWkKChyKWFTwd5Ewqi3rK76" crossorigin="anonymous"></script>
+</body>
+</html>

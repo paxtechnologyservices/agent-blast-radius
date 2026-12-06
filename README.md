@@ -35,6 +35,12 @@ Small Python 3 CLIs, no extra packages. Details and install notes are in [`tools
 - [Claude Code settings scan](tools/claude-settings-scan/README.md): check settings files for risky keys and secret-like values, without printing the secrets.
 - [pts-agent-audit](mcp-server/README.md): an MCP server that gives your agent all three checks as read-only tools. No network, no file access.
 
+In-browser generators and badges (nothing is uploaded, everything runs on the page):
+
+- [Claude Code config generator](https://agents.paxtechnologyservices.com/tools/claude-code-config-generator/?utm_source=github&utm_medium=repo&utm_campaign=readme): pick your project and risk choices, copy a `.claude/settings.json` with deny rules, a sandbox and a network allowlist.
+- [Codex config generator](https://agents.paxtechnologyservices.com/tools/codex-config-generator/?utm_source=github&utm_medium=repo&utm_campaign=readme): pick a sandbox, approval and network setting, copy a `config.toml` and an optional rules file.
+- [README badges](https://agents.paxtechnologyservices.com/badges/?utm_source=github&utm_medium=repo&utm_campaign=readme): static, self-declared badges like `MCP tools: pinned` and `deny rules: on`.
+
 Free guides that go with them:
 
 - [Agent Blast Radius Checklist](https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=github&utm_medium=repo&utm_campaign=free-tools)

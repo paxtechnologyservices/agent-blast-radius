@@ -16,7 +16,10 @@
 - [All free tools](https://agents.paxtechnologyservices.com/tools/)
 - [MCP tool-list diff checker](https://agents.paxtechnologyservices.com/tools/mcp-tool-diff/): Paste two tools/list results. See what is new, removed or changed, down to a flipped readOnlyHint.
 - [Claude Code settings scanner](https://agents.paxtechnologyservices.com/tools/claude-code-settings-scanner/): Paste settings.json or settings.local.json. Flags wide allow rules, saved secrets and missing guardrails.
+- [Claude Code config generator](https://agents.paxtechnologyservices.com/tools/claude-code-config-generator/): Pick your project and risk choices. Get a .claude/settings.json with deny rules, a sandbox and a network allowlist.
+- [Codex config generator](https://agents.paxtechnologyservices.com/tools/codex-config-generator/): Pick a sandbox, approval and network setting. Get a config.toml, plus a rules file that blocks risky commands.
 - [Bitcoin script-type checker](https://agents.paxtechnologyservices.com/tools/bitcoin-script-type-checker/): Paste a scriptPubKey or an address. See the output type and whether a public key is on-chain.
+- [README badges](https://agents.paxtechnologyservices.com/badges/): static, self-declared SVG badges with copy-paste Markdown
 
 ## AI + blockchain guides (Gumroad)
 

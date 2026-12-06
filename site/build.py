@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
+import gen_pages
 import seo_pages
 
 BASE = os.environ.get("BASE_URL", "https://agents.paxtechnologyservices.com").rstrip("/")
@@ -152,6 +153,10 @@ TOOLS = [
         "offer": "dgd",
     },
 ]
+
+
+# Config generators sit after the scanner and before the Bitcoin checker.
+TOOLS[2:2] = gen_pages.TOOLS_EXTRA
 
 
 def tool_path(t) -> str:
@@ -1252,6 +1257,12 @@ TOOL_COPY = {
 }
 
 
+TOOL_UI.update(gen_pages.ui(BASE))
+TOOL_COPY.update(gen_pages.copy_blocks())
+TOOL_COPY["claude-code-settings-scanner"]["reading"].insert(0, ("Generate a settings.json with deny rules and a sandbox", "/tools/claude-code-config-generator/"))
+TOOL_COPY["mcp-tool-diff"]["reading"].append(("README badges, including MCP tools: pinned", "/badges/"))
+
+
 def tool_ld(t, c) -> list:
     app = {
         "@context": "https://schema.org",
@@ -1260,7 +1271,7 @@ def tool_ld(t, c) -> list:
         "name": t["name"],
         "url": absurl(tool_path(t)),
         "description": t["desc"],
-        "applicationCategory": "SecurityApplication" if t["slug"] != "bitcoin-script-type-checker" else "DeveloperApplication",
+        "applicationCategory": t.get("category") or ("SecurityApplication" if t["slug"] != "bitcoin-script-type-checker" else "DeveloperApplication"),
         "operatingSystem": "Any (web browser)",
         "browserRequirements": "Requires JavaScript",
         "isAccessibleForFree": True,
@@ -1300,7 +1311,7 @@ def tool_page(t) -> str:
     more = "".join(
         f'<a class="btn btn-ghost" href="{tool_href(x)}">{html.escape(x["name"])}</a>' for x in others
     )
-    checks_title = "What it checks" if t["slug"] != "bitcoin-script-type-checker" else "What the types mean"
+    checks_title = t.get("checks_title") or ("What it checks" if t["slug"] != "bitcoin-script-type-checker" else "What the types mean")
     cta_label = "Get the free checklist" if t["offer"] != "dgd" else "Get Don't Get Drained, free"
     body = f"""<main id="main">
   <section class="page-hero has-watermark" aria-label="Tool header">
@@ -1313,7 +1324,7 @@ def tool_page(t) -> str:
   </section>
   <section class="block block-tight"><div class="wrap">
     <h2 class="sr-only">The tool</h2>
-    {PRIVACY}
+    {t.get('privacy_html', PRIVACY)}
     {TOOL_UI[t['slug']].strip()}
   </div></section>
   <article class="prose wrap-narrow">
@@ -1350,7 +1361,7 @@ def tool_page(t) -> str:
         sticky_blurb=offer[2],
         current="tools",
         offer=offer,
-        extra_js=(t["js"],),
+        extra_js=tuple(t.get("extra_js", ())) + (t["js"],),
     )
 
 
@@ -1370,13 +1381,14 @@ def tools_page() -> str:
   <div class="wrap article-hero guides-hero">
     <p class="crumb"><a href="{u('/')}">PTS security notes</a> / Free tools</p>
     <h1>Free tools</h1>
-    <p class="lede">Small checkers for people building with AI coding agents and onchain tools. Each one runs in your browser, so what you paste never leaves the page.</p>
+    <p class="lede">Small checkers and config generators for people building with AI coding agents and onchain tools. Each one runs in your browser, so what you paste or pick never leaves the page.</p>
   </div>
   </section>
   <section class="block block-tight"><div class="wrap">
     {PRIVACY}
     <h2 class="sr-only">All tools</h2>
     <div class="cards tools-cards">{cards}</div>
+    {gen_pages.tools_index_extra(sys.modules[__name__])}
   </div></section>
   <div class="wrap-narrow">
     <div class="cta-box reveal">
@@ -1413,7 +1425,7 @@ def tools_page() -> str:
     }
     return page(
         "Free tools | PTS security notes",
-        "Free in-browser tools from PTS: an MCP tool-list diff checker, a Claude Code settings scanner and a Bitcoin script-type checker. Nothing you paste is uploaded.",
+        "Free in-browser tools from PTS: an MCP tool-list diff checker, a Claude Code settings scanner, config generators for Claude Code and Codex, a Bitcoin script-type checker and README badges. Nothing is uploaded.",
         "/tools/",
         body,
         [collection, items, crumbs],
@@ -1437,7 +1449,7 @@ def tools_teaser(medium: str) -> str:
   <div class="wrap">
     <p class="kicker">Free tools</p>
     <h2 class="reveal">Check it here, in your browser</h2>
-    <p class="lede reveal">Three small checkers. Nothing you paste is uploaded. <a class="nowrap" href="{u('tools')}/">See all tools</a>.</p>
+    <p class="lede reveal">Checkers, config generators and README badges. Nothing you paste or pick is uploaded. <a class="nowrap" href="{u('tools')}/">See all tools</a>.</p>
     <div class="cards">{cards}</div>
   </div>
 </section>"""
@@ -1492,6 +1504,7 @@ def write_static() -> None:
     for name, hashed in font_map.items():
         css = css.replace(f'url("../fonts/{name}")', f'url("{hashed}")')
     css += seo_pages.css()
+    css += gen_pages.css()
     css_min = minify_css(css)
     tmp_css = Path("/tmp/pts-site.css")
     tmp_css.write_text(css_min, encoding="utf-8")
@@ -1504,6 +1517,7 @@ def write_static() -> None:
 
     for t in TOOLS:
         bag.add(STATIC / "js" / "tools" / t["js"], t["js"])
+    bag.add(STATIC / "js" / "tools" / "badges.js", "badges.js")
 
     img_dir = STATIC / "img"
     for img in img_dir.iterdir():
@@ -1525,6 +1539,7 @@ def write_meta(posts: list[dict]) -> None:
         + ([("/ai-blockchain/", "0.9", AIB_DATE)] if AIB_LIVE else [])
         + [(p["path"], "0.8", p["updated"]) for p in posts]
         + seo_pages.sitemap_urls()
+        + gen_pages.sitemap_urls()
     )
     parts = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, pri, mod in urls:
@@ -1556,6 +1571,7 @@ def write_meta(posts: list[dict]) -> None:
     entries = tool_entries + entries
     newest = max(newest, TOOLS_DATE)
     entries = seo_pages.feed_entries(sys.modules[__name__]) + entries
+    entries = gen_pages.feed_entries(sys.modules[__name__]) + entries
     newest = max(newest, seo_pages.PUBLISHED)
     feed = (
         '<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom">'
@@ -1568,6 +1584,7 @@ def write_meta(posts: list[dict]) -> None:
     lines += ["- [%s](%s): %s" % (p["title"], absurl(p["path"]), p["description"]) for p in posts]
     lines += ["", "## Free tools (run in the browser, nothing uploaded)", "", "- [All free tools](%s)" % absurl("/tools/")]
     lines += ["- [%s](%s): %s" % (t["name"], absurl(tool_path(t)), t["blurb"]) for t in TOOLS]
+    lines += gen_pages.llms_lines(sys.modules[__name__])
     if AIB_LIVE:
         lines += ["", "## AI + blockchain guides (Gumroad)", "", "- [The AI + Blockchain Map (free)](%s): 10 topics in 10 minutes, plus one thing to try for each" % MAP, "- [All ten guides](%s): overview page" % absurl("/ai-blockchain/")]
         lines += ["- [%s](%s/l/%s): %s" % (g[1], STORE, g[3], g[2]) for g in AIB]
@@ -1626,6 +1643,7 @@ def main() -> None:
         (OUT / "ai-blockchain").mkdir(exist_ok=True)
         (OUT / "ai-blockchain" / "index.html").write_text(aib_page(), encoding="utf-8")
     seo_pages.build(sys.modules[__name__], posts)
+    gen_pages.write_badges(sys.modules[__name__])
     (OUT / "404.html").write_text(not_found(), encoding="utf-8")
     write_meta(posts)
     print("built", len(posts), "articles ->", OUT, "BASE=", BASE, "PREFIX=", PREFIX)

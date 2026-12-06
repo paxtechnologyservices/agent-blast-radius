@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Code config generator | PTS</title>
+<meta name="description" content="Free Claude Code config generator. Choose your project type and risk settings, then copy a .claude/settings.json that allows your tests, hides secrets, blocks curl, rm -rf and git push, and turns the sandbox on. Runs in your browser.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/tools/claude-code-config-generator/">
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-h5ko5MZUXqGunxUMu2hmBkPe5+R9zkRgT8GaPzeMa3U=' 'sha256-QnhqRF1ut1ORMovVDl1ZhyFjamLg6nKzd5/n9ezxKNY='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Claude Code config generator | PTS">
+<meta property="og:description" content="Free Claude Code config generator. Choose your project type and risk settings, then copy a .claude/settings.json that allows your tests, hides secrets, blocks curl, rm -rf and git push, and turns the sandbox on. Runs in your browser.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/tools/claude-code-config-generator/">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Claude Code config generator | PTS">
+<meta name="twitter:description" content="Free Claude Code config generator. Choose your project type and risk settings, then copy a .claude/settings.json that allows your tests, hides secrets, blocks curl, rm -rf and git push, and turns the sandbox on. Runs in your browser.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.e13aee0c2f.css" integrity="sha384-lqdc+YsNJ4Fi5/e5MgwpurRTPWmgcS5e/1tkVsK8yx9Aw3Gz98FEhCz0bp4Oaj4p" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","SoftwareApplication"],"@id":"https://agents.paxtechnologyservices.com/tools/claude-code-config-generator/#app","name":"Claude Code config generator","url":"https://agents.paxtechnologyservices.com/tools/claude-code-config-generator/","description":"Free Claude Code config generator. Choose your project type and risk settings, then copy a .claude/settings.json that allows your tests, hides secrets, blocks curl, rm -rf and git push, and turns the sandbox on. Runs in your browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","author":{"@type":"Organization","name":"PTS","@id":"https://agents.paxtechnologyservices.com/#org"},"publisher":{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"IT consulting and advisory since 2017, covering cloud, managed services and security, and helping teams adopt AI and web3 safely.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},"isPartOf":{"@id":"https://agents.paxtechnologyservices.com/#website"},"datePublished":"2026-12-05","dateModified":"2026-12-05"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://agents.paxtechnologyservices.com/tools/"},{"@type":"ListItem","position":3,"name":"Claude Code config generator","item":"https://agents.paxtechnologyservices.com/tools/claude-code-config-generator/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/" aria-label="PTS security notes home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Primary">
+    <a href="/guides/">Guides</a>
+    <a href="/tools/" aria-current="page">Tools</a>
+    <a href="/questions/">Questions</a>
+    <a href="/ai-blockchain/">AI + blockchain</a>
+    <a href="/#check">Self-check</a>
+    <a href="/#about">About</a>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=tool-nav&amp;utm_campaign=tool-claude-config-gen">Get the free checklist</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="page-hero has-watermark" aria-label="Tool header">
+  <div class="brand-watermark brand-watermark-right brand-watermark-page" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap article-hero guides-hero">
+    <p class="crumb"><a href="/">PTS security notes</a> / <a href="/tools/">Free tools</a> / Claude Code config generator</p>
+    <h1>Claude Code config generator</h1>
+    <p class="lede">Pick your project and how careful you want to be. You get a .claude/settings.json that lets Claude Code run your tests, keeps it away from secrets, blocks the risky commands and turns the sandbox on.</p>
+  </div>
+  </section>
+  <section class="block block-tight"><div class="wrap">
+    <h2 class="sr-only">The tool</h2>
+    <div class="tool-privacy"><p><strong>Runs in your browser. Nothing is uploaded.</strong> What you pick stays on this page. It is not sent, stored or logged. The page's Content-Security-Policy blocks network requests from scripts, and you can confirm that in view source.</p></div><noscript><p class="tool-noscript">This tool needs JavaScript. It never contacts a server, so turning scripts on for this page is safe.</p></noscript>
+    <div class="tool-shell gen-shell">
+  <form id="cc-form" class="gen-form" data-site="https://agents.paxtechnologyservices.com" novalidate>
+    <div class="gen-grid">
+      <div class="gen-controls">
+        <fieldset class="gen-fieldset"><legend>Project</legend><div class="gen-row"><label class="tool-label" for="cc-project">Project type</label><select id="cc-project" name="project" class="gen-select"><option value="node" selected>Node.js</option><option value="python">Python</option><option value="go">Go</option><option value="rust">Rust</option><option value="other">Something else</option></select></div><div class="gen-row" id="cc-pm-wrap"><label class="tool-label" for="cc-pm">Package manager</label><select id="cc-pm" name="pm" class="gen-select"><option value="npm" selected>npm</option><option value="pnpm">pnpm</option><option value="yarn">Yarn</option></select></div></fieldset>
+        <fieldset class="gen-fieldset"><legend>Where the file goes</legend><label class="gen-opt"><input type="radio" id="cc-target-project" name="target" value="project" checked> <span>Project file: <code>.claude/settings.json</code>. Commit it so the team shares it.</span></label><label class="gen-opt"><input type="radio" id="cc-target-user" name="target" value="user"> <span>Personal file: <code>~/.claude/settings.json</code>. Applies to every project on this machine.</span></label></fieldset>
+        <fieldset class="gen-fieldset"><legend>Run without asking</legend><p class="tool-hint">Allow rules run project code, so read what your test script does first.</p><label class="gen-opt"><input type="checkbox" id="allowTests" name="allowTests" checked> <span>Run tests without asking</span></label><label class="gen-opt"><input type="checkbox" id="allowLint" name="allowLint" checked> <span>Run lint and format checks without asking</span></label><label class="gen-opt"><input type="checkbox" id="allowBuild" name="allowBuild"> <span>Run build and type checks without asking</span></label></fieldset>
+        <fieldset class="gen-fieldset"><legend>Keep secrets out of reach</legend><label class="gen-opt"><input type="checkbox" id="denySecrets" name="denySecrets" checked> <span>Block reads of secrets: <code>.env</code> files, <code>secrets/</code>, <code>*.pem</code>, <code>~/.ssh</code>, <code>~/.aws</code>, cloud and CLI credentials</span></label><label class="gen-opt"><input type="checkbox" id="keepEnvExample" name="keepEnvExample" checked> <span>Still let it read <code>.env.example</code></span></label></fieldset>
+        <fieldset class="gen-fieldset"><legend>Shell commands: <code>curl</code> and <code>wget</code></legend><label class="gen-opt"><input type="radio" id="cc-net-deny" name="net" value="deny" checked> <span>Deny</span></label><label class="gen-opt"><input type="radio" id="cc-net-ask" name="net" value="ask"> <span>Ask each time</span></label><label class="gen-opt"><input type="radio" id="cc-net-none" name="net" value="none"> <span>Leave alone</span></label></fieldset>
+        <fieldset class="gen-fieldset"><legend>Shell commands: <code>rm -rf</code></legend><label class="gen-opt"><input type="radio" id="cc-rm-deny" name="rm" value="deny" checked> <span>Deny</span></label><label class="gen-opt"><input type="radio" id="cc-rm-ask" name="rm" value="ask"> <span>Ask each time</span></label><label class="gen-opt"><input type="radio" id="cc-rm-none" name="rm" value="none"> <span>Leave alone</span></label></fieldset>
+        <fieldset class="gen-fieldset"><legend>Shell commands: <code>git push</code></legend><p class="tool-hint">Choosing ask also denies force pushes.</p><label class="gen-opt"><input type="radio" id="cc-push-deny" name="push" value="deny" checked> <span>Deny</span></label><label class="gen-opt"><input type="radio" id="cc-push-ask" name="push" value="ask"> <span>Ask each time</span></label><label class="gen-opt"><input type="radio" id="cc-push-none" name="push" value="none"> <span>Leave alone</span></label></fieldset>
+        <fieldset class="gen-fieldset"><legend>Other guardrails</legend><div class="gen-row"><label class="tool-label" for="cc-mode">Starting mode</label><select id="cc-mode" name="mode" class="gen-select"><option value="default" selected>Default: ask before edits and commands</option><option value="acceptEdits">Accept edits: no prompt for file edits</option><option value="plan">Plan: read-only until you approve a plan</option></select></div><label class="gen-opt"><input type="checkbox" id="deploy" name="deploy" checked> <span>Ask before publish and deploy commands, and deny <code>terraform destroy</code></span></label><label class="gen-opt"><input type="checkbox" id="blockBypass" name="blockBypass" checked> <span>Block bypass mode, so <code>--dangerously-skip-permissions</code> can't turn every prompt off</span></label></fieldset>
+        <fieldset class="gen-fieldset"><legend>Sandbox</legend><p class="tool-hint">The sandbox limits what shell commands can reach at the operating-system level. Rules only match the text Claude writes.</p><label class="gen-opt"><input type="checkbox" id="sandbox" name="sandbox" checked> <span>Turn the sandbox on for shell commands</span></label><label class="gen-opt"><input type="checkbox" id="strictSandbox" name="strictSandbox" checked> <span>Strict mode: Claude can't retry a blocked command outside the sandbox</span></label><label class="gen-opt"><input type="checkbox" id="failIfUnavailable" name="failIfUnavailable"> <span>Refuse to start if the sandbox can't run<span class="gen-hint">Supported on macOS, Linux and WSL2 only.</span></span></label><label class="gen-opt"><input type="checkbox" id="autoAllowSandboxed" name="autoAllowSandboxed"> <span>Skip prompts for commands that run inside the sandbox<span class="gen-hint">Fewer prompts. Deny and ask rules still apply.</span></span></label></fieldset>
+        <fieldset class="gen-fieldset"><legend>Network hosts for the sandbox</legend><p class="tool-hint">Pre-allow the hosts your commands need. Anything else prompts, unless you turn on the strict option.</p><div class="gen-chips"><label class="gen-opt gen-chip"><input type="checkbox" id="cc-preset-github" name="preset-github"> <span>GitHub</span></label><label class="gen-opt gen-chip"><input type="checkbox" id="cc-preset-npm" name="preset-npm"> <span>npm registry</span></label><label class="gen-opt gen-chip"><input type="checkbox" id="cc-preset-pypi" name="preset-pypi"> <span>PyPI</span></label><label class="gen-opt gen-chip"><input type="checkbox" id="cc-preset-go" name="preset-go"> <span>Go modules</span></label><label class="gen-opt gen-chip"><input type="checkbox" id="cc-preset-crates" name="preset-crates"> <span>crates.io</span></label></div><div class="gen-row"><label class="tool-label" for="cc-hosts">Other hosts, one per line</label><textarea id="cc-hosts" name="customHosts" class="tool-input tool-input-short" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="api.example.com&#10;*.internal.example.com"></textarea></div><label class="gen-opt"><input type="checkbox" id="strictAllowlist" name="strictAllowlist"> <span>Block every other host instead of asking<span class="gen-hint">Needs Claude Code 2.1.219 or later. Only works from the personal file, because a repository can't turn it on.</span></span></label></fieldset>
+      </div>
+      <div class="gen-out">
+        <h3 id="cc-out-h">Your settings file</h3>
+        <p class="tool-hint">Save it as <code id="cc-file">.claude/settings.json</code>. It is plain JSON, so it has no comments.</p>
+        <pre class="tool-pre gen-pre" tabindex="0" aria-labelledby="cc-out-h"><code id="cc-out"></code></pre>
+        <div class="tool-actions">
+          <button type="submit" class="tool-btn" id="cc-copy-json">Copy settings.json</button>
+          <button type="button" class="tool-btn tool-btn-quiet" id="cc-reset">Reset choices</button>
+        </div>
+        <p class="tool-note" id="cc-verdict" aria-live="polite"></p>
+        <ul class="gen-notes" id="cc-notes" hidden></ul>
+        <h3 id="cc-attr-h">Add a link back</h3>
+        <p class="tool-hint">JSON can't hold a comment, so put the credit in your README and your commit message instead.</p>
+        <pre class="tool-pre gen-pre gen-pre-short" tabindex="0" aria-label="README snippet"><code id="cc-readme"></code></pre>
+        <div class="tool-actions"><button type="button" class="tool-btn tool-btn-quiet" id="cc-copy-readme">Copy README snippet</button></div>
+        <pre class="tool-pre gen-pre gen-pre-short" tabindex="0" aria-label="Commit message"><code id="cc-commit"></code></pre>
+        <div class="tool-actions"><button type="button" class="tool-btn tool-btn-quiet" id="cc-copy-commit">Copy commit message</button></div>
+      </div>
+    </div>
+  </form>
+</div>
+  </div></section>
+  <article class="prose wrap-narrow">
+    <h2 id="how-to-use">How to use it</h2>
+    <ol><li>Choose your project type, and what Claude may run without asking.</li><li>Choose what to deny or ask about, then turn the sandbox on and list the hosts your commands need.</li><li>Press <strong>Copy settings.json</strong> and save it as <code>.claude/settings.json</code> in your project root. For every project on the machine, pick the personal file and save it as <code>~/.claude/settings.json</code>.</li><li>Start Claude Code in that folder and run <code>/permissions</code> to see the rules and the file each one came from. Project allow rules only apply after you accept the workspace trust dialog.</li><li>Add the README snippet or the commit message so the next person knows where the file came from, and rerun the <a href="/tools/claude-code-settings-scanner/">settings scanner</a> whenever the file changes.</li></ol>
+    <p>Every key was checked against the official docs on December 5, 2026: <a href="https://code.claude.com/docs/en/settings-reference">settings reference</a>, <a href="https://code.claude.com/docs/en/permissions">permissions</a> and <a href="https://code.claude.com/docs/en/sandboxing">sandboxing</a>. The output is strict JSON, because those docs say a comment or a trailing comma is a syntax error.</p>
+    <h2 id="what-it-checks">What it writes</h2>
+    <ul><li><code>permissions.allow</code>, <code>ask</code> and <code>deny</code> hold the rules. Claude Code checks deny first, then ask, then allow, and the first match decides. Read deny rules cover secrets, and <code>Read(!./.env.example)</code> carves one file back out.</li><li><code>permissions.defaultMode</code> sets the starting mode, and <code>permissions.disableBypassPermissionsMode</code> blocks bypass mode. This tool does not write <code>auto</code> or <code>bypassPermissions</code>, because they don't take effect from a project file.</li><li><code>sandbox.enabled</code> turns the sandbox on. <code>sandbox.allowUnsandboxedCommands: false</code> is strict mode. <code>sandbox.failIfUnavailable</code> and <code>sandbox.autoAllowBashIfSandboxed</code> are optional.</li><li><code>sandbox.network.allowedDomains</code> pre-allows hosts. <code>sandbox.network.strictAllowlist</code> blocks every other host, and it only works from your personal file.</li><li>The tool rates its own output with the same code as the <a href="/tools/claude-code-settings-scanner/">settings scanner</a>. The default choices come back with nothing flagged. Switch a guardrail off and the rating shows it.</li></ul>
+    <h2 id="limits">Honest limits</h2>
+    <ul><li>A deny or ask rule matches the command text Claude writes. The docs say <code>Bash(curl *)</code> doesn't stop <code>/usr/bin/curl</code> or <code>sh -c 'curl ...'</code>, and <code>Bash(git push *)</code> doesn't stop <code>git -C . push</code>. The sandbox is what holds at the operating-system level.</li><li>Read deny rules are not a complete block. The docs say they don't cover a script that opens files itself, or a command like <code>grep -r pattern .</code> that reads files without naming them.</li><li>Allow rules run project code. <code>npm test</code> runs whatever your test script says, and the agent can edit that script first.</li><li>Hiding <code>~/.ssh</code> can break git over SSH inside the sandbox. An HTTPS remote avoids that.</li><li>Settings change between Claude Code versions. Check the keys against the docs for your version. Educational, not a guarantee.</li></ul>
+    <h2 id="read-more">Read more</h2>
+    <ul><li><a href="/tools/claude-code-settings-scanner/">Claude Code settings scanner</a></li><li><a href="/articles/ai-coding-agent-permissions-audit.html">A 10-minute AI coding agent permissions audit</a></li><li><a href="/articles/stop-ai-agent-reading-env-secrets.html">How to stop your AI coding agent reading .env and secrets</a></li><li><a href="/articles/dangerously-skip-permissions-safe.html">Is --dangerously-skip-permissions safe?</a></li><li><a href="/badges/">README badges for your repo</a></li></ul>
+  </article>
+  <div class="wrap-narrow">
+    <div class="cta-box reveal">
+      <h2>Map what your agent can reach first</h2>
+      <p>A config file only helps if it matches what your agent can actually reach. The free Agent Blast Radius Checklist walks you through that, with starter files you can use today.</p>
+      <p><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=tool-cta&amp;utm_campaign=tool-claude-config-gen">Get the free checklist</a></p>
+      <p class="fine">Free on Gumroad. This site has no forms, cookies or trackers. Prefer a weekly note? <a href="https://paxtechservices.substack.com">Read the PTS newsletter on Substack</a>.</p>
+    </div>
+    <h2>More free tools</h2>
+    <div class="tool-more"><a class="btn btn-ghost" href="/tools/mcp-tool-diff/">MCP tool-list diff checker</a><a class="btn btn-ghost" href="/tools/claude-code-settings-scanner/">Claude Code settings scanner</a><a class="btn btn-ghost" href="/tools/codex-config-generator/">Codex config generator</a><a class="btn btn-ghost" href="/tools/bitcoin-script-type-checker/">Bitcoin script-type checker</a></div>
+    <p class="fine">Tool checked December 5, 2026. Educational, not financial or legal advice.</p>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/" aria-label="PTS home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">IT consulting and security since 2017</span></p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/tools/">Free tools</a>
+      <a href="/questions/">Questions</a>
+      <a href="/glossary/">Glossary</a>
+      <a href="/ai-blockchain/">AI + blockchain guides</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=blast-radius-1">Free checklist</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Starter repo</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=blast-radius-1">PTS store</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices on X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Privacy Policy</a>
+      <a href="https://paxtechnologyservices.com/terms">Terms and Conditions</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Free guide shortcut">
+  <div class="wrap">
+    <p>Free 9-page checklist and starter files.</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=tool-nav&amp;utm_campaign=tool-claude-config-gen">Get the free checklist</a>
+  </div>
+</aside>
+<script src="/assets/site.a3812b0fb5.js" defer integrity="sha384-YbyAV7xEEpPdR2qBQRkAnif4/91QUT0y9A/HU+0Wo8P+G7H45kO0LzBPKFSXdSeE" crossorigin="anonymous"></script>
+<script src="/assets/settings-scan.13263424ac.js" defer integrity="sha384-pnN4OpEahzarx9Gx47dVr2J3cnzj7e1cPik6L8rLlyqgnwhfK1OlmUXDcZUgT4wV" crossorigin="anonymous"></script>
+<script src="/assets/claude-config-gen.f33e24db1b.js" defer integrity="sha384-ML6nkFTFWCgOmdb3dbWgxTtsjJ+awMcCNrm8+HiUo7irkfckhpnpuLJkaNCGsAuI" crossorigin="anonymous"></script>
+</body>
+</html>

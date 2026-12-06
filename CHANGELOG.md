@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Site: Claude Code config generator, Codex config generator and README badges (`/tools/claude-code-config-generator/`, `/tools/codex-config-generator/`, `/badges/`). All client-side, with tests that parse every generated JSON and TOML file and check that the settings scanner rates generated Claude Code configs clean.
+
 ## 0.3.0 - 2026-12-05
 
 ### Added

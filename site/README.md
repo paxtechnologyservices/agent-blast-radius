@@ -62,3 +62,16 @@ npm run test:tools
 ```
 
 The MCP and Bitcoin tests cross-check the JS against `tools/mcp_pin.py` and `tools/classify_spk.py` when `python3` is available. To add a tool, add an entry to `TOOLS` and the copy in `TOOL_UI` and `TOOL_COPY` in `site/build.py`.
+
+## Config generators and badges
+
+`/tools/claude-code-config-generator/` and `/tools/codex-config-generator/` are tool pages like the rest. Their logic is in `site/static/js/tools/claude-config-gen.js` and `codex-config-gen.js` (exposed as `PTSClaudeConfigGen` and `PTSCodexConfigGen`). `site/gen_pages.py` holds their form markup and copy, and `build.py` merges them into `TOOLS`, `TOOL_UI` and `TOOL_COPY`.
+
+Every key a generator can write is listed in its `KEYS` array, and the tests fail if the output uses any other key. When you add a setting, check it against the official docs first, then add it to `KEYS`.
+
+`/badges/` and the static SVGs in `docs/badges/` are built by `gen_pages.py` (`BADGES`, `badge_svg`). The badges are self-declared, and the page says so. To add one, add an entry to `BADGES` and write what has to be true for it.
+
+```bash
+npm run test:tools    # JS logic, scanner rating of generated configs, built pages
+npm run test:toml     # TOML and rules-file validity (Python 3.11+ for tomllib, plus node)
+```

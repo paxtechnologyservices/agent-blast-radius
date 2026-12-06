@@ -2,7 +2,7 @@
 
 Small Python 3 CLIs from PTS, no extra runtime packages. Each one also has an installable subdirectory if you prefer `pip install` from git.
 
-In-browser versions, when published, live on the [tools page](https://agents.paxtechnologyservices.com/tools/?utm_source=github&utm_medium=readme&utm_campaign=tools).
+In-browser versions, when published, live on the [tools page](https://agents.paxtechnologyservices.com/tools/?utm_source=github&utm_medium=readme&utm_campaign=tools), along with a [Claude Code config generator](https://agents.paxtechnologyservices.com/tools/claude-code-config-generator/?utm_source=github&utm_medium=readme&utm_campaign=tools), a [Codex config generator](https://agents.paxtechnologyservices.com/tools/codex-config-generator/?utm_source=github&utm_medium=readme&utm_campaign=tools) and [README badges](https://agents.paxtechnologyservices.com/badges/?utm_source=github&utm_medium=readme&utm_campaign=tools).
 
 | Tool | What it does | Docs |
 | --- | --- | --- |
