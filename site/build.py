@@ -15,10 +15,12 @@ import os
 import re
 import shutil
 import sys
+import unicodedata
 from pathlib import Path
 from urllib.parse import urlparse
 
 import gen_pages
+import i18n_pages
 import seo_pages
 
 BASE = os.environ.get("BASE_URL", "https://agents.paxtechnologyservices.com").rstrip("/")
@@ -361,6 +363,7 @@ def brand_watermark(side: str = "right", *, eager: bool = False, kind: str = "")
 def slugify(text: str) -> str:
     text = re.sub(r"<[^>]+>", "", text)
     text = html.unescape(text)
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
     text = text.lower()
     text = re.sub(r"[^a-z0-9]+", "-", text).strip("-")
     if not text:
@@ -544,8 +547,13 @@ def sticky(medium: str, blurb: str, offer=None) -> str:
 </aside>"""
 
 
-def page(title, desc, path, body, jsonld, *, cta_medium="nav", noindex=False, sticky_medium="sticky", sticky_blurb="Free 9-page checklist and starter files.", current="", offer=None, extra_js=()):
+def page(title, desc, path, body, jsonld, *, cta_medium="nav", noindex=False, sticky_medium="sticky", sticky_blurb="Free 9-page checklist and starter files.", current="", offer=None, extra_js=(), lang="en", alternates=None, chrome=None, og_type=None):
     canon = absurl(path if path != "/" else "/")
+    B = sys.modules[__name__]
+    if alternates is None and lang == "en":
+        alternates = i18n_pages.alternates_for(B, path)
+    hreflang_tags = i18n_pages.hreflang_tags(alternates)
+    locale_meta = i18n_pages.locale_meta(lang)
     og = absurl("/assets/" + bag.names["og.png"])
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     canon_tag = "" if noindex else f'<link rel="canonical" href="{html.escape(canon, True)}">'
@@ -570,7 +578,7 @@ def page(title, desc, path, body, jsonld, *, cta_medium="nav", noindex=False, st
         f'<script src="{html.escape(bag.url(name), True)}" defer {bag.sri_attr(name)}></script>' for name in extra_js
     )
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{i18n_pages.HREFLANG.get(lang, lang)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -579,13 +587,14 @@ def page(title, desc, path, body, jsonld, *, cta_medium="nav", noindex=False, st
 {verification_metas()}
 {robots}
 {canon_tag}
+{hreflang_tags}
 <link rel="alternate" type="application/atom+xml" title="PTS security notes" href="{html.escape(absurl('/feed.xml'), True)}">
 <meta name="theme-color" content="#082B66">
 <meta name="color-scheme" content="dark">
 <meta name="author" content="PTS">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="{csp.replace(chr(38), "&amp;")}">
-<meta property="og:type" content="{'article' if path.startswith('/articles/') else 'website'}">
+<meta property="og:type" content="{og_type or ('article' if path.startswith('/articles/') else 'website')}">{locale_meta}
 <meta property="og:site_name" content="PTS security notes">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
@@ -607,10 +616,10 @@ def page(title, desc, path, body, jsonld, *, cta_medium="nav", noindex=False, st
 {''.join(blocks)}
 </head>
 <body>
-{nav(current, cta_medium, offer)}
+{chrome['nav'] if chrome else i18n_pages.add_switcher(B, nav(current, cta_medium, offer), path)}
 {body}
-{footer()}
-{sticky(sticky_medium, sticky_blurb, offer)}
+{chrome['footer'] if chrome else i18n_pages.add_footer_langs(B, footer())}
+{chrome['sticky'] if chrome else sticky(sticky_medium, sticky_blurb, offer)}
 <script src="{html.escape(js, True)}" defer {bag.sri_attr('site.js')}></script>
 {extra_scripts}
 </body>
@@ -1505,6 +1514,7 @@ def write_static() -> None:
         css = css.replace(f'url("../fonts/{name}")', f'url("{hashed}")')
     css += seo_pages.css()
     css += gen_pages.css()
+    css += i18n_pages.css()
     css_min = minify_css(css)
     tmp_css = Path("/tmp/pts-site.css")
     tmp_css.write_text(css_min, encoding="utf-8")
@@ -1518,6 +1528,7 @@ def write_static() -> None:
     for t in TOOLS:
         bag.add(STATIC / "js" / "tools" / t["js"], t["js"])
     bag.add(STATIC / "js" / "tools" / "badges.js", "badges.js")
+    i18n_pages.add_js(sys.modules[__name__])
 
     img_dir = STATIC / "img"
     for img in img_dir.iterdir():
@@ -1540,12 +1551,14 @@ def write_meta(posts: list[dict]) -> None:
         + [(p["path"], "0.8", p["updated"]) for p in posts]
         + seo_pages.sitemap_urls()
         + gen_pages.sitemap_urls()
+        + i18n_pages.sitemap_urls(sys.modules[__name__])
     )
-    parts = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    parts = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for path, pri, mod in urls:
         loc = absurl(path if path != "/" else "/")
+        alts = i18n_pages.sitemap_alternates(sys.modules[__name__], path)
         parts.append(
-            f"<url><loc>{html.escape(loc)}</loc><lastmod>{mod}</lastmod><changefreq>weekly</changefreq><priority>{pri}</priority></url>"
+            f"<url><loc>{html.escape(loc)}</loc>{alts}<lastmod>{mod}</lastmod><changefreq>weekly</changefreq><priority>{pri}</priority></url>"
         )
     parts.append("</urlset>\n")
     (OUT / "sitemap.xml").write_text("".join(parts), encoding="utf-8")
@@ -1590,6 +1603,7 @@ def write_meta(posts: list[dict]) -> None:
         lines += ["- [%s](%s/l/%s): %s" % (g[1], STORE, g[3], g[2]) for g in AIB]
         lines += ["- [Bundle of all 10](%s/l/%s): all ten PDFs for $39" % (STORE, AIB_BUNDLE)]
     lines += seo_pages.llms_lines(sys.modules[__name__])
+    lines += i18n_pages.llms_lines(sys.modules[__name__])
     lines += ["", "## Optional", "", "- [Free checklist and starter files (open source)](%s)" % REPO, ""]
     (OUT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
     (OUT / "humans.txt").write_text(
@@ -1644,6 +1658,7 @@ def main() -> None:
         (OUT / "ai-blockchain" / "index.html").write_text(aib_page(), encoding="utf-8")
     seo_pages.build(sys.modules[__name__], posts)
     gen_pages.write_badges(sys.modules[__name__])
+    i18n_pages.build(sys.modules[__name__], posts)
     (OUT / "404.html").write_text(not_found(), encoding="utf-8")
     write_meta(posts)
     print("built", len(posts), "articles ->", OUT, "BASE=", BASE, "PREFIX=", PREFIX)

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seguridad de agentes de programación: qué puede alcanzar Claude Code | PTS</title>
+<meta name="description" content="Descubre qué pueden alcanzar Claude Code, Codex o Cursor en tu equipo y redúcelo con un checklist gratis, archivos de partida y guías en español.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/es/">
+<link rel="alternate" hreflang="en" href="https://agents.paxtechnologyservices.com/">
+<link rel="alternate" hreflang="es" href="https://agents.paxtechnologyservices.com/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://agents.paxtechnologyservices.com/pt/">
+<link rel="alternate" hreflang="x-default" href="https://agents.paxtechnologyservices.com/">
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-G+NV1o/YbQYNrqQD9Sf4rBq9+Ii3YzVgopxI8muIhf4=' 'sha256-nhb3NbRzN+WxNku6Gtu7N6DcsWeG6TXSU/AzuvJpfDk='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Seguridad de agentes de programación: qué puede alcanzar Claude Code | PTS">
+<meta property="og:description" content="Descubre qué pueden alcanzar Claude Code, Codex o Cursor en tu equipo y redúcelo con un checklist gratis, archivos de partida y guías en español.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/es/">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Seguridad de agentes de programación: qué puede alcanzar Claude Code | PTS">
+<meta name="twitter:description" content="Descubre qué pueden alcanzar Claude Code, Codex o Cursor en tu equipo y redúcelo con un checklist gratis, archivos de partida y guías en español.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.1ab43af5c1.css" integrity="sha384-JNPgPQWrPJeuZPUyEtl/2lGwzAuO+9m2ZCAxW7h3eesNec+F3b5iDtU0iFOvMz7L" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"Consultoría y asesoría de TI desde 2017: nube, servicios gestionados y seguridad, y ayuda a los equipos para adoptar la IA y la web3 con seguridad.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},{"@type":"WebSite","@id":"https://agents.paxtechnologyservices.com/es/#website","name":"PTS security notes","url":"https://agents.paxtechnologyservices.com/es/","inLanguage":"es","description":"Guías en lenguaje claro para quien programa con agentes de IA.","publisher":{"@id":"https://agents.paxtechnologyservices.com/#org"}},{"@type":"WebPage","@id":"https://agents.paxtechnologyservices.com/es/#home","url":"https://agents.paxtechnologyservices.com/es/","name":"Descubre qué puede alcanzar tu agente de programación","inLanguage":"es","isPartOf":{"@id":"https://agents.paxtechnologyservices.com/es/#website"}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"es","mainEntity":[{"@type":"Question","name":"¿Qué es el radio de impacto de un agente?","acceptedAnswer":{"@type":"Answer","text":"Es todo lo que tu agente de programación puede alcanzar porque hereda tu cuenta de usuario y tu terminal: archivos, variables de entorno, sesiones en la nube, servidores MCP y los comandos que puede ejecutar."}},{"@type":"Question","name":"¿Una lista deny frena todas las fugas?","acceptedAnswer":{"@type":"Answer","text":"No. La documentación oficial de Claude Code dice que las reglas deny no son un bloqueo completo. Los archivos de ignorado de Cursor no bloquean la terminal ni las herramientas MCP. Usa también un sandbox y mantén desactivados los modos que omiten todos los avisos en cualquier máquina con claves reales."}},{"@type":"Question","name":"¿Tengo que darte mi correo en esta web?","acceptedAnswer":{"@type":"Answer","text":"No. Esta web no tiene formularios, cookies ni rastreadores. El checklist gratuito está en Gumroad, que se encarga de la descarga."}},{"@type":"Question","name":"¿PTS está afiliada a Anthropic, OpenAI o Cursor?","acceptedAnswer":{"@type":"Answer","text":"No. PTS publica notas de seguridad independientes. Enlazamos la documentación oficial para que puedas comprobar tú mismo los nombres de los ajustes."}},{"@type":"Question","name":"¿Qué es Ship It Safe?","acceptedAnswer":{"@type":"Answer","text":"Un curso de PTS que sale el 15 de diciembre, en inglés. El checklist gratuito es el primer paso y el mejor sitio para empezar si quieres enterarte de cuándo esté disponible."}},{"@type":"Question","name":"¿Los archivos de partida funcionarán en mi máquina?","acceptedAnswer":{"@type":"Answer","text":"Son plantillas pequeñas y un script de inventario en bash. Léelos primero y pruébalos en un proyecto que no sea de producción. Consulta la documentación de cada herramienta para tu versión."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/es" aria-label="Inicio de PTS security notes"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Principal">
+    <a href="/es/guias">Guías</a>
+    <a href="/es/herramientas">Herramientas</a>
+    <a href="/es#about">Sobre PTS</a>
+    <span class="lang-switch" role="group" aria-label="Idioma"><a href="/" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="sr-only">English</span></a><a href="/es" lang="es" hreflang="es" aria-current="true"><span aria-hidden="true">ES</span><span class="sr-only">Español</span></a><a href="/pt" lang="pt" hreflang="pt-BR"><span aria-hidden="true">PT</span><span class="sr-only">Português</span></a></span>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=nav&amp;utm_campaign=es-home">Checklist gratis (en inglés)</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="hero has-watermark" aria-label="Introducción">
+  <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+  <div class="brand-watermark brand-watermark-left brand-watermark-hero" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Checklist gratis de PTS (en inglés)</p>
+      <h1>Descubre qué puede alcanzar tu agente de programación</h1>
+      <p class="lead">Tu agente usa la misma terminal que tú. Si tú puedes abrir .env, hacer push a main o hablar con producción, el agente también. Mapea ese alcance en 15 minutos y luego redúcelo.</p>
+      <div class="actions">
+        <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=home-hero&amp;utm_campaign=es-home">Obtener el checklist gratis (en inglés)</a>
+        <a class="btn btn-ghost" href="#guides">Ver las guías en español</a>
+      </div>
+      <p class="trust"><strong>Una hoja de trabajo de 9 páginas y archivos de partida.</strong> No hace falta tarjeta. El checklist está en inglés. Documentación oficial revisada el 3 de diciembre de 2026.</p>
+    </div>
+    <div class="hero-visual">
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=home-hero-image&amp;utm_campaign=es-home"><picture><source type="image/webp" srcset="/assets/checklist-mockup.652988dcdf.webp"><img src="/assets/checklist-mockup.6d7741bf22.png" width="880" height="880" alt="Portada del Agent Blast Radius Checklist gratuito de PTS, con el título y la primera página de la hoja de trabajo." decoding="async" fetchpriority="high"></picture></a>
+      <p class="hero-caption">El checklist gratuito de 9 páginas, con una hoja de trabajo para rellenar (en inglés).</p>
+    </div>
+  </div>
+</section>
+
+<section class="proof" id="proof">
+  <div class="wrap">
+    <div class="proof-intro">
+      <p class="proof-kicker">A la vista de todos</p>
+      <h2>Casos documentados, no historias inventadas</h2>
+    </div>
+    <div class="proof-grid"><article class="proof-card reveal"><p>Unos investigadores auditaron 200 aplicaciones desplegadas públicamente y creadas con Claude Code y Lovable. El 91 % tenía al menos una vulnerabilidad.</p><span class="src"><a href="https://arxiv.org/abs/2606.23130">arXiv 2606.23130</a></span></article><article class="proof-card reveal"><p>Apiiro encontró más de 100 000 archivos settings.local.json de Claude Code en repositorios públicos de GitHub. Unos 1100 contenían secretos.</p><span class="src"><a href="https://arstechnica.com/ai/2026/11/claude-code-settings-files-expose-thousands-of-secrets-on-github/">Ars Technica, 9 de noviembre de 2026</a></span></article><article class="proof-card reveal"><p>Un desarrollador contó que un agente ejecutó drizzle-kit push --force contra una base de datos de producción y borró sus tablas.</p><span class="src"><a href="https://github.com/anthropics/claude-code/issues/27063">claude-code, issue 27063</a></span></article></div>
+  </div>
+</section>
+
+<section class="block" id="get">
+  <div class="wrap">
+    <p class="kicker">Qué incluye</p>
+    <h2 class="reveal">Una hoja de trabajo y archivos que sí vas a usar</h2>
+    <p class="lede reveal">El checklist es gratis. Es un PDF de 9 páginas con una hoja de trabajo para rellenar y los mismos archivos de partida que están en el repositorio de código abierto. Está en inglés.</p>
+    <div class="bento">
+      <div class="tile tile-lg reveal">
+        <picture><source type="image/webp" srcset="/assets/checklist-cover.20f3ea21c3.webp"><img src="/assets/checklist-cover.9564bd74ef.png" width="1280" height="720" alt="Portada ancha del Agent Blast Radius Checklist, con una vista previa de la hoja de trabajo a la derecha." loading="lazy" decoding="async"></picture>
+        <div class="btn-row"><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=home-includes&amp;utm_campaign=es-home">Descargar el checklist gratis (en inglés)</a>
+        <a class="btn btn-ghost" href="https://github.com/paxtechnologyservices/agent-blast-radius">Ver el repositorio de partida</a></div>
+      </div>
+      <div class="tile tile-sm reveal">
+        <h3>Qué hay en los archivos</h3>
+        <ul><li>Una hoja de inventario imprimible para anotar cada cuenta y cada rol</li><li>inventory.sh, que imprime solo nombres e identidades</li><li>Un .claude/settings.json de partida con deny, ask, sandbox y el modo bypass desactivado</li><li>Un config.toml de Codex de partida con workspace-write, aprobación bajo petición y red desactivada</li><li>Un bloque de gitignore para que los ajustes locales del agente no lleguen a git</li></ul>
+      </div>
+      <div class="tile mini reveal"><h3>Para quién es</h3><p>Para quien usa Claude Code, Codex o Cursor en una máquina que también guarda claves reales, sesiones en la nube o acceso a producción.</p></div>
+      <div class="tile mini reveal"><h3>Para quién no es</h3><p>Para quien busque una recomendación de compra o venta, o una herramienta que prometa un muro completo alrededor de un agente. Una lista deny es un cinturón de seguridad, no un muro.</p></div>
+      <div class="tile mini reveal">
+        <h3>Hecho para las herramientas que ya usas</h3>
+        <div class="tools"><span class="tool">Claude Code</span><span class="tool">Codex</span><span class="tool">Cursor</span></div>
+        <p>Los nombres de los ajustes se contrastan con la documentación oficial. Los límites se explican con palabras claras.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block block-tight has-watermark" id="how">
+  <div class="brand-watermark brand-watermark-right brand-watermark-how" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap">
+    <p class="kicker">Cómo reducirlo</p>
+    <h2 class="reveal">Tres pasos, en orden</h2>
+    <div class="steps"><article class="step reveal"><span class="num">1</span><h3>Mapea lo que puede alcanzar</h3><p>Ejecuta el inventario en la misma terminal que usas con el agente. Imprime solo nombres e identidades, nunca valores secretos.</p></article><article class="step reveal"><span class="num">2</span><h3>Mantén los secretos fuera de git</h3><p>Ignora hoy mismo los archivos .env y .claude/settings.local.json. Las aprobaciones locales son una de las formas en que los tokens acaban en repositorios públicos.</p></article><article class="step reveal"><span class="num">3</span><h3>Fija un valor por defecto seguro</h3><p>Deniega los archivos secretos, pide confirmación antes de los comandos de riesgo y activa el sandbox. Repite la revisión cada vez que añadas un servidor MCP o un acceso a la nube.</p></article></div>
+    <figure class="tile reveal term-frame" aria-label="Ejemplo de salida del script de inventario">
+      <div class="code-bar"><span>inventory.sh · salida de ejemplo, solo nombres</span></div>
+      <pre id="term-output" tabindex="0" data-script="$ ./inventory.sh
+== Who is the agent? ==
+dev
+/Users/dev/project
+
+== Env variable NAMES that look like secrets ==
+AWS_ACCESS_KEY_ID
+OPENAI_API_KEY
+DATABASE_URL
+
+== Logged-in accounts ==
+arn:aws:iam::123456789012:user/dev
+github.com as dev-user
+
+== Key files present ==
+~/.ssh   ~/.aws   .env
+
+== MCP config files ==
+found: .cursor/mcp.json
+">$ ./inventory.sh
+== Who is the agent? ==
+dev
+/Users/dev/project
+
+== Env variable NAMES that look like secrets ==
+AWS_ACCESS_KEY_ID
+OPENAI_API_KEY
+DATABASE_URL
+
+== Logged-in accounts ==
+arn:aws:iam::123456789012:user/dev
+github.com as dev-user
+
+== Key files present ==
+~/.ssh   ~/.aws   .env
+
+== MCP config files ==
+found: .cursor/mcp.json
+</pre>
+    </figure>
+  </div>
+</section>
+
+<section class="block" id="guides">
+  <div class="wrap">
+    <p class="kicker">Guías</p>
+    <h2 class="reveal">Notas en lenguaje claro, con fuentes a un clic</h2>
+    <p class="lede reveal">Guías prácticas, enlaces a la documentación oficial y los límites de cada control. <a class="nowrap" href="/es/guias">Ver todas las guías</a>.</p>
+    <div class="cards"><a class="card reveal" href="/es/guias/dangerously-skip-permissions-es-seguro"><h3>¿Es seguro --dangerously-skip-permissions? Claude Code y Codex sin avisos de permisos</h3><p>Qué desactivan realmente el modo bypass de Claude Code y el flag yolo de Codex, qué te sigue protegiendo y una forma más segura de tener menos avisos.</p><span class="more">Leer la guía</span></a><a class="card reveal" href="/es/guias/seguridad-servidor-mcp-lista-de-verificacion"><h3>Seguridad de servidores MCP: lista de verificación para Claude Code, Codex y Cursor</h3><p>Lista práctica para proteger servidores MCP en Claude Code, Codex y Cursor, basada en la documentación oficial, con lo que un servidor local puede tocar de verdad.</p><span class="more">Leer la guía</span></a><a class="card reveal" href="/es/guias/evitar-que-agente-lea-env-y-secretos"><h3>Cómo evitar que tu agente de programación lea .env y secretos</h3><p>Listas deny, archivos de ignorado y sandboxes para Claude Code, Codex y Cursor, con lo que cada control no bloquea.</p><span class="more">Leer la guía</span></a><a class="card reveal" href="/es/guias/auditoria-permisos-agente-de-codigo"><h3>Auditoría de permisos de un agente de programación en 10 minutos</h3><p>Una auditoría breve de los permisos de Claude Code, los ajustes de sandbox de Codex y los archivos de ignorado de Cursor, con documentación oficial para contrastar.</p><span class="more">Leer la guía</span></a></div>
+  </div>
+</section>
+
+<section class="block band" id="tools">
+  <div class="wrap">
+    <p class="kicker">Herramientas gratis</p>
+    <h2 class="reveal">Compruébalo aquí, en tu navegador</h2>
+    <p class="lede reveal">Tres comprobadores pequeños. Nada de lo que pegues se sube a ningún servidor. <a class="nowrap" href="/es/herramientas">Ver todas las herramientas</a>.</p>
+    <div class="cards"><a class="card reveal" href="/es/herramientas/comparador-herramientas-mcp">
+        <p class="kicker">Herramienta gratis</p>
+        <h3>Comparador de listas de herramientas MCP</h3>
+        <p>Pega dos resultados de tools/list. Verás qué es nuevo, qué se quitó y qué cambió, hasta un readOnlyHint que se invirtió.</p>
+        <span class="more">Abrir la herramienta</span>
+        </a><a class="card reveal" href="/es/herramientas/escaner-configuracion-claude-code">
+        <p class="kicker">Herramienta gratis</p>
+        <h3>Escáner de configuración de Claude Code</h3>
+        <p>Pega settings.json o settings.local.json. Señala reglas allow demasiado amplias, secretos guardados y protecciones que faltan.</p>
+        <span class="more">Abrir la herramienta</span>
+        </a><a class="card reveal" href="/es/herramientas/verificador-tipo-script-bitcoin">
+        <p class="kicker">Herramienta gratis</p>
+        <h3>Verificador de tipo de script de Bitcoin</h3>
+        <p>Pega un scriptPubKey o una dirección. Verás el tipo de salida y si hay una clave pública en la cadena.</p>
+        <span class="more">Abrir la herramienta</span>
+        </a></div>
+  </div>
+</section>
+
+<section class="block has-watermark" id="about">
+  <div class="brand-watermark brand-watermark-left brand-watermark-about" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="kicker">Sobre PTS</p>
+      <h2>Consultoría de TI y seguridad desde 2017</h2>
+      <p>PTS es una consultora de TI y asesoría que trabaja desde 2017. Cubre la nube, los servicios gestionados y la seguridad, y ayuda a los equipos a adoptar la IA y la web3 con seguridad.</p>
+      <p>Estas notas salen de esa misma práctica: lenguaje claro, documentación oficial y ninguna cifra ni testimonio inventado. En X estamos en <a href="https://x.com/paxtechservices">@paxtechservices</a>. La tienda está en <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=about&amp;utm_campaign=es-home">Gumroad</a>.</p>
+    </div>
+    <div class="reveal">
+      <p class="kicker">Preguntas frecuentes</p>
+      <h2>Respuestas cortas</h2>
+      <div class="faq"><details><summary>¿Qué es el radio de impacto de un agente?</summary><p>Es todo lo que tu agente de programación puede alcanzar porque hereda tu cuenta de usuario y tu terminal: archivos, variables de entorno, sesiones en la nube, servidores MCP y los comandos que puede ejecutar.</p></details><details><summary>¿Una lista deny frena todas las fugas?</summary><p>No. La documentación oficial de Claude Code dice que las reglas deny no son un bloqueo completo. Los archivos de ignorado de Cursor no bloquean la terminal ni las herramientas MCP. Usa también un sandbox y mantén desactivados los modos que omiten todos los avisos en cualquier máquina con claves reales.</p></details><details><summary>¿Tengo que darte mi correo en esta web?</summary><p>No. Esta web no tiene formularios, cookies ni rastreadores. El checklist gratuito está en Gumroad, que se encarga de la descarga.</p></details><details><summary>¿PTS está afiliada a Anthropic, OpenAI o Cursor?</summary><p>No. PTS publica notas de seguridad independientes. Enlazamos la documentación oficial para que puedas comprobar tú mismo los nombres de los ajustes.</p></details><details><summary>¿Qué es Ship It Safe?</summary><p>Un curso de PTS que sale el 15 de diciembre, en inglés. El checklist gratuito es el primer paso y el mejor sitio para empezar si quieres enterarte de cuándo esté disponible.</p></details><details><summary>¿Los archivos de partida funcionarán en mi máquina?</summary><p>Son plantillas pequeñas y un script de inventario en bash. Léelos primero y pruébalos en un proyecto que no sea de producción. Consulta la documentación de cada herramienta para tu versión.</p></details></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/es" aria-label="Inicio de PTS"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">Consultoría de TI y seguridad desde 2017</span></p>
+    <nav aria-label="Pie de página">
+      <a href="/es">Inicio</a>
+      <a href="/es/guias">Guías</a>
+      <a href="/es/herramientas">Herramientas gratis</a>
+      <a href="/" lang="en" hreflang="en">English</a>
+      <a href="/es" lang="es" hreflang="es">Español</a>
+      <a href="/pt" lang="pt-BR" hreflang="pt-BR">Português</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=es-home">Checklist gratis (en inglés)</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Repositorio de partida</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=es-home">Tienda de PTS</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices en X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Política de privacidad (en inglés)</a>
+      <a href="https://paxtechnologyservices.com/terms">Términos y condiciones (en inglés)</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Acceso rápido a la guía gratuita">
+  <div class="wrap">
+    <p>Checklist gratis de 9 páginas, hoja de trabajo y archivos de partida (en inglés).</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=sticky&amp;utm_campaign=es-home">Checklist gratis (en inglés)</a>
+  </div>
+</aside>
+<script src="/assets/site.caa2c34b35.js" defer integrity="sha384-GKHZjYshHfJeON9/88S12Hmk7h5YV9bM5jibPN0WhiKSn5/UBMmQjKVC0toBtYfk" crossorigin="anonymous"></script>
+
+</body>
+</html>

@@ -180,6 +180,8 @@
   /* ---------- page wiring ---------- */
   if (typeof document === "undefined") return;
 
+  const tr = (root.PTSI18N && root.PTSI18N.t) || function (s) { return s; };
+
   const EXAMPLE_BEFORE = JSON.stringify({
     tools: [
       { name: "read_file", description: "Read a file inside the project folder.", inputSchema: { type: "object", properties: { path: { type: "string" } }, required: ["path"] }, annotations: { readOnlyHint: true } },
@@ -216,8 +218,8 @@
       lastText = "";
       const box = el("div", "tool-msg tool-msg-bad");
       box.setAttribute("role", "alert");
-      box.appendChild(el("strong", "", "Cannot compare yet. "));
-      box.appendChild(document.createTextNode(msg));
+      box.appendChild(el("strong", "", tr("Cannot compare yet. ")));
+      box.appendChild(document.createTextNode(tr(msg)));
       out.appendChild(box);
     }
 
@@ -227,32 +229,32 @@
       lastText = res.text;
       clearOut();
       const head = el("div", "tool-summary " + (res.ok ? "is-ok" : "is-bad"));
-      head.appendChild(el("h3", "", res.ok ? "No changes. The tool list matches." : "Review before you approve"));
-      head.appendChild(el("p", "", res.counts.before + " tools before, " + res.counts.after + " after. " +
-        res.counts.NEW + " new, " + res.counts.REMOVED + " removed, " + res.counts.CHANGED + " changed."));
+      head.appendChild(el("h3", "", tr(res.ok ? "No changes. The tool list matches." : "Review before you approve")));
+      head.appendChild(el("p", "", tr(res.counts.before + " tools before, " + res.counts.after + " after. " +
+        res.counts.NEW + " new, " + res.counts.REMOVED + " removed, " + res.counts.CHANGED + " changed.")));
       out.appendChild(head);
-      res.warnings.forEach(function (w) { out.appendChild(el("p", "tool-note", w)); });
+      res.warnings.forEach(function (w) { out.appendChild(el("p", "tool-note", tr(w))); });
       if (!res.ok) {
         const ul = el("ul", "findings");
         res.items.forEach(function (it) {
           const li = el("li", "finding");
           const top = el("p", "finding-top");
-          top.appendChild(el("span", "badge badge-" + it.kind.toLowerCase(), it.kind));
+          top.appendChild(el("span", "badge badge-" + it.kind.toLowerCase(), tr(it.kind)));
           top.appendChild(document.createTextNode(" "));
           top.appendChild(el("code", "", it.name));
           li.appendChild(top);
-          if (it.kind === "NEW") li.appendChild(el("p", "finding-why", "Not in the before list. The agent would see a tool nobody approved."));
-          if (it.kind === "REMOVED") li.appendChild(el("p", "finding-why", "In the before list but missing now."));
+          if (it.kind === "NEW") li.appendChild(el("p", "finding-why", tr("Not in the before list. The agent would see a tool nobody approved.")));
+          if (it.kind === "REMOVED") li.appendChild(el("p", "finding-why", tr("In the before list but missing now.")));
           it.fields.forEach(function (f) {
             const box = el("div", "field-change");
-            box.appendChild(el("p", "field-name", "Changed: " + f.key));
-            if (f.hint) box.appendChild(el("p", "finding-why", f.hint));
+            box.appendChild(el("p", "field-name", tr("Changed: " + f.key)));
+            if (f.hint) box.appendChild(el("p", "finding-why", tr(f.hint)));
             const dl = el("dl", "diff");
             f.changes.forEach(function (c) {
               dl.appendChild(el("dt", "", c.path));
               const dd = el("dd");
-              const b = el("span", "diff-before"); b.appendChild(el("span", "sr-only", "Before: ")); b.appendChild(el("code", "", c.before));
-              const a = el("span", "diff-after"); a.appendChild(el("span", "sr-only", "After: ")); a.appendChild(el("code", "", c.after));
+              const b = el("span", "diff-before"); b.appendChild(el("span", "sr-only", tr("Before: "))); b.appendChild(el("code", "", tr(c.before)));
+              const a = el("span", "diff-after"); a.appendChild(el("span", "sr-only", tr("After: "))); a.appendChild(el("code", "", tr(c.after)));
               dd.appendChild(b); dd.appendChild(a);
               dl.appendChild(dd);
             });
@@ -262,13 +264,13 @@
           ul.appendChild(li);
         });
         out.appendChild(ul);
-        const copy = el("button", "tool-btn", "Copy report");
+        const copy = el("button", "tool-btn", tr("Copy report"));
         copy.type = "button";
         copy.addEventListener("click", function () {
           if (!navigator.clipboard) return;
           navigator.clipboard.writeText(lastText).then(function () {
-            copy.textContent = "Copied";
-            window.setTimeout(function () { copy.textContent = "Copy report"; }, 1600);
+            copy.textContent = tr("Copied");
+            window.setTimeout(function () { copy.textContent = tr("Copy report"); }, 1600);
           });
         });
         out.appendChild(copy);

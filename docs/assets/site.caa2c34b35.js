@@ -232,7 +232,7 @@ let pre = block && block.querySelector("pre");
 if (!pre || !navigator.clipboard) return;
 navigator.clipboard.writeText(pre.innerText).then(function () {
 let old = btn.textContent;
-btn.textContent = "Copied";
+btn.textContent = btn.getAttribute("data-copied") || "Copied";
 window.setTimeout(function () { btn.textContent = old; }, 1600);
 });
 });

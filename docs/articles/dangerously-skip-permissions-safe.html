@@ -8,6 +8,10 @@
 
 
 <link rel="canonical" href="https://agents.paxtechnologyservices.com/articles/dangerously-skip-permissions-safe.html">
+<link rel="alternate" hreflang="en" href="https://agents.paxtechnologyservices.com/articles/dangerously-skip-permissions-safe.html">
+<link rel="alternate" hreflang="es" href="https://agents.paxtechnologyservices.com/es/guias/dangerously-skip-permissions-es-seguro/">
+<link rel="alternate" hreflang="pt-BR" href="https://agents.paxtechnologyservices.com/pt/guias/dangerously-skip-permissions-e-seguro/">
+<link rel="alternate" hreflang="x-default" href="https://agents.paxtechnologyservices.com/articles/dangerously-skip-permissions-safe.html">
 <link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
 <meta name="theme-color" content="#082B66">
 <meta name="color-scheme" content="dark">
@@ -32,7 +36,7 @@
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/site.e13aee0c2f.css" integrity="sha384-lqdc+YsNJ4Fi5/e5MgwpurRTPWmgcS5e/1tkVsK8yx9Aw3Gz98FEhCz0bp4Oaj4p" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/site.1ab43af5c1.css" integrity="sha384-JNPgPQWrPJeuZPUyEtl/2lGwzAuO+9m2ZCAxW7h3eesNec+F3b5iDtU0iFOvMz7L" crossorigin="anonymous">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Is --dangerously-skip-permissions safe? Running Claude Code and Codex without prompts","description":"What Claude Code's bypass mode and Codex's yolo flag actually turn off, what still protects you, and a safer way to get fewer prompts.","datePublished":"2026-12-03","dateModified":"2026-12-03","mainEntityOfPage":"https://agents.paxtechnologyservices.com/articles/dangerously-skip-permissions-safe.html","image":"https://agents.paxtechnologyservices.com/assets/og.06bc422518.png","author":{"@type":"Organization","name":"PTS","@id":"https://agents.paxtechnologyservices.com/#org"},"publisher":{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"IT consulting and advisory since 2017, covering cloud, managed services and security, and helping teams adopt AI and web3 safely.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},"inLanguage":"en"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agents.paxtechnologyservices.com/guides/"},{"@type":"ListItem","position":3,"name":"Is --dangerously-skip-permissions safe? Running Claude Code and Codex without prompts","item":"https://agents.paxtechnologyservices.com/articles/dangerously-skip-permissions-safe.html"}]}</script>
 </head>
 <body>
@@ -47,7 +51,7 @@
     <a href="/ai-blockchain/">AI + blockchain</a>
     <a href="/#check">Self-check</a>
     <a href="/#about">About</a>
-    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article-nav&amp;utm_campaign=blast-radius-1">Get the free checklist</a>
+    <span class="lang-switch" role="group" aria-label="Language"><a href="/articles/dangerously-skip-permissions-safe.html" lang="en" hreflang="en" aria-current="true"><span aria-hidden="true">EN</span><span class="sr-only">English</span></a><a href="/es/guias/dangerously-skip-permissions-es-seguro" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="sr-only">Español</span></a><a href="/pt/guias/dangerously-skip-permissions-e-seguro" lang="pt" hreflang="pt-BR"><span aria-hidden="true">PT</span><span class="sr-only">Português</span></a></span><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article-nav&amp;utm_campaign=blast-radius-1">Get the free checklist</a>
   </nav>
 </div></header>
 <main id="main">
@@ -120,6 +124,8 @@
       <a href="/glossary/">Glossary</a>
       <a href="/ai-blockchain/">AI + blockchain guides</a>
       <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=blast-radius-1">Free checklist</a>
+      <a href="/es" lang="es" hreflang="es">Español</a>
+      <a href="/pt" lang="pt-BR" hreflang="pt-BR">Português</a>
       <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Starter repo</a>
       <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=blast-radius-1">PTS store</a>
       <a href="https://x.com/paxtechservices">@paxtechservices on X</a>
@@ -134,7 +140,7 @@
     <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article-sticky&amp;utm_campaign=blast-radius-1">Get the free checklist</a>
   </div>
 </aside>
-<script src="/assets/site.a3812b0fb5.js" defer integrity="sha384-YbyAV7xEEpPdR2qBQRkAnif4/91QUT0y9A/HU+0Wo8P+G7H45kO0LzBPKFSXdSeE" crossorigin="anonymous"></script>
+<script src="/assets/site.caa2c34b35.js" defer integrity="sha384-GKHZjYshHfJeON9/88S12Hmk7h5YV9bM5jibPN0WhiKSn5/UBMmQjKVC0toBtYfk" crossorigin="anonymous"></script>
 
 </body>
 </html>

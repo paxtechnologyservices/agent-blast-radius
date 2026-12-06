@@ -48,6 +48,30 @@
 - [Should I give an AI agent my seed phrase or private key?](https://agents.paxtechnologyservices.com/questions/should-i-give-an-ai-agent-my-seed-phrase-or-private-key/): No. Wallet makers say never share a seed phrase or enter it into software. Three safer ways to let an agent work with a wallet, and what to do if you pasted one.
 - [Glossary](https://agents.paxtechnologyservices.com/glossary/): 31 plain-English definitions with sources
 
+## Español
+
+- [PTS security notes en español](https://agents.paxtechnologyservices.com/es/)
+- [Herramientas gratis](https://agents.paxtechnologyservices.com/es/herramientas/)
+- [Comparador de listas de herramientas MCP](https://agents.paxtechnologyservices.com/es/herramientas/comparador-herramientas-mcp/): Pega dos resultados de tools/list. Verás qué es nuevo, qué se quitó y qué cambió, hasta un readOnlyHint que se invirtió.
+- [Escáner de configuración de Claude Code](https://agents.paxtechnologyservices.com/es/herramientas/escaner-configuracion-claude-code/): Pega settings.json o settings.local.json. Señala reglas allow demasiado amplias, secretos guardados y protecciones que faltan.
+- [Verificador de tipo de script de Bitcoin](https://agents.paxtechnologyservices.com/es/herramientas/verificador-tipo-script-bitcoin/): Pega un scriptPubKey o una dirección. Verás el tipo de salida y si hay una clave pública en la cadena.
+- [¿Es seguro --dangerously-skip-permissions? Claude Code y Codex sin avisos de permisos](https://agents.paxtechnologyservices.com/es/guias/dangerously-skip-permissions-es-seguro/): Qué desactivan realmente el modo bypass de Claude Code y el flag yolo de Codex, qué te sigue protegiendo y una forma más segura de tener menos avisos.
+- [Seguridad de servidores MCP: lista de verificación para Claude Code, Codex y Cursor](https://agents.paxtechnologyservices.com/es/guias/seguridad-servidor-mcp-lista-de-verificacion/): Lista práctica para proteger servidores MCP en Claude Code, Codex y Cursor, basada en la documentación oficial, con lo que un servidor local puede tocar de verdad.
+- [Cómo evitar que tu agente de programación lea .env y secretos](https://agents.paxtechnologyservices.com/es/guias/evitar-que-agente-lea-env-y-secretos/): Listas deny, archivos de ignorado y sandboxes para Claude Code, Codex y Cursor, con lo que cada control no bloquea.
+- [Auditoría de permisos de un agente de programación en 10 minutos](https://agents.paxtechnologyservices.com/es/guias/auditoria-permisos-agente-de-codigo/): Una auditoría breve de los permisos de Claude Code, los ajustes de sandbox de Codex y los archivos de ignorado de Cursor, con documentación oficial para contrastar.
+
+## Português (Brasil)
+
+- [PTS security notes em português](https://agents.paxtechnologyservices.com/pt/)
+- [Ferramentas grátis](https://agents.paxtechnologyservices.com/pt/ferramentas/)
+- [Comparador de listas de ferramentas MCP](https://agents.paxtechnologyservices.com/pt/ferramentas/comparador-ferramentas-mcp/): Cole dois resultados de tools/list. Veja o que é novo, o que saiu e o que mudou, até um readOnlyHint invertido.
+- [Scanner de configurações do Claude Code](https://agents.paxtechnologyservices.com/pt/ferramentas/scanner-configuracoes-claude-code/): Cole o settings.json ou o settings.local.json. Aponta regras allow amplas demais, segredos salvos e proteções ausentes.
+- [Verificador de tipo de script Bitcoin](https://agents.paxtechnologyservices.com/pt/ferramentas/verificador-tipo-script-bitcoin/): Cole um scriptPubKey ou um endereço. Veja o tipo de saída e se há uma chave pública on-chain.
+- [--dangerously-skip-permissions é seguro? Claude Code e Codex sem avisos de permissão](https://agents.paxtechnologyservices.com/pt/guias/dangerously-skip-permissions-e-seguro/): O que o modo bypass do Claude Code e a flag yolo do Codex realmente desligam, o que continua protegendo você e um jeito mais seguro de ter menos avisos.
+- [Segurança de servidores MCP: checklist para Claude Code, Codex e Cursor](https://agents.paxtechnologyservices.com/pt/guias/seguranca-servidor-mcp-checklist/): Um checklist prático para servidores MCP no Claude Code, Codex e Cursor, com base na documentação oficial, incluindo o que um servidor local consegue tocar de verdade.
+- [Como impedir que o seu agente de programação leia .env e segredos](https://agents.paxtechnologyservices.com/pt/guias/impedir-agente-de-ler-env-e-segredos/): Listas deny, arquivos de ignore e sandboxes para Claude Code, Codex e Cursor, com o que cada controle não bloqueia.
+- [Auditoria de permissões de um agente de programação em 10 minutos](https://agents.paxtechnologyservices.com/pt/guias/auditoria-de-permissoes-agente-de-codigo/): Uma auditoria rápida das permissões do Claude Code, das configurações de sandbox do Codex e dos arquivos de ignore do Cursor, com a documentação oficial para conferir.
+
 ## Optional
 
 - [Free checklist and starter files (open source)](https://github.com/paxtechnologyservices/agent-blast-radius)

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escáner de configuración de Claude Code | PTS</title>
+<meta name="description" content="Escáner gratuito de configuración de Claude Code. Pega settings.json o settings.local.json para detectar reglas allow arriesgadas, secretos y reglas deny que faltan, con reglas más seguras para añadir. Funciona en tu navegador.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/es/herramientas/escaner-configuracion-claude-code/">
+<link rel="alternate" hreflang="en" href="https://agents.paxtechnologyservices.com/tools/claude-code-settings-scanner/">
+<link rel="alternate" hreflang="es" href="https://agents.paxtechnologyservices.com/es/herramientas/escaner-configuracion-claude-code/">
+<link rel="alternate" hreflang="pt-BR" href="https://agents.paxtechnologyservices.com/pt/ferramentas/scanner-configuracoes-claude-code/">
+<link rel="alternate" hreflang="x-default" href="https://agents.paxtechnologyservices.com/tools/claude-code-settings-scanner/">
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-QiIlp0u4K811MXJOstmXEO0ad9aMC9kJb4EaabdAgtE=' 'sha256-0THf2gwFK+7teoNRsJKKd/C+BwrOpna7mNQUI0QUjFQ='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Escáner de configuración de Claude Code | PTS">
+<meta property="og:description" content="Escáner gratuito de configuración de Claude Code. Pega settings.json o settings.local.json para detectar reglas allow arriesgadas, secretos y reglas deny que faltan, con reglas más seguras para añadir. Funciona en tu navegador.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/es/herramientas/escaner-configuracion-claude-code/">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Escáner de configuración de Claude Code | PTS">
+<meta name="twitter:description" content="Escáner gratuito de configuración de Claude Code. Pega settings.json o settings.local.json para detectar reglas allow arriesgadas, secretos y reglas deny que faltan, con reglas más seguras para añadir. Funciona en tu navegador.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.1ab43af5c1.css" integrity="sha384-JNPgPQWrPJeuZPUyEtl/2lGwzAuO+9m2ZCAxW7h3eesNec+F3b5iDtU0iFOvMz7L" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","SoftwareApplication"],"@id":"https://agents.paxtechnologyservices.com/es/herramientas/escaner-configuracion-claude-code/#app","name":"Escáner de configuración de Claude Code","url":"https://agents.paxtechnologyservices.com/es/herramientas/escaner-configuracion-claude-code/","description":"Escáner gratuito de configuración de Claude Code. Pega settings.json o settings.local.json para detectar reglas allow arriesgadas, secretos y reglas deny que faltan, con reglas más seguras para añadir. Funciona en tu navegador.","applicationCategory":"SecurityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"es","author":{"@type":"Organization","name":"PTS","@id":"https://agents.paxtechnologyservices.com/#org"},"publisher":{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"Consultoría y asesoría de TI desde 2017: nube, servicios gestionados y seguridad, y ayuda a los equipos para adoptar la IA y la web3 con seguridad.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},"isPartOf":{"@id":"https://agents.paxtechnologyservices.com/es/#website"},"datePublished":"2026-12-05","dateModified":"2026-12-05"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/es/"},{"@type":"ListItem","position":2,"name":"Herramientas gratis","item":"https://agents.paxtechnologyservices.com/es/herramientas/"},{"@type":"ListItem","position":3,"name":"Escáner de configuración de Claude Code","item":"https://agents.paxtechnologyservices.com/es/herramientas/escaner-configuracion-claude-code/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/es" aria-label="Inicio de PTS security notes"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Principal">
+    <a href="/es/guias">Guías</a>
+    <a href="/es/herramientas" aria-current="page">Herramientas</a>
+    <a href="/es#about">Sobre PTS</a>
+    <span class="lang-switch" role="group" aria-label="Idioma"><a href="/tools/claude-code-settings-scanner" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="sr-only">English</span></a><a href="/es/herramientas/escaner-configuracion-claude-code" lang="es" hreflang="es" aria-current="true"><span aria-hidden="true">ES</span><span class="sr-only">Español</span></a><a href="/pt/ferramentas/scanner-configuracoes-claude-code" lang="pt" hreflang="pt-BR"><span aria-hidden="true">PT</span><span class="sr-only">Português</span></a></span>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=nav&amp;utm_campaign=es-escaner-configuracion-claude-code">Checklist gratis (en inglés)</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="page-hero has-watermark" aria-label="Cabecera de la herramienta">
+  <div class="brand-watermark brand-watermark-right brand-watermark-page" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap article-hero guides-hero">
+    <p class="crumb"><a href="/es">PTS security notes</a> / <a href="/es/herramientas">Herramientas gratis</a> / Escáner de configuración de Claude Code</p>
+    <h1>Escáner de configuración de Claude Code</h1>
+    <p class="lede">Tu archivo de ajustes decide qué ejecuta Claude Code sin preguntar. Pégalo aquí y mira qué reglas allow son más amplias de lo que parecen, si se guardó algún secreto y qué protecciones faltan.</p>
+  </div>
+  </section>
+  <section class="block block-tight"><div class="wrap">
+    <h2 class="sr-only">La herramienta</h2>
+    <div class="tool-privacy"><p><strong>Funciona en tu navegador. No se sube nada.</strong> Lo que pegas se queda en esta página. No se envía, no se guarda y no se registra. La Content-Security-Policy de la página bloquea las peticiones de red de los scripts, y puedes comprobarlo en el código fuente.</p></div><noscript><p class="tool-noscript">Esta herramienta necesita JavaScript. Nunca contacta con ningún servidor, así que activar los scripts en esta página es seguro.</p></noscript>
+    <div class="tool-shell">
+  <div class="tool-field">
+    <label class="tool-label" for="scan-input">Pega tu archivo de ajustes</label>
+    <p class="tool-hint" id="scan-hint">El contenido de .claude/settings.json, .claude/settings.local.json o ~/.claude/settings.json. Solo JSON plano.</p>
+    <textarea id="scan-input" class="tool-input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="scan-hint" placeholder='{"permissions": {"allow": [ ... ]}}'></textarea>
+  </div>
+  <div class="tool-actions">
+    <button type="button" class="tool-btn" id="scan-run">Escanear</button>
+    <button type="button" class="tool-btn tool-btn-quiet" id="scan-example">Cargar un ejemplo</button>
+    <button type="button" class="tool-btn tool-btn-quiet" id="scan-clear">Borrar</button>
+  </div>
+  <div id="scan-result" class="tool-result" aria-live="polite"></div>
+</div>
+  </div></section>
+  <article class="prose wrap-narrow">
+    <h2 id="como-usarla">Cómo usarla</h2>
+    <ol><li>Abre el archivo que quieres revisar: <code>.claude/settings.json</code> (compartido), <code>.claude/settings.local.json</code> (solo tuyo) o <code>~/.claude/settings.json</code> (todos los proyectos).</li><li>Copia el archivo entero en el recuadro y pulsa <strong>Escanear</strong>.</li><li>Trabaja de arriba abajo, empezando por lo de gravedad alta. Si aparece un secreto, rótalo antes que nada.</li><li>Combina las reglas sugeridas con tus listas actuales. No reemplaces tu archivo por ellas.</li></ol>
+    <p>La sintaxis de las reglas se contrastó con la documentación oficial de Claude Code el 5 de diciembre de 2026: <a href="https://code.claude.com/docs/es/permissions">permisos</a> y <a href="https://code.claude.com/docs/es/settings">ajustes</a>.</p>
+    <h2 id="que-comprueba">Qué comprueba</h2>
+    <ul><li>Reglas allow muy amplias: <code>Bash(*)</code>, <code>curl</code> y <code>wget</code>, <code>rm</code>, <code>git push</code>, intérpretes y ejecutores, CLI de la nube, comodines de <code>WebFetch</code>, rutas de archivo que abarcan toda tu carpeta personal y aprobaciones de servidores MCP enteros.</li><li>Cadenas con pinta de secreto en cualquier parte del archivo, incluidos los comandos aprobados y el bloque <code>env</code>. Las coincidencias se muestran ocultas en parte.</li><li>Reglas deny y ask que faltan para archivos secretos, <code>git push</code>, <code>curl</code>, <code>wget</code> y <code>rm -rf</code>, además de los ajustes del sandbox y del modo bypass.</li><li>Reglas que Claude Code acepta pero nunca aplica, como una regla deny <code>Write(path)</code> o una regla allow que empieza por <code>mcp__*</code>.</li></ul>
+    <h2 id="limites">Límites reales</h2>
+    <ul><li>La comprobación sigue la documentación y trabaja sobre el texto de la regla. La documentación dice que una regla deny sobre un comando no es una frontera de seguridad, porque formas como <code>/usr/bin/curl</code> o <code>sh -c</code> se cuelan. Activa también el sandbox.</li><li>Lee un solo archivo. Claude Code combina ajustes de usuario, de proyecto, locales y gestionados, así que una regla de otro archivo puede cambiar el resultado.</li><li>La detección de secretos se basa en patrones. Puede pasar por alto formatos propios y puede marcar cadenas inofensivas.</li><li>Los nombres de los ajustes cambian entre versiones. Consulta la documentación de la tuya.</li><li>Es una revisión rápida, no una auditoría de seguridad.</li></ul>
+    <h2 id="mas-informacion">Más información</h2>
+    <ul><li><a href="https://dev.to/paxtechnologyservices/your-claude-code-approvals-can-hold-your-api-keys-check-your-repo-today-4g47">Tus aprobaciones de Claude Code pueden guardar tus claves de API. Revisa tu repositorio hoy (en inglés)</a></li><li><a href="/es/guias/auditoria-permisos-agente-de-codigo/">Auditoría de permisos de un agente de programación en 10 minutos</a></li><li><a href="https://github.com/paxtechnologyservices/agent-blast-radius/blob/main/tools/claude-settings-scan/README.md">¿Prefieres la terminal? La herramienta de línea de comandos claude-settings-scan (en inglés)</a></li></ul>
+  </article>
+  <div class="wrap-narrow">
+    <div class="cta-box reveal">
+      <h2>Parte de un valor por defecto seguro</h2>
+      <p>El Agent Blast Radius Checklist gratuito incluye un settings.json de partida con reglas deny, ask y sandbox, y una hoja de trabajo para todo lo que el escáner no puede ver. Está en inglés.</p>
+      <p><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=tool-cta&amp;utm_campaign=es-escaner-configuracion-claude-code">Obtener el checklist gratis (en inglés)</a></p>
+      <p class="fine">Gratis en Gumroad. Esta web no tiene formularios, cookies ni rastreadores. ¿Prefieres una nota semanal? <a href="https://paxtechservices.substack.com">Lee el boletín de PTS en Substack (en inglés)</a>.</p>
+    </div>
+    <h2>Más herramientas gratis</h2>
+    <div class="tool-more"><a class="btn btn-ghost" href="/es/herramientas/comparador-herramientas-mcp">Comparador de listas de herramientas MCP</a><a class="btn btn-ghost" href="/es/herramientas/verificador-tipo-script-bitcoin">Verificador de tipo de script de Bitcoin</a></div>
+    <p class="fine">Herramienta revisada el 5 de diciembre de 2026. Solo con fines educativos. No es asesoría financiera ni legal.</p>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/es" aria-label="Inicio de PTS"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">Consultoría de TI y seguridad desde 2017</span></p>
+    <nav aria-label="Pie de página">
+      <a href="/es">Inicio</a>
+      <a href="/es/guias">Guías</a>
+      <a href="/es/herramientas">Herramientas gratis</a>
+      <a href="/" lang="en" hreflang="en">English</a>
+      <a href="/es" lang="es" hreflang="es">Español</a>
+      <a href="/pt" lang="pt-BR" hreflang="pt-BR">Português</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=es-escaner-configuracion-claude-code">Checklist gratis (en inglés)</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Repositorio de partida</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=es-escaner-configuracion-claude-code">Tienda de PTS</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices en X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Política de privacidad (en inglés)</a>
+      <a href="https://paxtechnologyservices.com/terms">Términos y condiciones (en inglés)</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Acceso rápido a la guía gratuita">
+  <div class="wrap">
+    <p>Checklist gratis de 9 páginas y archivos de partida (en inglés).</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=sticky&amp;utm_campaign=es-escaner-configuracion-claude-code">Checklist gratis (en inglés)</a>
+  </div>
+</aside>
+<script src="/assets/site.caa2c34b35.js" defer integrity="sha384-GKHZjYshHfJeON9/88S12Hmk7h5YV9bM5jibPN0WhiKSn5/UBMmQjKVC0toBtYfk" crossorigin="anonymous"></script>
+<script src="/assets/i18n-es.a77bef67ff.js" defer integrity="sha384-RUalZ7YgSJUIjc/Ko2Y7EdF+QaX8usAgB2loNSCJaY1PcpSNK1rU5RX7TJOseWtp" crossorigin="anonymous"></script>
+<script src="/assets/settings-scan.709ce8027b.js" defer integrity="sha384-CMrVmLuU9XkpNoTcbylqoWu+BUR7WCsTKe6TMVcQGK2ekBEYf2Ea5oX2+vRC1c2u" crossorigin="anonymous"></script>
+</body>
+</html>

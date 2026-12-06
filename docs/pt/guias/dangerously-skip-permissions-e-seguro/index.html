@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>--dangerously-skip-permissions é seguro? Claude Code e Codex sem avisos de permissão | PTS</title>
+<meta name="description" content="O que o modo bypass do Claude Code e a flag yolo do Codex realmente desligam, o que continua protegendo você e um jeito mais seguro de ter menos avisos.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/pt/guias/dangerously-skip-permissions-e-seguro/">
+<link rel="alternate" hreflang="en" href="https://agents.paxtechnologyservices.com/articles/dangerously-skip-permissions-safe.html">
+<link rel="alternate" hreflang="es" href="https://agents.paxtechnologyservices.com/es/guias/dangerously-skip-permissions-es-seguro/">
+<link rel="alternate" hreflang="pt-BR" href="https://agents.paxtechnologyservices.com/pt/guias/dangerously-skip-permissions-e-seguro/">
+<link rel="alternate" hreflang="x-default" href="https://agents.paxtechnologyservices.com/articles/dangerously-skip-permissions-safe.html">
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-Y1x4M4KBRvZfZnrhh8NSNswrGAKOuWuNwXrW6iv0iYQ=' 'sha256-zqvhl44WS5sqaCXdeB4UPXOqMEPfkqk4U5G6uRr8nzA='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="--dangerously-skip-permissions é seguro? Claude Code e Codex sem avisos de permissão | PTS">
+<meta property="og:description" content="O que o modo bypass do Claude Code e a flag yolo do Codex realmente desligam, o que continua protegendo você e um jeito mais seguro de ter menos avisos.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/pt/guias/dangerously-skip-permissions-e-seguro/">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="--dangerously-skip-permissions é seguro? Claude Code e Codex sem avisos de permissão | PTS">
+<meta name="twitter:description" content="O que o modo bypass do Claude Code e a flag yolo do Codex realmente desligam, o que continua protegendo você e um jeito mais seguro de ter menos avisos.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.1ab43af5c1.css" integrity="sha384-JNPgPQWrPJeuZPUyEtl/2lGwzAuO+9m2ZCAxW7h3eesNec+F3b5iDtU0iFOvMz7L" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"--dangerously-skip-permissions é seguro? Claude Code e Codex sem avisos de permissão","description":"O que o modo bypass do Claude Code e a flag yolo do Codex realmente desligam, o que continua protegendo você e um jeito mais seguro de ter menos avisos.","datePublished":"2026-12-03","dateModified":"2026-12-03","mainEntityOfPage":"https://agents.paxtechnologyservices.com/pt/guias/dangerously-skip-permissions-e-seguro/","image":"https://agents.paxtechnologyservices.com/assets/og.06bc422518.png","author":{"@type":"Organization","name":"PTS","@id":"https://agents.paxtechnologyservices.com/#org"},"publisher":{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"Consultoria e assessoria de TI desde 2017: nuvem, serviços gerenciados e segurança, e apoio para equipes adotarem IA e web3 com segurança.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},"inLanguage":"pt-BR"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/pt/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://agents.paxtechnologyservices.com/pt/guias/"},{"@type":"ListItem","position":3,"name":"--dangerously-skip-permissions é seguro? Claude Code e Codex sem avisos de permissão","item":"https://agents.paxtechnologyservices.com/pt/guias/dangerously-skip-permissions-e-seguro/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/pt" aria-label="Página inicial do PTS security notes"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Principal">
+    <a href="/pt/guias" aria-current="page">Guias</a>
+    <a href="/pt/ferramentas">Ferramentas</a>
+    <a href="/pt#about">Sobre a PTS</a>
+    <span class="lang-switch" role="group" aria-label="Idioma"><a href="/articles/dangerously-skip-permissions-safe.html" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="sr-only">English</span></a><a href="/es/guias/dangerously-skip-permissions-es-seguro" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="sr-only">Español</span></a><a href="/pt/guias/dangerously-skip-permissions-e-seguro" lang="pt" hreflang="pt-BR" aria-current="true"><span aria-hidden="true">PT</span><span class="sr-only">Português</span></a></span>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=nav&amp;utm_campaign=pt-dangerously-skip-permissions-e-seguro">Checklist grátis (em inglês)</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="page-hero has-watermark" aria-label="Cabeçalho do artigo">
+  <div class="brand-watermark brand-watermark-right brand-watermark-page" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap-narrow article-hero">
+    <p class="crumb"><a href="/pt">PTS security notes</a> / <a href="/pt/guias">Guias</a></p>
+    <h1>--dangerously-skip-permissions é seguro? Claude Code e Codex sem avisos de permissão</h1>
+    <p class="meta">Por PTS · Publicado em 3 de dezembro de 2026 · Atualizado em 3 de dezembro de 2026 · Documentação verificada em 3 de dezembro de 2026</p>
+    <nav class="toc" aria-label="Nesta página"><h2>Nesta página</h2><ol><li><a href="#o-que-o-modo-bypass-do-claude-code-faz">O que o modo bypass do Claude Code faz</a></li><li><a href="#o-que-continua-valendo-no-modo-bypass">O que continua valendo no modo bypass</a></li><li><a href="#protecoes-embutidas-em-torno-do-interruptor">Proteções embutidas em torno do interruptor</a></li><li><a href="#um-meio-termo-menos-avisos-sem-bypass">Um meio-termo: menos avisos sem bypass</a></li><li><a href="#o-que-o-equivalente-do-codex-faz">O que o equivalente do Codex faz</a></li><li><a href="#quando-o-modo-sem-avisos-faz-sentido">Quando o modo sem avisos faz sentido</a></li><li><a href="#resposta-rapida-para-o-seu-caso">Resposta rápida para o seu caso</a></li><li><a href="#quer-o-checklist">Quer o checklist?</a></li></ol></nav>
+  </div>
+  </section>
+  <article class="prose wrap-narrow"><p>Resposta curta: não na sua máquina do dia a dia. A Anthropic e a OpenAI dizem isso na própria documentação, e os motivos são concretos. Este guia mostra o que os interruptores de "pular todos os avisos" desligam, o que continua valendo e como reduzir a fadiga de avisos sem entregar a sua conta inteira para o agente.</p>
+<h2 id="o-que-o-modo-bypass-do-claude-code-faz">O que o modo bypass do Claude Code faz</h2>
+<p>O Claude Code tem vários modos de permissão. O mais permissivo é o <code>bypassPermissions</code>. A tabela da Anthropic diz que o que roda sem perguntar é "Tudo", e que o melhor uso é "Somente contêineres isolados e máquinas virtuais" (<a href="https://code.claude.com/docs/pt/permission-modes">modos de permissão</a>).</p>
+<p>Ele é ativado na inicialização, com <code>claude --permission-mode bypassPermissions</code> ou com a flag antiga <code>--dangerously-skip-permissions</code>. Você não consegue entrar nesse modo a partir de uma sessão que começou sem ele.</p>
+<p>A documentação traz um aviso claro: o <code>bypassPermissions</code> "não oferece proteção contra injeção de prompt nem ações não intencionais". Injeção de prompt é quando um texto que o agente lê, como uma página da web, uma issue ou um arquivo de um repositório que você clonou, traz instruções que o agente depois segue. Com os avisos desligados, nada segura isso.</p>
+<h2 id="o-que-continua-valendo-no-modo-bypass">O que continua valendo no modo bypass</h2>
+<p>Nem tudo é desligado. Segundo a mesma página:</p>
+<ul><li>As regras deny continuam bloqueando em todos os modos, inclusive no <code>bypassPermissions</code>.</li><li>As regras allow não têm efeito nesse modo, porque tudo já está permitido.</li><li>As ferramentas que batem com uma regra ask explícita continuam pedindo confirmação.</li><li>As remoções reconhecidas com <code>rm</code> e <code>rmdir</code> em caminhos críticos continuam pedindo confirmação.</li></ul>
+<p>Por isso uma lista deny nas suas configurações ainda vale a pena, mesmo que você pretenda trabalhar sem avisos. Lembre dos limites dela: as regras deny cobrem as ferramentas internas do Claude e alguns comandos de shell, não todas as formas de um script ler um arquivo. Quem impõe limites no nível do sistema operacional é o sandbox. Há mais sobre isso em <a href="/pt/guias/impedir-agente-de-ler-env-e-segredos/">Como impedir que o seu agente de programação leia .env e segredos</a>.</p>
+<h2 id="protecoes-embutidas-em-torno-do-interruptor">Proteções embutidas em torno do interruptor</h2>
+<p>O Claude Code adiciona algumas proteções próprias:</p>
+<ul><li>No Linux e no macOS, ele se recusa a iniciar em modo bypass como root ou com <code>sudo</code>. Essa checagem é ignorada dentro de um sandbox reconhecido. Para execuções autônomas em contêiner, a Anthropic indica a configuração de contêiner de desenvolvimento dela, que roda o Claude Code como usuário sem privilégios (<a href="https://code.claude.com/docs/pt/devcontainer">documentação do contêiner de desenvolvimento</a>).</li><li>Um repositório não consegue ativá-lo por você. Se <code>"bypassPermissions"</code> aparecer como <code>defaultMode</code> em <code>.claude/settings.json</code> ou em <code>.claude/settings.local.json</code>, ele não tem efeito e a sessão começa no modo Manual.</li><li>Administradores podem bloquear o modo por completo definindo <code>permissions.disableBypassPermissionsMode</code> como <code>"disable"</code> nas configurações gerenciadas.</li></ul>
+<h2 id="um-meio-termo-menos-avisos-sem-bypass">Um meio-termo: menos avisos sem bypass</h2>
+<p>Se o seu problema de verdade é "avisos demais", a Anthropic sugere o modo auto. No modo auto, um segundo modelo, o classificador, revisa as ações no seu lugar, com verificações de segurança em segundo plano. A documentação diz que, desde a versão v2.1.283 do Claude Code, ele é o modo inicial das sessões interativas de terminal e do VS Code, e que as versões anteriores o usam em certos planos pagos. Confira a sua versão e o seu modo com <code>Shift+Tab</code>.</p>
+<p>Outras opções da mesma página:</p>
+<ul><li><code>acceptEdits</code>: as edições de arquivos e os comandos comuns do sistema de arquivos rodam sem perguntar, e todo o resto continua perguntando. Combina bem quando você vai revisar o diff de qualquer jeito.</li><li><code>plan</code>: o agente explora e propõe, sem editar o seu código-fonte.</li><li><code>dontAsk</code>: tudo o que pediria confirmação é negado, o que ajuda em uma CI bem restrita.</li></ul>
+<h2 id="o-que-o-equivalente-do-codex-faz">O que o equivalente do Codex faz</h2>
+<p>O Codex tem duas camadas separadas: um modo de sandbox (o que ele pode fazer tecnicamente) e uma política de aprovação (quando ele deve perguntar). Essa separação dá uma distinção útil (<a href="https://developers.openai.com/codex/agent-approvals-security">aprovações e segurança do agente</a>).</p>
+<ul><li><code>--ask-for-approval never</code> (ou <code>-a never</code>) só interrompe as perguntas. Funciona com todos os modos de sandbox, então <code>--sandbox workspace-write --ask-for-approval never</code> continua mantendo o sandbox do sistema operacional ativo.</li><li><code>--dangerously-bypass-approvals-and-sandbox</code>, com o alias <code>--yolo</code>, é diferente. A documentação o descreve como "No sandbox; no approvals (not recommended)". Equivale a <code>--sandbox danger-full-access</code> sem avisos.</li></ul>
+<p>Se você quer menos interrupções, mude o lado da aprovação e mantenha o sandbox. A documentação também descreve uma política de aprovação granular, que mantém algumas categorias de aviso interativas e recusa as outras, e um modo de revisão automática que envia os pedidos de aprovação elegíveis para um agente revisor em vez de enviar para você.</p>
+<p>Outra regra do Codex que vale conhecer: chamadas destrutivas a aplicativos ou ferramentas MCP sempre exigem aprovação quando a ferramenta declara uma anotação destrutiva, a menos que ela declare uma anotação de somente leitura.</p>
+<h2 id="quando-o-modo-sem-avisos-faz-sentido">Quando o modo sem avisos faz sentido</h2>
+<p>Os dois fabricantes apontam para o mesmo lugar: um ambiente isolado. A OpenAI observa que dentro de um contêiner pode ser preciso usar <code>danger-full-access</code>, porque o sandbox do Linux pode não iniciar sob o Docker, e aí a fronteira é o contêiner. Ela também avisa que um projeto malicioso pode exfiltrar qualquer coisa disponível dentro do contêiner de desenvolvimento, inclusive as credenciais do Codex, então use esse padrão somente com repositórios de confiança.</p>
+<p>O nosso checklist para um ambiente descartável, baseado nesses avisos:</p>
+<ol><li>Use um contêiner ou uma máquina virtual que você possa apagar. Não use a sessão do seu notebook do dia a dia.</li><li>Coloque só a pasta do projeto. Não monte <code>~/.ssh</code>, <code>~/.aws</code>, <code>~/.kube</code> nem a configuração da sua CLI de nuvem.</li><li>Dê um token de escopo estreito e vida curta para aquele único trabalho, nunca um acesso de administrador nem credenciais de produção.</li><li>Mantenha o repositório confiável. Não aponte um agente sem avisos para um código que você acabou de clonar de um desconhecido.</li><li>Limite o acesso de rede de saída se puder, porque é por ali que os dados saem.</li><li>Revise o resultado como qualquer outro pull request antes que ele chegue perto da <code>main</code>.</li></ol>
+<h2 id="resposta-rapida-para-o-seu-caso">Resposta rápida para o seu caso</h2>
+<ul><li>Máquina do dia a dia: fique no modo padrão ou no auto, mantenha uma lista deny e ative o sandbox.</li><li>Quer menos avisos: teste o modo auto, o <code>acceptEdits</code> ou o Codex com <code>on-request</code> e <code>workspace-write</code>.</li><li>Trabalho sem supervisão ou em lote: um contêiner ou uma máquina virtual descartável, sem credenciais de produção e só com um repositório de confiança.</li></ul>
+<p>Para ver o que o seu agente poderia alcançar hoje, rode o <a href="/articles/what-can-your-coding-agent-read.html">inventário de 15 minutos</a> (em inglês). Para as configurações em si, veja a <a href="/pt/guias/auditoria-de-permissoes-agente-de-codigo/">auditoria de permissões de 10 minutos</a>. Se o seu agente também usa servidores MCP, leia o <a href="/pt/guias/seguranca-servidor-mcp-checklist/">checklist de segurança para servidores MCP</a>.</p>
+<p>Os nomes de configurações e flags deste artigo foram conferidos na documentação oficial do Claude Code e do Codex em 3 de dezembro de 2026. As ferramentas mudam rápido, então confira a sua versão. Os links para a documentação da OpenAI levam a páginas em inglês.</p>
+<h2 id="quer-o-checklist">Quer o checklist?</h2>
+<p>A PTS fez um checklist grátis de 9 páginas, com uma planilha de trabalho e arquivos iniciais para Claude Code e Codex. Ele está em inglês: <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article&amp;utm_campaign=pt-dangerously-skip-permissions-safe">Agent Blast Radius Checklist no Gumroad</a>.</p></article>
+  <div class="wrap-narrow">
+    <div class="cta-box reveal">
+      <h2>Baixe o checklist grátis</h2>
+      <p>Uma planilha de 9 páginas e arquivos iniciais para Claude Code e Codex. O download é no Gumroad e o material está em inglês. Este site não coleta e-mails.</p>
+      <p><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article-box&amp;utm_campaign=pt-dangerously-skip-permissions-e-seguro">Baixar o checklist grátis (em inglês)</a></p>
+      <p class="fine">O checklist e os arquivos iniciais estão em inglês. Os guias deste site, em português.</p>
+    </div>
+    <h2>Continue lendo</h2>
+    <div class="related"><a class="card reveal" href="/pt/guias/auditoria-de-permissoes-agente-de-codigo"><h3>Auditoria de permissões de um agente de programação em 10 minutos</h3><p>Uma auditoria rápida das permissões do Claude Code, das configurações de sandbox do Codex e dos arquivos de ignore do Cursor, com a documentação oficial para conferir.</p><span class="more">Ler o guia</span></a><a class="card reveal" href="/pt/guias/impedir-agente-de-ler-env-e-segredos"><h3>Como impedir que o seu agente de programação leia .env e segredos</h3><p>Listas deny, arquivos de ignore e sandboxes para Claude Code, Codex e Cursor, com o que cada controle não bloqueia.</p><span class="more">Ler o guia</span></a><a class="card reveal" href="/pt/guias/seguranca-servidor-mcp-checklist"><h3>Segurança de servidores MCP: checklist para Claude Code, Codex e Cursor</h3><p>Um checklist prático para servidores MCP no Claude Code, Codex e Cursor, com base na documentação oficial, incluindo o que um servidor local consegue tocar de verdade.</p><span class="more">Ler o guia</span></a></div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/pt" aria-label="Página inicial da PTS"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">Consultoria de TI e segurança desde 2017</span></p>
+    <nav aria-label="Rodapé">
+      <a href="/pt">Início</a>
+      <a href="/pt/guias">Guias</a>
+      <a href="/pt/ferramentas">Ferramentas grátis</a>
+      <a href="/" lang="en" hreflang="en">English</a>
+      <a href="/es" lang="es" hreflang="es">Español</a>
+      <a href="/pt" lang="pt-BR" hreflang="pt-BR">Português</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=pt-dangerously-skip-permissions-e-seguro">Checklist grátis (em inglês)</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Repositório inicial</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=pt-dangerously-skip-permissions-e-seguro">Loja da PTS</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices no X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Política de privacidade (em inglês)</a>
+      <a href="https://paxtechnologyservices.com/terms">Termos e condições (em inglês)</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Atalho para o guia gratuito">
+  <div class="wrap">
+    <p>Faça seu inventário com o checklist grátis (em inglês).</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=sticky&amp;utm_campaign=pt-dangerously-skip-permissions-e-seguro">Checklist grátis (em inglês)</a>
+  </div>
+</aside>
+<script src="/assets/site.caa2c34b35.js" defer integrity="sha384-GKHZjYshHfJeON9/88S12Hmk7h5YV9bM5jibPN0WhiKSn5/UBMmQjKVC0toBtYfk" crossorigin="anonymous"></script>
+
+</body>
+</html>

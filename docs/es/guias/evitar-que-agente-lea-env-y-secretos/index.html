@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo evitar que tu agente de programación lea .env y secretos | PTS</title>
+<meta name="description" content="Listas deny, archivos de ignorado y sandboxes para Claude Code, Codex y Cursor, con lo que cada control no bloquea.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/es/guias/evitar-que-agente-lea-env-y-secretos/">
+<link rel="alternate" hreflang="en" href="https://agents.paxtechnologyservices.com/articles/stop-ai-agent-reading-env-secrets.html">
+<link rel="alternate" hreflang="es" href="https://agents.paxtechnologyservices.com/es/guias/evitar-que-agente-lea-env-y-secretos/">
+<link rel="alternate" hreflang="pt-BR" href="https://agents.paxtechnologyservices.com/pt/guias/impedir-agente-de-ler-env-e-segredos/">
+<link rel="alternate" hreflang="x-default" href="https://agents.paxtechnologyservices.com/articles/stop-ai-agent-reading-env-secrets.html">
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-bTwFZEPMnc3SgnRlV5hcHeGu3Kub3Ch/LTx4psZlQUw=' 'sha256-SofufzA63y3aomcnDNChMzH6FhN31xLHZJw5z/SQSAY='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Cómo evitar que tu agente de programación lea .env y secretos | PTS">
+<meta property="og:description" content="Listas deny, archivos de ignorado y sandboxes para Claude Code, Codex y Cursor, con lo que cada control no bloquea.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/es/guias/evitar-que-agente-lea-env-y-secretos/">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Cómo evitar que tu agente de programación lea .env y secretos | PTS">
+<meta name="twitter:description" content="Listas deny, archivos de ignorado y sandboxes para Claude Code, Codex y Cursor, con lo que cada control no bloquea.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.1ab43af5c1.css" integrity="sha384-JNPgPQWrPJeuZPUyEtl/2lGwzAuO+9m2ZCAxW7h3eesNec+F3b5iDtU0iFOvMz7L" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cómo evitar que tu agente de programación lea .env y secretos","description":"Listas deny, archivos de ignorado y sandboxes para Claude Code, Codex y Cursor, con lo que cada control no bloquea.","datePublished":"2026-12-03","dateModified":"2026-12-05","mainEntityOfPage":"https://agents.paxtechnologyservices.com/es/guias/evitar-que-agente-lea-env-y-secretos/","image":"https://agents.paxtechnologyservices.com/assets/og.06bc422518.png","author":{"@type":"Organization","name":"PTS","@id":"https://agents.paxtechnologyservices.com/#org"},"publisher":{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"Consultoría y asesoría de TI desde 2017: nube, servicios gestionados y seguridad, y ayuda a los equipos para adoptar la IA y la web3 con seguridad.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},"inLanguage":"es"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://agents.paxtechnologyservices.com/es/guias/"},{"@type":"ListItem","position":3,"name":"Cómo evitar que tu agente de programación lea .env y secretos","item":"https://agents.paxtechnologyservices.com/es/guias/evitar-que-agente-lea-env-y-secretos/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/es" aria-label="Inicio de PTS security notes"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Principal">
+    <a href="/es/guias" aria-current="page">Guías</a>
+    <a href="/es/herramientas">Herramientas</a>
+    <a href="/es#about">Sobre PTS</a>
+    <span class="lang-switch" role="group" aria-label="Idioma"><a href="/articles/stop-ai-agent-reading-env-secrets.html" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="sr-only">English</span></a><a href="/es/guias/evitar-que-agente-lea-env-y-secretos" lang="es" hreflang="es" aria-current="true"><span aria-hidden="true">ES</span><span class="sr-only">Español</span></a><a href="/pt/guias/impedir-agente-de-ler-env-e-segredos" lang="pt" hreflang="pt-BR"><span aria-hidden="true">PT</span><span class="sr-only">Português</span></a></span>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=nav&amp;utm_campaign=es-evitar-que-agente-lea-env-y-secretos">Checklist gratis (en inglés)</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="page-hero has-watermark" aria-label="Cabecera del artículo">
+  <div class="brand-watermark brand-watermark-right brand-watermark-page" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap-narrow article-hero">
+    <p class="crumb"><a href="/es">PTS security notes</a> / <a href="/es/guias">Guías</a></p>
+    <h1>Cómo evitar que tu agente de programación lea .env y secretos</h1>
+    <p class="meta">Por PTS · Publicado el 3 de diciembre de 2026 · Actualizado el 5 de diciembre de 2026 · Documentación revisada el 3 de diciembre de 2026</p>
+    <nav class="toc" aria-label="En esta página"><h2>En esta página</h2><ol><li><a href="#empieza-por-git-para-que-los-secretos-no-salgan-del-equipo">Empieza por git, para que los secretos no salgan del equipo</a></li><li><a href="#claude-code-deniega-los-archivos-y-luego-activa-el-sandbox">Claude Code: deniega los archivos y luego activa el sandbox</a></li><li><a href="#codex-primero-el-sandbox-y-la-red-apagada-salvo-que-la-necesites">Codex: primero el sandbox, y la red apagada salvo que la necesites</a></li><li><a href="#cursor-los-archivos-de-ignorado-ayudan-y-no-son-un-muro">Cursor: los archivos de ignorado ayudan, y no son un muro</a></li><li><a href="#un-orden-de-operaciones-breve">Un orden de operaciones breve</a></li><li><a href="#quieres-el-checklist-y-los-archivos-de-partida">¿Quieres el checklist y los archivos de partida?</a></li></ol></nav>
+  </div>
+  </section>
+  <article class="prose wrap-narrow"><p>La fuga habitual es aburrida. Un archivo <code>.env</code> está en el proyecto, un archivo de ajustes local guarda un token de API, o un agente ejecuta un comando de shell que puede leer todo lo que lee tu usuario. No necesitas un producto nuevo para reducirlo. Necesitas los controles que ya traen tus herramientas, usados a propósito y con una idea clara de sus límites.</p>
+<p>Este es un repaso práctico para Claude Code, Codex y Cursor. Los nombres de ajustes se contrastaron con la documentación oficial el 3 de diciembre de 2026. Comprueba tu versión antes de copiar nada a producción, y prueba primero en un proyecto que no sea de producción.</p>
+<h2 id="empieza-por-git-para-que-los-secretos-no-salgan-del-equipo">Empieza por git, para que los secretos no salgan del equipo</h2>
+<p>Apiiro encontró más de 100 000 archivos <code>.claude/settings.local.json</code> de Claude Code en repositorios públicos de GitHub, y unos 1100 contenían secretos, según <a href="https://arstechnica.com/ai/2026/11/claude-code-settings-files-expose-thousands-of-secrets-on-github/">informó Ars Technica el 9 de noviembre de 2026</a> (en inglés). Claude Code guarda en ese archivo local algunas aprobaciones de "no volver a preguntar" (<a href="https://code.claude.com/docs/es/permissions">permisos</a>).</p>
+<p>Añade esto hoy a tu <code>.gitignore</code>:</p>
+<div class="code-block"><div class="code-bar"><span>text</span><button type="button" class="copy-btn" data-copied="Copiado">Copiar</button></div><pre tabindex="0"><code class="lang-text">.claude/settings.local.json
+.env
+.env.*
+!.env.example</code></pre></div>
+<p>Eso evita un commit. No detiene a un agente que ya se está ejecutando en la carpeta. Las siguientes capas son las reglas deny, los archivos de ignorado y un sandbox.</p>
+<h2 id="claude-code-deniega-los-archivos-y-luego-activa-el-sandbox">Claude Code: deniega los archivos y luego activa el sandbox</h2>
+<p>En <code>.claude/settings.json</code> (o en tus ajustes de usuario, <code>~/.claude/settings.json</code>) puedes denegar la lectura de archivos secretos y de algunos comandos peligrosos. La referencia de ajustes de Anthropic muestra este patrón (<a href="https://code.claude.com/docs/es/settings-reference">referencia de ajustes</a>):</p>
+<div class="code-block"><div class="code-bar"><span>json</span><button type="button" class="copy-btn" data-copied="Copiado">Copiar</button></div><pre tabindex="0"><code class="lang-json">{
+  &quot;permissions&quot;: {
+    &quot;deny&quot;: [
+      &quot;Read(./.env)&quot;,
+      &quot;Read(./.env.*)&quot;,
+      &quot;Read(./secrets/**)&quot;,
+      &quot;Read(./config/credentials.json)&quot;,
+      &quot;Bash(curl *)&quot;
+    ]
+  }
+}</code></pre></div>
+<p>Importan dos límites, y vienen de la misma documentación:</p>
+<ul><li>Las reglas deny "no son un bloqueo completo". Se aplican a las herramientas de archivos integradas y a algunos comandos de Bash, como <code>cat .env</code>. No se aplican a un script que abre archivos por sí mismo, ni a un comando que lee archivos sin nombrarlos, como <code>grep -r pattern .</code>.</li><li>Una regla deny de Bash coincide con el comando tal como lo escribe Claude. <code>Bash(curl *)</code> no detiene <code>/usr/bin/curl</code> ni <code>sh -c 'curl …'</code>.</li></ul>
+<p>Para una aplicación a nivel del sistema operativo, activa el sandbox (<a href="https://code.claude.com/docs/es/sandboxing">sandbox</a>). Importa dónde pones estas entradas, porque las rutas del sandbox se resuelven según su prefijo (<a href="https://code.claude.com/docs/es/settings-reference">prefijos de ruta del sandbox</a>). <code>~/</code> es tu carpeta personal y <code>/</code> es una ruta absoluta, en cualquier archivo. Una ruta <code>./</code> o una ruta sin prefijo es relativa a la raíz del proyecto en los ajustes del proyecto, pero relativa a <code>~/.claude</code> en los ajustes de usuario.</p>
+<p>Así, el archivo del proyecto puede nombrar los archivos <code>.env</code> del proyecto:</p>
+<div class="code-block"><div class="code-bar"><span>json</span><button type="button" class="copy-btn" data-copied="Copiado">Copiar</button></div><pre tabindex="0"><code class="lang-json">{
+  &quot;sandbox&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;allowUnsandboxedCommands&quot;: false,
+    &quot;filesystem&quot;: {
+      &quot;denyRead&quot;: [&quot;./.env&quot;, &quot;./.env.*&quot;, &quot;~/.ssh&quot;, &quot;~/.aws/credentials&quot;]
+    }
+  }
+}</code></pre></div>
+<p>Ese bloque va en el <code>.claude/settings.json</code> de tu proyecto, donde <code>./.env</code> significa <code>&lt;project&gt;/.env</code>. En <code>~/.claude/settings.json</code>, el mismo <code>./.env</code> apuntaría dentro de <code>~/.claude</code>, así que deja ahí solo las entradas con <code>~/</code>:</p>
+<div class="code-block"><div class="code-bar"><span>json</span><button type="button" class="copy-btn" data-copied="Copiado">Copiar</button></div><pre tabindex="0"><code class="lang-json">{
+  &quot;sandbox&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;allowUnsandboxedCommands&quot;: false,
+    &quot;filesystem&quot;: {
+      &quot;denyRead&quot;: [&quot;~/.ssh&quot;, &quot;~/.aws/credentials&quot;]
+    }
+  }
+}</code></pre></div>
+<p>Las reglas deny <code>Read(./.env)</code> de más arriba son distintas. Las reglas de permisos tratan <code>./path</code> como relativo al directorio actual, así que funcionan en cualquiera de los dos archivos.</p>
+<p>El sandbox viene desactivado por defecto. Cuando está activo, las escrituras quedan limitadas, pero las lecturas siguen incluyendo la mayor parte de la máquina, con <code>~/.ssh</code> y <code>~/.aws/credentials</code>, a menos que añadas <code>filesystem.denyRead</code>. La red empieza cerrada y pasa por un proxy. Las variables de entorno se heredan, incluidos los secretos que ya estén en el entorno del proceso.</p>
+<p>El sandbox envuelve solo los comandos de shell. Las herramientas de archivos integradas (Read, Edit, Write, WebFetch), los servidores MCP, los hooks y varios procesos auxiliares se ejecutan fuera de él. Usa reglas deny para las herramientas de archivos y el sandbox para el shell, las dos cosas juntas.</p>
+<p>También puedes establecer <code>permissions.disableBypassPermissionsMode</code> en <code>"disable"</code> para que nadie pueda entrar en el modo bypass-permissions. Con esa clave, <code>--dangerously-skip-permissions</code> se ignora (<a href="https://code.claude.com/docs/es/settings-reference">referencia de ajustes</a>).</p>
+<p>Un archivo de partida que combina deny, ask, sandbox y bypass desactivado está en el <a href="https://github.com/paxtechnologyservices/agent-blast-radius">repositorio de partida de código abierto</a>.</p>
+<h2 id="codex-primero-el-sandbox-y-la-red-apagada-salvo-que-la-necesites">Codex: primero el sandbox, y la red apagada salvo que la necesites</h2>
+<p>Los valores por defecto del usuario viven en <code>~/.codex/config.toml</code>. Una configuración local prudente es un sandbox workspace-write, aprobación bajo petición y sin red dentro de ese sandbox (<a href="https://developers.openai.com/codex/config-basic">conceptos básicos de configuración</a>, <a href="https://developers.openai.com/codex/sandboxing">sandbox</a>):</p>
+<div class="code-block"><div class="code-bar"><span>toml</span><button type="button" class="copy-btn" data-copied="Copiado">Copiar</button></div><pre tabindex="0"><code class="lang-toml">sandbox_mode = &quot;workspace-write&quot;
+approval_policy = &quot;on-request&quot;
+
+[sandbox_workspace_write]
+network_access = false</code></pre></div>
+<p><code>workspace-write</code> permite que el agente edite dentro del espacio de trabajo y ejecute comandos locales rutinarios dentro de ese límite. <code>on-request</code> pregunta cuando el agente necesita salir de él. <code>danger-full-access</code> elimina los límites del sistema de archivos y de la red, y debe quedar desactivado en cualquier máquina con credenciales reales.</p>
+<p>Si un archivo antiguo todavía tiene <code>approval_policy = "untrusted"</code>, quítalo. Codex y ChatGPT Work ya no admiten ese valor, y puede impedir que el cliente arranque (<a href="https://developers.openai.com/codex/agent-approvals-security">aprobaciones y seguridad del agente</a>).</p>
+<h2 id="cursor-los-archivos-de-ignorado-ayudan-y-no-son-un-muro">Cursor: los archivos de ignorado ayudan, y no son un muro</h2>
+<p>Crea un <code>.cursorignore</code> en la raíz del proyecto, con la sintaxis de <code>.gitignore</code>. Cursor lo usa para bloquear el acceso de Agent, Tab y las menciones con <code>@</code> a esas rutas (<a href="https://cursor.com/docs/reference/ignore-file">archivo de ignorado</a>).</p>
+<div class="code-block"><div class="code-bar"><span>text</span><button type="button" class="copy-btn" data-copied="Copiado">Copiar</button></div><pre tabindex="0"><code class="lang-text">**/.env
+**/.env.*
+**/credentials.json
+**/secrets.json
+**/*.pem
+**/*.key</code></pre></div>
+<p>Cursor ya ignora por defecto los archivos <code>.env*</code>, junto con las entradas de <code>.gitignore</code>. Aun así conviene añadir un <code>.cursorignore</code> para credenciales, claves y carpetas de secretos que no estén cubiertas, y para tener una regla que se vea en el repositorio.</p>
+<p>La misma documentación, y la página de <a href="https://cursor.com/docs/agent/security">seguridad del agente</a> de Cursor, son claras sobre el límite: <code>.cursorignore</code> no bloquea la terminal ni las herramientas MCP. Trata los archivos de ignorado como un filtro de contexto, no como una frontera de seguridad. Mantén activos los avisos de aprobación para los comandos de terminal y ten cuidado con los modos de ejecución, que Cursor describe como protecciones de mejor esfuerzo y no como una frontera firme.</p>
+<h2 id="un-orden-de-operaciones-breve">Un orden de operaciones breve</h2>
+<ol><li>Añade el bloque de <code>.gitignore</code> y comprueba que <code>.env</code> y <code>.claude/settings.local.json</code> no estén ya en el historial de git.</li><li>Pon reglas deny y un sandbox de partida en los ajustes de Claude Code, o la configuración de Codex de arriba, o un <code>.cursorignore</code> si esa es tu herramienta.</li><li>Ejecuta el <a href="/articles/what-can-your-coding-agent-read.html">inventario de 15 minutos</a> (en inglés) en la misma terminal que usas con el agente. Confirma las cuentas y los nombres de variables de entorno que esperas, y solo esos.</li><li>Prueba un prompt inofensivo que le pida al agente leer <code>.env</code>. Lo que quieres es una denegación, un aviso o un error del sandbox, no el contenido del archivo.</li><li>Repite cuando añadas un servidor MCP, un acceso a la nube o un agente nuevo. La <a href="/es/guias/auditoria-permisos-agente-de-codigo/">auditoría de permisos</a> es un complemento de 10 minutos. Para los servidores en sí, usa la <a href="/es/guias/seguridad-servidor-mcp-lista-de-verificacion/">lista de verificación de seguridad para servidores MCP</a>.</li></ol>
+<p>Los modos que omiten todos los avisos, incluidos bypass-permissions o un sandbox de acceso total con las aprobaciones desactivadas, solo pertenecen a un contenedor o una máquina virtual desechable que no tenga credenciales de producción.</p>
+<h2 id="quieres-el-checklist-y-los-archivos-de-partida">¿Quieres el checklist y los archivos de partida?</h2>
+<p>El <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article&amp;utm_campaign=es-stop-ai-agent-reading-env-secrets">Agent Blast Radius Checklist</a> gratuito es una hoja de trabajo de 9 páginas más estos archivos de partida. Está en Gumroad y en inglés. Esta web no recoge correos. Los enlaces a la documentación de OpenAI y de Cursor llevan a páginas en inglés.</p></article>
+  <div class="wrap-narrow">
+    <div class="cta-box reveal">
+      <h2>Consigue el checklist gratis</h2>
+      <p>Una hoja de trabajo de 9 páginas y archivos de partida para Claude Code y Codex. Se descarga en Gumroad y está en inglés. Esta web no recoge correos.</p>
+      <p><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article-box&amp;utm_campaign=es-evitar-que-agente-lea-env-y-secretos">Obtener el checklist gratis (en inglés)</a></p>
+      <p class="fine">El checklist y los archivos de partida están en inglés. Las guías de esta web, en español.</p>
+    </div>
+    <h2>Sigue leyendo</h2>
+    <div class="related"><a class="card reveal" href="/es/guias/auditoria-permisos-agente-de-codigo"><h3>Auditoría de permisos de un agente de programación en 10 minutos</h3><p>Una auditoría breve de los permisos de Claude Code, los ajustes de sandbox de Codex y los archivos de ignorado de Cursor, con documentación oficial para contrastar.</p><span class="more">Leer la guía</span></a><a class="card reveal" href="/es/guias/dangerously-skip-permissions-es-seguro"><h3>¿Es seguro --dangerously-skip-permissions? Claude Code y Codex sin avisos de permisos</h3><p>Qué desactivan realmente el modo bypass de Claude Code y el flag yolo de Codex, qué te sigue protegiendo y una forma más segura de tener menos avisos.</p><span class="more">Leer la guía</span></a><a class="card reveal" href="/es/guias/seguridad-servidor-mcp-lista-de-verificacion"><h3>Seguridad de servidores MCP: lista de verificación para Claude Code, Codex y Cursor</h3><p>Lista práctica para proteger servidores MCP en Claude Code, Codex y Cursor, basada en la documentación oficial, con lo que un servidor local puede tocar de verdad.</p><span class="more">Leer la guía</span></a></div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/es" aria-label="Inicio de PTS"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">Consultoría de TI y seguridad desde 2017</span></p>
+    <nav aria-label="Pie de página">
+      <a href="/es">Inicio</a>
+      <a href="/es/guias">Guías</a>
+      <a href="/es/herramientas">Herramientas gratis</a>
+      <a href="/" lang="en" hreflang="en">English</a>
+      <a href="/es" lang="es" hreflang="es">Español</a>
+      <a href="/pt" lang="pt-BR" hreflang="pt-BR">Português</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=es-evitar-que-agente-lea-env-y-secretos">Checklist gratis (en inglés)</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Repositorio de partida</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=es-evitar-que-agente-lea-env-y-secretos">Tienda de PTS</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices en X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Política de privacidad (en inglés)</a>
+      <a href="https://paxtechnologyservices.com/terms">Términos y condiciones (en inglés)</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Acceso rápido a la guía gratuita">
+  <div class="wrap">
+    <p>Haz tu inventario con el checklist gratis (en inglés).</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=sticky&amp;utm_campaign=es-evitar-que-agente-lea-env-y-secretos">Checklist gratis (en inglés)</a>
+  </div>
+</aside>
+<script src="/assets/site.caa2c34b35.js" defer integrity="sha384-GKHZjYshHfJeON9/88S12Hmk7h5YV9bM5jibPN0WhiKSn5/UBMmQjKVC0toBtYfk" crossorigin="anonymous"></script>
+
+</body>
+</html>

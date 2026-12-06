@@ -262,6 +262,8 @@
   /* ---------- page wiring ---------- */
   if (typeof document === "undefined") return;
 
+  const tr = (root.PTSI18N && root.PTSI18N.t) || function (s) { return s; };
+
   const EXAMPLES = [
     ["Genesis block output (P2PK)", "4104678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5fac"],
     ["Genesis address (P2PKH)", "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"],
@@ -290,25 +292,25 @@
       if (r.error) {
         const box = el("div", "tool-msg tool-msg-bad");
         box.setAttribute("role", "alert");
-        box.appendChild(el("strong", "", "Cannot read that. "));
-        box.appendChild(document.createTextNode(r.error));
+        box.appendChild(el("strong", "", tr("Cannot read that. ")));
+        box.appendChild(document.createTextNode(tr(r.error)));
         out.appendChild(box);
         return;
       }
-      const label = r.exposed === true ? "Public key visible on-chain" : (r.exposed === false ? "Key not shown until spent" : "Unknown");
+      const label = tr(r.exposed === true ? "Public key visible on-chain" : (r.exposed === false ? "Key not shown until spent" : "Unknown"));
       const cls = r.exposed === true ? "is-bad" : (r.exposed === false ? "is-ok" : "is-warn");
       const head = el("div", "tool-summary " + cls);
-      head.appendChild(el("h3", "", r.kind));
+      head.appendChild(el("h3", "", tr(r.kind)));
       head.appendChild(el("p", "", label));
       out.appendChild(head);
-      out.appendChild(el("p", "", r.note));
+      out.appendChild(el("p", "", tr(r.note)));
       const dl = el("dl", "facts");
       function row(k, v) { dl.appendChild(el("dt", "", k)); const dd = el("dd"); dd.appendChild(el("code", "", v)); dl.appendChild(dd); }
       row("scriptPubKey (hex)", r.scriptHex);
-      row("Length", r.length + " bytes");
-      if (r.source === "address") row("Network", r.network + " (" + r.encoding + ")");
+      row(tr("Length"), tr(r.length + " bytes"));
+      if (r.source === "address") row(tr("Network"), r.network + " (" + r.encoding + ")");
       out.appendChild(dl);
-      out.appendChild(el("p", "tool-note", "This reads the script only. It cannot see the chain, so it cannot tell you whether this address has already spent. A reused address can already have its key public."));
+      out.appendChild(el("p", "tool-note", tr("This reads the script only. It cannot see the chain, so it cannot tell you whether this address has already spent. A reused address can already have its key public.")));
     }
 
     document.getElementById("btc-run").addEventListener("click", run);
@@ -316,7 +318,7 @@
     input.addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) run(); });
     if (exWrap) {
       EXAMPLES.forEach(function (ex) {
-        const b = el("button", "tool-btn tool-btn-quiet", ex[0]);
+        const b = el("button", "tool-btn tool-btn-quiet", tr(ex[0]));
         b.type = "button";
         b.addEventListener("click", function () { input.value = ex[1]; run(); });
         exWrap.appendChild(b);

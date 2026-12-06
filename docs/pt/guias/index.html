@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guias de segurança para agentes de programação | PTS</title>
+<meta name="description" content="Guias em linguagem simples sobre a segurança de Claude Code, Codex e Cursor: permissões, MCP, segredos e sandbox, com documentação oficial e limites explícitos.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/pt/guias/">
+<link rel="alternate" hreflang="en" href="https://agents.paxtechnologyservices.com/guides/">
+<link rel="alternate" hreflang="es" href="https://agents.paxtechnologyservices.com/es/guias/">
+<link rel="alternate" hreflang="pt-BR" href="https://agents.paxtechnologyservices.com/pt/guias/">
+<link rel="alternate" hreflang="x-default" href="https://agents.paxtechnologyservices.com/guides/">
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-KChxMzdAyp/uMeBfxfNYpZ/7pDM4vOZfNUuoUlNCOsg=' 'sha256-EqLmhDi47aQ8S1F/2K0Ko/fTsAINLnujmWlagRi589E='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Guias de segurança para agentes de programação | PTS">
+<meta property="og:description" content="Guias em linguagem simples sobre a segurança de Claude Code, Codex e Cursor: permissões, MCP, segredos e sandbox, com documentação oficial e limites explícitos.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/pt/guias/">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Guias de segurança para agentes de programação | PTS">
+<meta name="twitter:description" content="Guias em linguagem simples sobre a segurança de Claude Code, Codex e Cursor: permissões, MCP, segredos e sandbox, com documentação oficial e limites explícitos.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.1ab43af5c1.css" integrity="sha384-JNPgPQWrPJeuZPUyEtl/2lGwzAuO+9m2ZCAxW7h3eesNec+F3b5iDtU0iFOvMz7L" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Guias","inLanguage":"pt-BR","url":"https://agents.paxtechnologyservices.com/pt/guias/","isPartOf":{"@id":"https://agents.paxtechnologyservices.com/pt/#website"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/pt/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://agents.paxtechnologyservices.com/pt/guias/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/pt" aria-label="Página inicial do PTS security notes"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Principal">
+    <a href="/pt/guias" aria-current="page">Guias</a>
+    <a href="/pt/ferramentas">Ferramentas</a>
+    <a href="/pt#about">Sobre a PTS</a>
+    <span class="lang-switch" role="group" aria-label="Idioma"><a href="/guides" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="sr-only">English</span></a><a href="/es/guias" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="sr-only">Español</span></a><a href="/pt/guias" lang="pt" hreflang="pt-BR" aria-current="true"><span aria-hidden="true">PT</span><span class="sr-only">Português</span></a></span>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=nav&amp;utm_campaign=pt-guias">Checklist grátis (em inglês)</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="page-hero has-watermark" aria-label="Guias">
+  <div class="brand-watermark brand-watermark-right brand-watermark-page" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap article-hero guides-hero">
+    <p class="crumb"><a href="/pt">PTS security notes</a> / Guias</p>
+    <h1>Guias</h1>
+    <p class="lede">Notas em linguagem simples sobre a segurança de agentes de programação. Documentação oficial, limites explícitos e nenhum número inventado.</p>
+    <p class="notice-en">Há mais guias, por enquanto só em inglês: <a href="/guides" lang="en" hreflang="en">ver todos os guias em inglês</a>.</p>
+  </div>
+  </section>
+  <section class="block block-tight"><div class="wrap"><h2 class="sr-only">Todos os guias</h2><div class="cards"><a class="card reveal" href="/pt/guias/dangerously-skip-permissions-e-seguro"><p class="kicker">3 de dezembro de 2026</p><h3>--dangerously-skip-permissions é seguro? Claude Code e Codex sem avisos de permissão</h3><p>O que o modo bypass do Claude Code e a flag yolo do Codex realmente desligam, o que continua protegendo você e um jeito mais seguro de ter menos avisos.</p><span class="more">Ler o guia</span></a><a class="card reveal" href="/pt/guias/seguranca-servidor-mcp-checklist"><p class="kicker">3 de dezembro de 2026</p><h3>Segurança de servidores MCP: checklist para Claude Code, Codex e Cursor</h3><p>Um checklist prático para servidores MCP no Claude Code, Codex e Cursor, com base na documentação oficial, incluindo o que um servidor local consegue tocar de verdade.</p><span class="more">Ler o guia</span></a><a class="card reveal" href="/pt/guias/impedir-agente-de-ler-env-e-segredos"><p class="kicker">3 de dezembro de 2026</p><h3>Como impedir que o seu agente de programação leia .env e segredos</h3><p>Listas deny, arquivos de ignore e sandboxes para Claude Code, Codex e Cursor, com o que cada controle não bloqueia.</p><span class="more">Ler o guia</span></a><a class="card reveal" href="/pt/guias/auditoria-de-permissoes-agente-de-codigo"><p class="kicker">3 de dezembro de 2026</p><h3>Auditoria de permissões de um agente de programação em 10 minutos</h3><p>Uma auditoria rápida das permissões do Claude Code, das configurações de sandbox do Codex e dos arquivos de ignore do Cursor, com a documentação oficial para conferir.</p><span class="more">Ler o guia</span></a></div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/pt" aria-label="Página inicial da PTS"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">Consultoria de TI e segurança desde 2017</span></p>
+    <nav aria-label="Rodapé">
+      <a href="/pt">Início</a>
+      <a href="/pt/guias">Guias</a>
+      <a href="/pt/ferramentas">Ferramentas grátis</a>
+      <a href="/" lang="en" hreflang="en">English</a>
+      <a href="/es" lang="es" hreflang="es">Español</a>
+      <a href="/pt" lang="pt-BR" hreflang="pt-BR">Português</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=pt-guias">Checklist grátis (em inglês)</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Repositório inicial</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=pt-guias">Loja da PTS</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices no X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Política de privacidade (em inglês)</a>
+      <a href="https://paxtechnologyservices.com/terms">Termos e condições (em inglês)</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Atalho para o guia gratuito">
+  <div class="wrap">
+    <p>Checklist grátis de 9 páginas e arquivos iniciais (em inglês).</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=sticky&amp;utm_campaign=pt-guias">Checklist grátis (em inglês)</a>
+  </div>
+</aside>
+<script src="/assets/site.caa2c34b35.js" defer integrity="sha384-GKHZjYshHfJeON9/88S12Hmk7h5YV9bM5jibPN0WhiKSn5/UBMmQjKVC0toBtYfk" crossorigin="anonymous"></script>
+
+</body>
+</html>

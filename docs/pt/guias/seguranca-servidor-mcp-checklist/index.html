@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Segurança de servidores MCP: checklist para Claude Code, Codex e Cursor | PTS</title>
+<meta name="description" content="Um checklist prático para servidores MCP no Claude Code, Codex e Cursor, com base na documentação oficial, incluindo o que um servidor local consegue tocar de verdade.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/pt/guias/seguranca-servidor-mcp-checklist/">
+<link rel="alternate" hreflang="en" href="https://agents.paxtechnologyservices.com/articles/mcp-server-security-checklist.html">
+<link rel="alternate" hreflang="es" href="https://agents.paxtechnologyservices.com/es/guias/seguridad-servidor-mcp-lista-de-verificacion/">
+<link rel="alternate" hreflang="pt-BR" href="https://agents.paxtechnologyservices.com/pt/guias/seguranca-servidor-mcp-checklist/">
+<link rel="alternate" hreflang="x-default" href="https://agents.paxtechnologyservices.com/articles/mcp-server-security-checklist.html">
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-gIiKxHiR75q6CGc0j4T4yW2l2bwny/E3RGrfmb+wH0o=' 'sha256-Bq3644m+akNAs7gfNgMFmuW2CYfJ7S96XV2WfkHHbJI='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Segurança de servidores MCP: checklist para Claude Code, Codex e Cursor | PTS">
+<meta property="og:description" content="Um checklist prático para servidores MCP no Claude Code, Codex e Cursor, com base na documentação oficial, incluindo o que um servidor local consegue tocar de verdade.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/pt/guias/seguranca-servidor-mcp-checklist/">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Segurança de servidores MCP: checklist para Claude Code, Codex e Cursor | PTS">
+<meta name="twitter:description" content="Um checklist prático para servidores MCP no Claude Code, Codex e Cursor, com base na documentação oficial, incluindo o que um servidor local consegue tocar de verdade.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.1ab43af5c1.css" integrity="sha384-JNPgPQWrPJeuZPUyEtl/2lGwzAuO+9m2ZCAxW7h3eesNec+F3b5iDtU0iFOvMz7L" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Segurança de servidores MCP: checklist para Claude Code, Codex e Cursor","description":"Um checklist prático para servidores MCP no Claude Code, Codex e Cursor, com base na documentação oficial, incluindo o que um servidor local consegue tocar de verdade.","datePublished":"2026-12-03","dateModified":"2026-12-03","mainEntityOfPage":"https://agents.paxtechnologyservices.com/pt/guias/seguranca-servidor-mcp-checklist/","image":"https://agents.paxtechnologyservices.com/assets/og.06bc422518.png","author":{"@type":"Organization","name":"PTS","@id":"https://agents.paxtechnologyservices.com/#org"},"publisher":{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"Consultoria e assessoria de TI desde 2017: nuvem, serviços gerenciados e segurança, e apoio para equipes adotarem IA e web3 com segurança.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},"inLanguage":"pt-BR"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/pt/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://agents.paxtechnologyservices.com/pt/guias/"},{"@type":"ListItem","position":3,"name":"Segurança de servidores MCP: checklist para Claude Code, Codex e Cursor","item":"https://agents.paxtechnologyservices.com/pt/guias/seguranca-servidor-mcp-checklist/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/pt" aria-label="Página inicial do PTS security notes"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Principal">
+    <a href="/pt/guias" aria-current="page">Guias</a>
+    <a href="/pt/ferramentas">Ferramentas</a>
+    <a href="/pt#about">Sobre a PTS</a>
+    <span class="lang-switch" role="group" aria-label="Idioma"><a href="/articles/mcp-server-security-checklist.html" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="sr-only">English</span></a><a href="/es/guias/seguridad-servidor-mcp-lista-de-verificacion" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="sr-only">Español</span></a><a href="/pt/guias/seguranca-servidor-mcp-checklist" lang="pt" hreflang="pt-BR" aria-current="true"><span aria-hidden="true">PT</span><span class="sr-only">Português</span></a></span>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=nav&amp;utm_campaign=pt-seguranca-servidor-mcp-checklist">Checklist grátis (em inglês)</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="page-hero has-watermark" aria-label="Cabeçalho do artigo">
+  <div class="brand-watermark brand-watermark-right brand-watermark-page" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap-narrow article-hero">
+    <p class="crumb"><a href="/pt">PTS security notes</a> / <a href="/pt/guias">Guias</a></p>
+    <h1>Segurança de servidores MCP: checklist para Claude Code, Codex e Cursor</h1>
+    <p class="meta">Por PTS · Publicado em 3 de dezembro de 2026 · Atualizado em 3 de dezembro de 2026 · Documentação verificada em 3 de dezembro de 2026</p>
+    <nav class="toc" aria-label="Nesta página"><h2>Nesta página</h2><ol><li><a href="#s-1-faca-o-inventario-de-cada-servidor-e-apague-os-que-voce-nao-usa">1. Faça o inventário de cada servidor e apague os que você não usa</a></li><li><a href="#s-2-trate-um-servidor-stdio-local-como-codigo-que-voce-escolheu-rodar">2. Trate um servidor stdio local como código que você escolheu rodar</a></li><li><a href="#s-3-fixe-o-publicador-e-a-versao">3. Fixe o publicador e a versão</a></li><li><a href="#s-4-nao-deixe-os-servidores-herdarem-o-seu-shell-inteiro">4. Não deixe os servidores herdarem o seu shell inteiro</a></li><li><a href="#s-5-limite-arquivos-e-rede-de-proposito">5. Limite arquivos e rede, de propósito</a></li><li><a href="#s-6-aprove-os-servidores-do-projeto-e-as-ferramentas-mcp-com-criterio">6. Aprove os servidores do projeto e as ferramentas MCP com critério</a></li><li><a href="#s-7-fique-de-olho-nas-descricoes-de-ferramentas-que-mudam">7. Fique de olho nas descrições de ferramentas que mudam</a></li><li><a href="#s-8-cuidado-com-tokens-e-proxies-em-servidores-remotos">8. Cuidado com tokens e proxies em servidores remotos</a></li><li><a href="#um-checklist-compacto">Um checklist compacto</a></li><li><a href="#paginas-oficiais-para-consultar-de-novo">Páginas oficiais para consultar de novo</a></li></ol></nav>
+  </div>
+  </section>
+  <article class="prose wrap-narrow"><p>Um servidor MCP não é um plugin inofensivo. Um servidor local é um processo comum que o seu agente de programação inicia. A documentação oficial do MCP é direta: ele herda as suas variáveis de ambiente, pode ler tudo o que a sua conta lê e pode abrir conexões de rede de saída, a menos que você mesmo o isole (<a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security">segurança de servidores locais</a>).</p>
+<p>Esta é uma revisão prática que você termina em uns 15 minutos. Os nomes de configurações e os limites foram conferidos na documentação oficial em 3 de dezembro de 2026. As ferramentas mudam rápido. Se uma chave não bater com a sua versão, confie mais na documentação do fabricante do que nesta página. Teste qualquer mudança primeiro em um projeto que não seja de produção.</p>
+<p>Se você ainda não mapeou contas, nomes de variáveis de ambiente e servidores existentes, comece pelo <a href="/articles/what-can-your-coding-agent-read.html">inventário de 15 minutos</a> (em inglês). A <a href="/pt/guias/auditoria-de-permissoes-agente-de-codigo/">auditoria de permissões</a> cobre as listas deny, os sandboxes e os arquivos de ignore do Cursor.</p>
+<h2 id="s-1-faca-o-inventario-de-cada-servidor-e-apague-os-que-voce-nao-usa">1. Faça o inventário de cada servidor e apague os que você não usa</h2>
+<p>A orientação oficial do MCP diz que, se você fizer só uma coisa depois de ler, abra a configuração MCP do seu cliente, remova os servidores que não usa mais e garanta que sabe de onde vem cada um dos restantes, com a versão fixada (<a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security">segurança de servidores locais</a>).</p>
+<p>Onde olhar:</p>
+<ul><li>Claude Code: rode <code>/mcp</code> em uma sessão e confira o <code>.mcp.json</code> do projeto e a configuração MCP de usuário e local. Os servidores do projeto são compartilhados pelo controle de versão, e as sessões interativas pedem aprovação antes de usá-los (<a href="https://code.claude.com/docs/pt/mcp">MCP no Claude Code</a>).</li><li>Codex: procure <code>[mcp_servers.*]</code> em <code>~/.codex/config.toml</code> e em qualquer <code>.codex/config.toml</code> do projeto (<a href="https://developers.openai.com/codex/config-basic">noções básicas de configuração</a>).</li><li>Cursor: <code>.cursor/mcp.json</code> no projeto, ou <code>~/.cursor/mcp.json</code> para os servidores no nível do usuário.</li></ul>
+<p>Anote, para cada servidor: o nome, como ele é iniciado (comando ou URL), o publicador, a versão fixada se você tiver e a conta ou API que ele alcança. Se você não consegue explicar por que ele está ali, remova.</p>
+<h2 id="s-2-trate-um-servidor-stdio-local-como-codigo-que-voce-escolheu-rodar">2. Trate um servidor stdio local como código que você escolheu rodar</h2>
+<p>A maioria dos servidores locais usa stdio: o cliente inicia o servidor como processo filho e conversa com ele por stdin e stdout. A documentação oficial do MCP diz que o cliente e um servidor stdio compartilham um único domínio de confiança. O protocolo não isola um do outro. Um servidor já tem execução de código na sua máquina só por ser iniciado. O isolamento é tarefa sua e do aplicativo anfitrião, não do transporte (<a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security">segurança de servidores locais</a>).</p>
+<p>A confiança também é cumulativa. Todos os servidores que você adiciona compartilham o mesmo contexto do modelo, então um servidor ruim pode influenciar como o agente usa as ferramentas de todos os outros.</p>
+<p>A página de MCP do Claude Code acrescenta um aviso direto: confirme que você confia em cada servidor antes de conectá-lo, porque servidores que buscam conteúdo externo podem expor você ao risco de injeção de prompt (<a href="https://code.claude.com/docs/pt/mcp">MCP no Claude Code</a>).</p>
+<h2 id="s-3-fixe-o-publicador-e-a-versao">3. Fixe o publicador e a versão</h2>
+<p>O mesmo guia oficial de servidores locais manda confirmar um publicador identificável e fixar a versão. Os clientes com instalação em um clique devem mostrar o comando exato antes de executá-lo. A documentação oficial do MCP descreve esse requisito como SEP-1024 em <a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security">segurança de servidores locais</a>. Leia esse comando. Um typosquat ou um pacote abandonado com um publicador novo é uma ameaça diferente de um bug de protocolo.</p>
+<p>Prefira um servidor remoto e hospedado quando a ferramenta não precisa de nada do seu notebook. Um servidor remoto também precisa merecer a sua confiança, mas ele não é um processo extra com a sua pasta pessoal e o ambiente do seu shell.</p>
+<h2 id="s-4-nao-deixe-os-servidores-herdarem-o-seu-shell-inteiro">4. Não deixe os servidores herdarem o seu shell inteiro</h2>
+<p>Orientação oficial: dê a cada servidor só as credenciais de escopo estreito dele, na configuração do próprio servidor. Nada herdado do seu shell e nada reaproveitado entre servidores (<a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security">segurança de servidores locais</a>).</p>
+<p>Se um servidor precisa de um token de API, coloque o token no bloco env do próprio servidor, com o menor privilégio que a ferramenta precisa. Não aponte um servidor para as suas chaves de administrador da nuvem só porque elas já estavam no terminal.</p>
+<p>O Claude Code também documenta um caso específico para os comandos <code>headersHelper</code> que um repositório ou plugin pode fornecer. Esses helpers podem ser shell arbitrário. Para um servidor do <code>.mcp.json</code> de um projeto, o Claude Code só roda o helper depois que você aceita o diálogo de confiança daquele diretório de projeto. Ele também remove muitas variáveis de ambiente com cara de credencial dos helpers com escopo de projeto. Leia a <a href="https://code.claude.com/docs/pt/mcp">referência de MCP</a> atual para a sua versão antes de contar com essa remoção como um controle completo. É uma mitigação, não um motivo para deixar segredos amplos no ambiente.</p>
+<h2 id="s-5-limite-arquivos-e-rede-de-proposito">5. Limite arquivos e rede, de propósito</h2>
+<p>Padrões recomendados para servidores locais:</p>
+<ul><li>Limite o acesso ao sistema de arquivos a diretórios específicos, somente leitura quando der.</li><li>Se um servidor não precisa da rede, desative a saída. Se precisa, anote os destinos.</li><li>Rode servidores locais de terceiros isolados (contêiner, sandbox ou máquina virtual), não como um processo solto com a sua conta de usuário inteira.</li></ul>
+<p>Nada disso vem do protocolo MCP em si. Você ou as suas ferramentas precisam configurar.</p>
+<p>Lembre do limite que você já viu nos guias de inventário e auditoria: um sandbox que envolve comandos de shell não envolve automaticamente os servidores MCP. A documentação oficial do Claude Code descreve o sandbox como algo que envolve o shell, enquanto as ferramentas de arquivo internas, os servidores MCP e os hooks podem rodar fora dele (<a href="https://code.claude.com/docs/pt/sandboxing">sandbox</a>). O arquivo de ignore do Cursor não bloqueia o terminal nem as ferramentas MCP (<a href="https://cursor.com/docs/reference/ignore-file">arquivo de ignore</a>).</p>
+<h2 id="s-6-aprove-os-servidores-do-projeto-e-as-ferramentas-mcp-com-criterio">6. Aprove os servidores do projeto e as ferramentas MCP com critério</h2>
+<p>No Claude Code:</p>
+<ul><li>Não ative uma configuração geral de "aprovar todos os servidores MCP do projeto" sem entender a troca. Prefira aprovar servidores específicos.</li><li>As regras de permissão podem nomear ferramentas MCP. O padrão da documentação oficial de permissões é <code>mcp__&lt;server&gt;__&lt;tool&gt;</code>, com curingas quando você quiser (<a href="https://code.claude.com/docs/pt/permissions">permissões</a>). Coloque as ferramentas de alto impacto (escritas, pagamentos, APIs de produção, envio de mensagens) em uma lista ask ou deny e teste.</li><li>Mantenha desligados o modo bypass e os modos que pulam todos os avisos em qualquer máquina com chaves reais. Esses modos estão explicados na <a href="/pt/guias/auditoria-de-permissoes-agente-de-codigo/">auditoria de permissões</a>.</li></ul>
+<p>No Cursor, mantenha os avisos de aprovação ligados para o MCP e para o uso do terminal, e trate os modos de execução automática ou estilo "yolo" como proteções de melhor esforço, não como uma fronteira firme. As próprias páginas de <a href="https://cursor.com/docs/agent/security">segurança do agente</a> e de <a href="https://cursor.com/docs/reference/ignore-file">arquivo de ignore</a> do Cursor são a fonte desses limites.</p>
+<p>No Codex, leia o <code>config.toml</code> do projeto e do usuário para saber quais servidores iniciam com a sessão, e mantenha as configurações de aprovação e de sandbox nos padrões seguros das <a href="https://developers.openai.com/codex/config-basic">noções básicas de configuração</a>.</p>
+<h2 id="s-7-fique-de-olho-nas-descricoes-de-ferramentas-que-mudam">7. Fique de olho nas descrições de ferramentas que mudam</h2>
+<p>A orientação oficial de servidores locais do MCP inclui este item na lista para a sua própria máquina: dê uma olhada nas descrições de ferramentas de cada servidor e use um cliente que pergunte de novo quando a definição de uma ferramenta mudar (<a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security">segurança de servidores locais</a>). Um servidor que era seguro na instalação pode ganhar uma ferramenta nova depois. Se o seu cliente não pergunta de novo, releia você mesmo a lista de ferramentas depois das atualizações.</p>
+<h2 id="s-8-cuidado-com-tokens-e-proxies-em-servidores-remotos">8. Cuidado com tokens e proxies em servidores remotos</h2>
+<p>Se você se conecta a servidores MCP remotos por HTTP, as Security Best Practices oficiais tratam de outro modelo de ameaça: problemas de confused deputy em servidores proxy, token passthrough e escopos OAuth amplos demais (<a href="https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices">boas práticas de segurança</a>). A versão prática para uma máquina de desenvolvimento:</p>
+<ul><li>Não entregue a um servidor um token que também alcance sistemas que esse servidor nunca deveria ver.</li><li>Prefira tokens de escopo estreito e credenciais separadas para cada servidor.</li><li>Leia a tela de consentimento. Um token que diz "tudo" tem um raio de impacto maior do que um que só lê um repositório ou uma caixa de e-mail.</li></ul>
+<p>Você não precisa implementar o protocolo para seguir esses hábitos.</p>
+<h2 id="um-checklist-compacto">Um checklist compacto</h2>
+<p>Copie nas suas anotações, ou use a planilha do <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article&amp;utm_campaign=pt-mcp-server-security-checklist">Agent Blast Radius Checklist</a> grátis (em inglês):</p>
+<ol><li>Sei nomear cada servidor MCP no Claude Code, no Codex e no Cursor, e removi os que não uso.</li><li>Conheço o publicador e a versão fixada de cada servidor que sobrou.</li><li>Cada servidor tem as próprias credenciais de escopo estreito. Nada é herdado do meu shell "porque já estava lá".</li><li>O acesso ao sistema de arquivos se limita aos diretórios de que o servidor realmente precisa.</li><li>Os servidores que não precisam da rede não alcançam a rede. Os outros têm uma lista conhecida de destinos.</li><li>Os servidores locais de terceiros rodam isolados, não como um processo solto com a minha conta de usuário inteira.</li><li>As configurações MCP dos projetos são aprovadas de propósito, não com uma liberação geral.</li><li>As ferramentas MCP de alto impacto estão em uma lista ask ou deny, e os modos que pulam todos os avisos estão desligados nas máquinas com chaves reais.</li><li>Dei uma olhada nas descrições das ferramentas e vou conferir de novo quando um servidor atualizar.</li><li>Sei que arquivos de ignore e alguns sandboxes não contêm automaticamente os servidores MCP.</li></ol>
+<h2 id="paginas-oficiais-para-consultar-de-novo">Páginas oficiais para consultar de novo</h2>
+<p>Os links do Claude Code levam à versão em português. Os outros estão em inglês.</p>
+<ul><li><a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security">Segurança de servidores locais do MCP</a></li><li><a href="https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices">Boas práticas de segurança do MCP</a></li><li><a href="https://code.claude.com/docs/pt/mcp">Conectar o Claude Code a ferramentas via MCP</a></li><li><a href="https://code.claude.com/docs/pt/permissions">Permissões do Claude Code</a></li><li><a href="https://code.claude.com/docs/pt/sandboxing">Sandbox do Claude Code</a></li><li><a href="https://cursor.com/docs/reference/ignore-file">Arquivo de ignore do Cursor</a></li><li><a href="https://cursor.com/docs/agent/security">Segurança do agente do Cursor</a></li><li><a href="https://developers.openai.com/codex/config-basic">Noções básicas de configuração do Codex</a></li></ul></article>
+  <div class="wrap-narrow">
+    <div class="cta-box reveal">
+      <h2>Baixe o checklist grátis</h2>
+      <p>Uma planilha de 9 páginas e arquivos iniciais para Claude Code e Codex. O download é no Gumroad e o material está em inglês. Este site não coleta e-mails.</p>
+      <p><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article-box&amp;utm_campaign=pt-seguranca-servidor-mcp-checklist">Baixar o checklist grátis (em inglês)</a></p>
+      <p class="fine">O checklist e os arquivos iniciais estão em inglês. Os guias deste site, em português.</p>
+    </div>
+    <h2>Continue lendo</h2>
+    <div class="related"><a class="card reveal" href="/pt/guias/auditoria-de-permissoes-agente-de-codigo"><h3>Auditoria de permissões de um agente de programação em 10 minutos</h3><p>Uma auditoria rápida das permissões do Claude Code, das configurações de sandbox do Codex e dos arquivos de ignore do Cursor, com a documentação oficial para conferir.</p><span class="more">Ler o guia</span></a><a class="card reveal" href="/pt/guias/dangerously-skip-permissions-e-seguro"><h3>--dangerously-skip-permissions é seguro? Claude Code e Codex sem avisos de permissão</h3><p>O que o modo bypass do Claude Code e a flag yolo do Codex realmente desligam, o que continua protegendo você e um jeito mais seguro de ter menos avisos.</p><span class="more">Ler o guia</span></a><a class="card reveal" href="/pt/guias/impedir-agente-de-ler-env-e-segredos"><h3>Como impedir que o seu agente de programação leia .env e segredos</h3><p>Listas deny, arquivos de ignore e sandboxes para Claude Code, Codex e Cursor, com o que cada controle não bloqueia.</p><span class="more">Ler o guia</span></a></div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/pt" aria-label="Página inicial da PTS"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">Consultoria de TI e segurança desde 2017</span></p>
+    <nav aria-label="Rodapé">
+      <a href="/pt">Início</a>
+      <a href="/pt/guias">Guias</a>
+      <a href="/pt/ferramentas">Ferramentas grátis</a>
+      <a href="/" lang="en" hreflang="en">English</a>
+      <a href="/es" lang="es" hreflang="es">Español</a>
+      <a href="/pt" lang="pt-BR" hreflang="pt-BR">Português</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=pt-seguranca-servidor-mcp-checklist">Checklist grátis (em inglês)</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Repositório inicial</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=pt-seguranca-servidor-mcp-checklist">Loja da PTS</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices no X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Política de privacidade (em inglês)</a>
+      <a href="https://paxtechnologyservices.com/terms">Termos e condições (em inglês)</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Atalho para o guia gratuito">
+  <div class="wrap">
+    <p>Faça seu inventário com o checklist grátis (em inglês).</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=sticky&amp;utm_campaign=pt-seguranca-servidor-mcp-checklist">Checklist grátis (em inglês)</a>
+  </div>
+</aside>
+<script src="/assets/site.caa2c34b35.js" defer integrity="sha384-GKHZjYshHfJeON9/88S12Hmk7h5YV9bM5jibPN0WhiKSn5/UBMmQjKVC0toBtYfk" crossorigin="anonymous"></script>
+
+</body>
+</html>

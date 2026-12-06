@@ -484,6 +484,8 @@
   /* ---------- page wiring ---------- */
   if (typeof document === "undefined") return;
 
+  const tr = (root.PTSI18N && root.PTSI18N.t) || function (s) { return s; };
+
   const EXAMPLE = JSON.stringify({
     permissions: {
       allow: ["Bash(*)", "Bash(npm run *)", "Bash(curl *)", "Bash(git push *)", "WebFetch(domain:*)", "Bash(psql postgres://app:hunter2hunter2@db.internal/prod -c select 1)", "mcp__notes__*"],
@@ -512,34 +514,34 @@
       try { res = scan(input.value); } catch (e) {
         const box = el("div", "tool-msg tool-msg-bad");
         box.setAttribute("role", "alert");
-        box.appendChild(el("strong", "", "Cannot scan yet. "));
-        box.appendChild(document.createTextNode(e.message));
+        box.appendChild(el("strong", "", tr("Cannot scan yet. ")));
+        box.appendChild(document.createTextNode(tr(e.message)));
         out.appendChild(box);
         return;
       }
       suggestionText = res.suggestionText;
       const c = res.counts;
       const head = el("div", "tool-summary " + (c.high ? "is-bad" : (c.medium ? "is-warn" : "is-ok")));
-      head.appendChild(el("h3", "", res.findings.length ? res.findings.length + " thing" + (res.findings.length === 1 ? "" : "s") + " to look at" : "Nothing flagged"));
-      head.appendChild(el("p", "", c.high + " high, " + c.medium + " medium, " + c.low + " low, " + c.info + " notes. " + res.ruleCount + " permission rules read."));
+      head.appendChild(el("h3", "", tr(res.findings.length ? res.findings.length + " thing" + (res.findings.length === 1 ? "" : "s") + " to look at" : "Nothing flagged")));
+      head.appendChild(el("p", "", tr(c.high + " high, " + c.medium + " medium, " + c.low + " low, " + c.info + " notes. " + res.ruleCount + " permission rules read.")));
       out.appendChild(head);
-      if (!res.findings.length) out.appendChild(el("p", "tool-note", "No rule matched our checks. That does not prove the file is safe. See the limits above."));
+      if (!res.findings.length) out.appendChild(el("p", "tool-note", tr("No rule matched our checks. That does not prove the file is safe. See the limits above.")));
 
       const ul = el("ul", "findings");
       res.findings.forEach(function (f) {
         const li = el("li", "finding");
         const top = el("p", "finding-top");
-        top.appendChild(el("span", "badge badge-" + f.severity, f.severity));
-        top.appendChild(document.createTextNode(" " + f.title));
+        top.appendChild(el("span", "badge badge-" + f.severity, tr(f.severity)));
+        top.appendChild(document.createTextNode(" " + tr(f.title)));
         li.appendChild(top);
         const meta = el("p", "finding-meta");
         meta.appendChild(el("code", "", f.where));
-        if (f.rule) { meta.appendChild(document.createTextNode(" ")); meta.appendChild(el("code", "", f.rule)); }
+        if (f.rule) { meta.appendChild(document.createTextNode(" ")); meta.appendChild(el("code", "", tr(f.rule))); }
         li.appendChild(meta);
-        li.appendChild(el("p", "finding-why", f.why));
+        li.appendChild(el("p", "finding-why", tr(f.why)));
         const fix = el("p", "finding-fix");
-        fix.appendChild(el("strong", "", "Safer: "));
-        fix.appendChild(document.createTextNode(f.fix));
+        fix.appendChild(el("strong", "", tr("Safer: ")));
+        fix.appendChild(document.createTextNode(tr(f.fix)));
         li.appendChild(fix);
         ul.appendChild(li);
       });
@@ -547,20 +549,20 @@
 
       if (suggestionText) {
         const wrap = el("div", "suggest");
-        wrap.appendChild(el("h3", "", "Rules to add"));
-        wrap.appendChild(el("p", "", "Merge these into your existing lists. Do not replace the file. Rules are checked deny first, then ask, then allow, so an ask rule here prompts even if an allow rule matches."));
+        wrap.appendChild(el("h3", "", tr("Rules to add")));
+        wrap.appendChild(el("p", "", tr("Merge these into your existing lists. Do not replace the file. Rules are checked deny first, then ask, then allow, so an ask rule here prompts even if an allow rule matches.")));
         const pre = el("pre", "tool-pre");
         pre.tabIndex = 0;
-        pre.setAttribute("aria-label", "Suggested settings to merge");
+        pre.setAttribute("aria-label", tr("Suggested settings to merge"));
         pre.appendChild(el("code", "", suggestionText));
         wrap.appendChild(pre);
-        const copy = el("button", "tool-btn", "Copy rules");
+        const copy = el("button", "tool-btn", tr("Copy rules"));
         copy.type = "button";
         copy.addEventListener("click", function () {
           if (!navigator.clipboard) return;
           navigator.clipboard.writeText(suggestionText).then(function () {
-            copy.textContent = "Copied";
-            window.setTimeout(function () { copy.textContent = "Copy rules"; }, 1600);
+            copy.textContent = tr("Copied");
+            window.setTimeout(function () { copy.textContent = tr("Copy rules"); }, 1600);
           });
         });
         wrap.appendChild(copy);
