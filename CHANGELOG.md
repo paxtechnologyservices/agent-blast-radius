@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 - 2026-12-05
+
+### Added
+
+- `mcp-server/`: `pts-agent-audit`, a read-only MCP server (stdio) with three local tools: `scan_claude_settings`, `diff_mcp_tools` and `classify_bitcoin_script`. It uses the logic from `tools/`, opens no network connections and reads or writes no files. Includes unit tests, parity tests against the CLI tools, an MCP protocol smoke test, install snippets for Claude Code, Codex and Cursor, and a `server.json` for the MCP Registry.
+- `make test-mcp-server`.
+
 ## 0.2.0 - 2026-12-05
 
 ### Added

@@ -33,6 +33,7 @@ Small Python 3 CLIs, no extra packages. Details and install notes are in [`tools
 - [MCP pin](tools/mcp-pin/README.md): pin an MCP server's tool list and fail if it changes, including new tools.
 - [Bitcoin script type](tools/btc-script-type/README.md): classify a scriptPubKey and say whether a public key is on-chain.
 - [Claude Code settings scan](tools/claude-settings-scan/README.md): check settings files for risky keys and secret-like values, without printing the secrets.
+- [pts-agent-audit](mcp-server/README.md): an MCP server that gives your agent all three checks as read-only tools. No network, no file access.
 
 Free guides that go with them:
 

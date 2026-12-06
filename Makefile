@@ -7,7 +7,7 @@ PORT ?= 8765
 SERVE_ROOT := /tmp/pts-site-serve
 LIVE ?= https://agents.paxtechnologyservices.com
 
-.PHONY: build serve lint lint-html lint-css lint-js links lighthouse axe uptime qa clean test-tools
+.PHONY: build serve lint lint-html lint-css lint-js links lighthouse axe uptime qa clean test-tools test-mcp-server
 
 build:
 	SITE_OUT=$(SITE_OUT) BASE_URL=$(BASE_URL) $(PYTHON) site/build.py
@@ -51,4 +51,7 @@ clean:
 
 test-tools:
 	cd tools && $(PYTHON) -m unittest discover -s tests
+
+test-mcp-server:
+	cd mcp-server && $(PYTHON) -m unittest discover -s tests -t .
 

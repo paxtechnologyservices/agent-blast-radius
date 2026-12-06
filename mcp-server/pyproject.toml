@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pts-agent-audit"
+version = "0.3.0"
+description = "Read-only MCP server with local agent-security checks: scan Claude Code settings, diff MCP tool lists, classify Bitcoin scripts."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "PTS" }]
+keywords = ["mcp", "model-context-protocol", "security", "claude-code", "bitcoin"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+dependencies = ["mcp==2.3.0"]
+
+[project.urls]
+Homepage = "https://agents.paxtechnologyservices.com/tools/"
+Repository = "https://github.com/paxtechnologyservices/agent-blast-radius"
+Issues = "https://github.com/paxtechnologyservices/agent-blast-radius/issues"
+
+[project.scripts]
+pts-agent-audit = "pts_agent_audit.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
