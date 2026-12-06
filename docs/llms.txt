@@ -76,6 +76,64 @@
 
 - [What MCP servers can do: a static scan of 457 packages](https://agents.paxtechnologyservices.com/research/mcp-server-permissions-2026/): We read the tool definitions of 457 public MCP server packages without running them. 126 of 322 servers with readable tools can delete, send, write, run or pay. Data and script are free. Dataset: https://github.com/paxtechnologyservices/agent-blast-radius/tree/main/data/mcp-permissions-2026-12
 
+## MCP servers: is it safe to install?
+
+- [All MCP server pages](https://agents.paxtechnologyservices.com/mcp-servers/): 54 popular servers with capabilities, credentials, advisories and a safe-install checklist, based on public source as of December 5, 2026
+- [Is Filesystem MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/filesystem/): Reference server that reads, writes and searches files inside the folders you allow.
+- [Is Fetch MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/fetch/): Reference server that fetches a URL and returns it as markdown.
+- [Is Git MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/git/): Reference server that reads and changes a local Git repository.
+- [Is Memory MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/memory/): Reference server that stores a knowledge graph in a local JSONL file.
+- [Is Sequential Thinking MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/sequential-thinking/): Reference server with one tool for step-by-step reasoning.
+- [Is Time MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/time/): Reference server for the current time and timezone conversion.
+- [Is Everything MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/everything/): Reference test server that exercises every MCP feature.
+- [Is Context7 MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/context7/): Looks up current library documentation for your coding agent.
+- [Is Chrome DevTools MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/chrome-devtools-mcp/): Lets your agent control and inspect a live Chrome browser.
+- [Is codebase-memory-mcp safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/codebase-memory-mcp/): Single-binary code graph server that indexes your repos and answers structural queries.
+- [Is Playwright MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/playwright-mcp/): Microsoft's Playwright server for driving a browser through accessibility snapshots.
+- [Is Blender MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/blender-mcp/): Community server that lets an agent drive Blender, including running Python inside it.
+- [Is GitHub MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/github-mcp-server/): GitHub's official server for repositories, issues, pull requests and Actions.
+- [Is Serena safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/serena/): Semantic code navigation and editing for agents, with a shell tool.
+- [Is Task Master MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/task-master/): Task management for AI coding, with optional model research calls.
+- [Is n8n-mcp safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/n8n-mcp/): Gives agents knowledge of n8n nodes and, optionally, control of your n8n instance.
+- [Is Apify MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/apify-mcp-server/): Apify's server for running scraping and automation Actors.
+- [Is MCP Toolbox for Databases safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/mcp-toolbox/): Google's server that exposes your databases to agents through prebuilt or custom tools.
+- [Is MCP for Unity safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/unity-mcp/): Server and Unity package that let an agent edit scenes, assets and scripts in the Unity Editor.
+- [Is Framelink Figma MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/figma-context-mcp/): Framelink's server that gives coding agents simplified Figma design data.
+- [Is IDA Pro MCP safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/ida-pro-mcp/): Community server for reverse engineering in IDA Pro, including arbitrary Python and debugger control.
+- [Is Claude Context safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/claude-context/): Zilliz's semantic code search that sends code chunks to an embedding provider and a vector database.
+- [Is mcp-chrome safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/mcp-chrome/): Chrome extension that exposes your real browser, logins included, to agents.
+- [Is Windows-MCP safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/windows-mcp/): Community server that lets an agent drive your Windows desktop, shell, files and registry.
+- [Is Mobile MCP safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/mobile-mcp/): Server that drives iOS and Android devices, simulators and emulators.
+- [Is Desktop Commander MCP safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/desktop-commander/): Community server that gives an agent your terminal, processes and file system.
+- [Is AWS MCP servers (awslabs/mcp) safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/aws-mcp/): AWS Labs' collection of 60+ MCP servers for AWS services, docs and infrastructure.
+- [Is GitMCP safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/git-mcp/): A free hosted server that exposes any public GitHub repo's docs and code search.
+- [Is Home Assistant MCP server (ha-mcp) safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/ha-mcp/): Community server that controls Home Assistant: devices, automations, files and more.
+- [Is Firecrawl MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/firecrawl-mcp/): Firecrawl's server for scraping, crawling, searching and extracting from the web.
+- [Is Browser MCP safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/browsermcp/): Controls your own browser through an extension and a local daemon.
+- [Is BrowserTools MCP safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/browser-tools-mcp/): Connects an agent to the Chrome session you are already signed in to.
+- [Is Cursor Talk to Figma MCP safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/cursor-talk-to-figma-mcp/): Community bridge between an agent and the Figma desktop plugin over a local WebSocket.
+- [Is Magic MCP (21st.dev) safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/magic-mcp/): 21st.dev's UI component server, now the hosted 21st MCP.
+- [Is XcodeBuildMCP safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/xcodebuildmcp/): Sentry's server and CLI for building, running and debugging iOS and macOS apps.
+- [Is Zotero MCP safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/zotero-mcp/): Community server for your Zotero library, with toolsets you switch on and off.
+- [Is MCP Atlassian safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/mcp-atlassian/): Community server for Jira and Confluence, with a long, mostly fixed advisory history.
+- [Is ExecuteAutomation Playwright MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/mcp-playwright/): Community Playwright server with HTTP request tools and code generation.
+- [Is Exa MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/exa-mcp-server/): Exa's search server for web, code and company research.
+- [Is Basic Memory safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/basic-memory/): Local-first memory that stores notes as Markdown files an agent can read and write.
+- [Is Notion MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/notion-mcp-server/): Notion's open-source server that exposes the Notion API as tools.
+- [Is MCP Obsidian safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/mcp-obsidian/): Community server that reads and edits your Obsidian vault through the Local REST API plugin.
+- [Is Cloudflare MCP servers safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/cloudflare-mcp/): Cloudflare's remote MCP servers for its APIs, docs, browser and more.
+- [Is AntV MCP Server Chart safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/mcp-server-chart/): AntV's chart-generation server, with a published supply-chain compromise of two npm versions.
+- [Is Excel MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/excel-mcp-server/): Community server that reads and edits Excel workbooks without Excel installed.
+- [Is LinkedIn MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/linkedin-mcp-server/): Community server that drives a real browser logged in to your LinkedIn account.
+- [Is Spec Workflow MCP safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/spec-workflow-mcp/): Community server for spec-driven development with a local approval dashboard.
+- [Is DBHub safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/dbhub/): One server for Postgres, MySQL, SQL Server and others, with a read-only guardrail.
+- [Is Azure MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/azure-mcp/): Microsoft's server for Azure resources, run through your Azure login.
+- [Is Grafana MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/mcp-grafana/): Grafana's server for dashboards, queries, alerts and incidents.
+- [Is Google Workspace MCP safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/google-workspace-mcp/): Community server for Gmail, Drive, Calendar, Docs and more, using your own Google OAuth client.
+- [Is arXiv MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/arxiv-mcp-server/): Community server to search arXiv, download papers and read them locally.
+- [Is Supabase MCP server safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/supabase-mcp/): Supabase's server for running SQL, migrations, branches and project admin.
+- [Is Markdownify MCP safe to install?](https://agents.paxtechnologyservices.com/mcp-servers/markdownify-mcp/): Community server that converts files, web pages and Git repos to Markdown.
+
 ## Optional
 
 - [Free checklist and starter files (open source)](https://github.com/paxtechnologyservices/agent-blast-radius)

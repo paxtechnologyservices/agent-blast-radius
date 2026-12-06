@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is Mobile MCP safe to install? | PTS</title>
+<meta name="description" content="Mobile MCP: screen taps, app install and uninstall, file-writing screenshots and recordings for phones and emulators. 6 advisories (4 high) fixed up to 1.0.15, HTTP auth and a safe-install checklist.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/mcp-servers/mobile-mcp/">
+
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-sx6Hzb//CakAtyqLDH5tgm1a3+ckEUMdV10B1/4YJvg=' 'sha256-Vbrz3jsVMnZr53bVG1Pji+T/RDKYJp72YRRJs9SpjZA=' 'sha256-8bW5JX54qwaC6ducCJ25zwVXarMnG8pgQ8iI77sGr9Q=' 'sha256-rXnQyJ38R39B6glDA54LRWq3ybXPlA2CiPxnwuCfA6s='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Is Mobile MCP safe to install? | PTS">
+<meta property="og:description" content="Mobile MCP: screen taps, app install and uninstall, file-writing screenshots and recordings for phones and emulators. 6 advisories (4 high) fixed up to 1.0.15, HTTP auth and a safe-install checklist.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/mcp-servers/mobile-mcp/">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Is Mobile MCP safe to install? | PTS">
+<meta name="twitter:description" content="Mobile MCP: screen taps, app install and uninstall, file-writing screenshots and recordings for phones and emulators. 6 advisories (4 high) fixed up to 1.0.15, HTTP auth and a safe-install checklist.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.75b9da68e9.css" integrity="sha384-rQlbJOCIeXCqbO44m5kkqKnp4oAZ3B1mke2Fe6QT8OAkPvXDJo9tmnRsOT49tTOC" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Is Mobile MCP safe to install?","description":"Mobile MCP: screen taps, app install and uninstall, file-writing screenshots and recordings for phones and emulators. 6 advisories (4 high) fixed up to 1.0.15, HTTP auth and a safe-install checklist.","datePublished":"2026-12-05","dateModified":"2026-12-05","mainEntityOfPage":"https://agents.paxtechnologyservices.com/mcp-servers/mobile-mcp/","about":{"@type":"SoftwareApplication","name":"Mobile MCP","url":"https://github.com/mobile-next/mobile-mcp"},"image":"https://agents.paxtechnologyservices.com/assets/og.06bc422518.png","author":{"@type":"Organization","name":"PTS","@id":"https://agents.paxtechnologyservices.com/#org"},"publisher":{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"IT consulting and advisory since 2017, covering cloud, managed services and security, and helping teams adopt AI and web3 safely.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},"inLanguage":"en"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Mobile MCP","description":"Server that drives iOS and Android devices, simulators and emulators.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://github.com/mobile-next/mobile-mcp","codeRepository":"https://github.com/mobile-next/mobile-mcp","softwareVersion":"1.0.21","license":"https://github.com/mobile-next/mobile-mcp","downloadUrl":"https://www.npmjs.com/package/@mobilenext/mobile-mcp"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What can Mobile MCP do on my machine or accounts?","acceptedAnswer":{"@type":"Answer","text":"Based on its public tool definitions, it can: reads local files or data; creates or changes files, records or settings; deletes or destroys data; runs commands, scripts or code; reaches the open web or a third-party service beyond the account you connect it to. The agent sees whatever is on the device screen, including private messages and banking apps."}},{"@type":"Question","name":"Does Mobile MCP need a token or API key?","acceptedAnswer":{"@type":"Answer","text":"Yes, depending on setup: MOBILEMCP_AUTH (HTTP mode only). No credential for stdio. The README documents a bearer token for HTTP mode."}},{"@type":"Question","name":"Has Mobile MCP had public security advisories?","acceptedAnswer":{"@type":"Answer","text":"Yes. 6 public advisories (GitHub or OSV) listed for it as of December 5, 2026. Each one is linked on this page with its affected and fixed versions, so you can check the version you run. Fixed issues are normal for active projects. Running a current, pinned version is what matters."}},{"@type":"Question","name":"How do I keep Mobile MCP from changing under me?","acceptedAnswer":{"@type":"Answer","text":"Pin the version, for example npx -y @mobilenext/mobile-mcp@1.0.21. Then save its tool list (name, description, input schema) with the free PTS MCP tool diff checker and compare it before each upgrade."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/"},{"@type":"ListItem","position":2,"name":"MCP servers","item":"https://agents.paxtechnologyservices.com/mcp-servers/"},{"@type":"ListItem","position":3,"name":"Mobile MCP","item":"https://agents.paxtechnologyservices.com/mcp-servers/mobile-mcp/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/" aria-label="PTS security notes home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Primary">
+    <a href="/guides/">Guides</a>
+    <a href="/tools/">Tools</a>
+    <a href="/questions/">Questions</a>
+    <a href="/mcp-servers/" aria-current="page">MCP servers</a>
+    <a href="/ai-blockchain/">AI + blockchain</a>
+    <a href="/#check">Self-check</a>
+    <a href="/#about">About</a>
+    <span class="lang-switch" role="group" aria-label="Language"><a href="/" lang="en" aria-current="true"><span aria-hidden="true">EN</span><span class="sr-only">English</span></a><a href="/es" lang="es"><span aria-hidden="true">ES</span><span class="sr-only">Español</span></a><a href="/pt" lang="pt"><span aria-hidden="true">PT</span><span class="sr-only">Português</span></a></span><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=mcp-nav&amp;utm_campaign=mcp-mobile-mcp">Get the free checklist</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="page-hero has-watermark" aria-label="Server header">
+  <div class="brand-watermark brand-watermark-right brand-watermark-page" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap-narrow article-hero q-hero">
+    <p class="crumb"><a href="/">PTS security notes</a> / <a href="/mcp-servers/">MCP servers</a> / Mobile MCP</p>
+    <h1>Is Mobile MCP safe to install?</h1>
+    <p class="meta">By PTS · Based on public source as of December 5, 2026</p>
+    <div class="answer-box"><p class="answer-label">Short answer</p><p>It taps, types, installs and uninstalls apps and reads the screen of your connected device or emulator. Screenshots and recordings write files, and GitHub lists 6 advisories (4 high) on path handling, open URL intents and an unauthenticated HTTP mode, fixed up to 1.0.15. Prefer an emulator, stdio and 1.0.15 or later.</p></div>
+  </div>
+  </section>
+  <article class="prose wrap-narrow">
+    <h2 id="what-it-is">What it is</h2>
+    <p><code>@mobilenext/mobile-mcp</code> by Mobile Next lets an agent automate iOS and Android simulators, emulators and real devices through accessibility trees and screenshots.</p>
+    <dl class="facts"><div><dt>Maintainer</dt><dd>Community<small>mobile-next on GitHub (organisation account, community project)</small></dd></div><div><dt>Source</dt><dd><a href="https://github.com/mobile-next/mobile-mcp">mobile-next/mobile-mcp</a><small>11,139 GitHub stars · Apache-2.0 licence</small></dd></div><div><dt>Transport</dt><dd>stdio (default), Streamable HTTP via --listen</dd></div><div><dt>Packages</dt><dd><a href="https://www.npmjs.com/package/@mobilenext/mobile-mcp">@mobilenext/mobile-mcp</a> <small>npm · latest 1.0.21 · 250,802 downloads last month</small></dd></div><div><dt>Latest release</dt><dd><a href="https://github.com/mobile-next/mobile-mcp/releases/tag/1.0.21">1.0.21</a> <small>2026-11-30</small></dd></div><div><dt>Public advisories</dt><dd>6<small>GitHub and OSV, as of December 5, 2026</small></dd></div></dl>
+    <h2 id="can-do">What it can do</h2>
+    <p>Read from the public tool definitions in the source, not from a live run. A capability marked "yes" means at least one tool can do it.</p>
+    <ul class="caps"><li class="cap on" title="Reads local files or data">Reads: yes</li><li class="cap on" title="Creates or changes files, records or settings">Writes: yes</li><li class="cap on" title="Deletes or destroys data">Deletes: yes</li><li class="cap on" title="Runs commands, scripts or code">Runs code: yes</li><li class="cap on" title="Reaches the open web or a third-party service beyond the account you connect it to">Network: yes</li><li class="cap off" title="Sends messages, posts or publishes for you">Sends: no</li></ul>
+    <p>The agent sees whatever is on the device screen, including private messages and banking apps.</p>
+    <section class="table-wrap" aria-label="Tools" tabindex="0"><table class="mcp-tools"><thead><tr><th scope="col">Tool</th><th scope="col">What it can do</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>mobile_list_available_devices</code></td><td>Reads</td><td></td></tr><tr><td><code>mobile_take_screenshot</code></td><td>Reads</td><td></td></tr><tr><td><code>mobile_list_elements_on_screen</code></td><td>Reads</td><td></td></tr><tr><td><code>mobile_click_on_screen_at_coordinates</code></td><td>Writes</td><td></td></tr><tr><td><code>mobile_type_keys</code></td><td>Writes</td><td></td></tr><tr><td><code>mobile_install_app</code></td><td>Runs code</td><td></td></tr><tr><td><code>mobile_uninstall_app</code></td><td>Deletes</td><td></td></tr><tr><td><code>mobile_clear_app_data</code></td><td>Deletes</td><td></td></tr><tr><td><code>mobile_open_url</code></td><td>Network</td><td></td></tr><tr><td><code>mobile_save_screenshot</code></td><td>Writes</td><td>Writes a file to disk.</td></tr><tr><td><code>mobile_start_screen_recording</code></td><td>Writes</td><td>Writes a file to disk.</td></tr><tr><td><code>mobile_clipboard</code></td><td>Reads, Writes</td><td></td></tr><tr><td><code>mobile_set_location</code></td><td>Writes</td><td></td></tr></tbody></table></section>
+    <p class="mcp-note">Tool names read from the README. The list here is a subset.</p>
+    <h2 id="credentials">Credentials and least privilege</h2>
+    <p>No credential for stdio. The README documents a bearer token for HTTP mode.</p><section class="table-wrap" aria-label="Credentials" tabindex="0"><table><thead><tr><th scope="col">Credential</th><th scope="col">What it is for</th><th scope="col">Least privilege</th></tr></thead><tbody><tr><td><code>MOBILEMCP_AUTH (HTTP mode only)</code></td><td>Bearer token for the HTTP server.</td><td>If you use <code>--listen</code>, bind to localhost and set MOBILEMCP_AUTH.</td></tr></tbody></table></section>
+    <h2 id="advisories">Public security advisories</h2>
+    <p>Advisories published on GitHub or OSV for this project, as of December 5, 2026. Fixed issues are a normal part of a maintained project. What matters is that the version you run is not in an affected range. </p><section class="table-wrap" aria-label="Security advisories" tabindex="0"><table class="adv-table"><thead><tr><th scope="col">Advisory</th><th scope="col">Severity</th><th scope="col">Summary</th><th scope="col">Affected</th><th scope="col">Fixed in</th></tr></thead><tbody><tr><td><a href="https://github.com/mobile-next/mobile-mcp/security/advisories/GHSA-2hjm-frj2-hrmg">GHSA-2hjm-frj2-hrmg</a></td><td>High</td><td>Output path check allows writes anywhere under / or the home directory when the server is started from there</td><td>&lt; 1.0.11</td><td>1.0.11</td></tr><tr><td><a href="https://github.com/mobile-next/mobile-mcp/security/advisories/GHSA-7fcv-4hr6-54fw">GHSA-7fcv-4hr6-54fw</a> · CVE-2026-108391</td><td>High</td><td>HTTP server mode is reachable from the network without authentication</td><td>&lt; 0.0.51</td><td>0.0.51</td></tr><tr><td><a href="https://github.com/mobile-next/mobile-mcp/security/advisories/GHSA-5qhv-x9j4-c3vm">GHSA-5qhv-x9j4-c3vm</a> · CVE-2026-35394</td><td>High</td><td>Arbitrary Android Intent Execution via mobile_open_url</td><td>&lt; 0.0.50</td><td>0.0.50</td></tr><tr><td><a href="https://github.com/mobile-next/mobile-mcp/security/advisories/GHSA-3p2m-h2v6-g9mx">GHSA-3p2m-h2v6-g9mx</a> · CVE-2026-33989</td><td>High</td><td>Arbitrary file write via Path Traversal in mobile_save_screenshot and mobile_start_screen_recording tools</td><td>&lt;0.0.49</td><td>&gt;=0.0.49</td></tr><tr><td><a href="https://github.com/mobile-next/mobile-mcp/security/advisories/GHSA-mmj8-242p-q66f">GHSA-mmj8-242p-q66f</a></td><td>Moderate</td><td>A hard link at the output path redirects screenshot and log writes outside the allowed directories</td><td>&lt;= 1.0.15</td><td>1.0.15</td></tr><tr><td><a href="https://github.com/mobile-next/mobile-mcp/security/advisories/GHSA-p6hh-5785-r25q">GHSA-p6hh-5785-r25q</a></td><td>Moderate</td><td>A symlink at the output path redirects screenshot, log and recording writes outside the allowed directories</td><td>&lt; 1.0.11</td><td>1.0.11</td></tr></tbody></table></section>
+    <h2 id="stands-out">What stands out</h2>
+    <ul><li>GitHub lists 6 advisories, 4 high: file write path traversal, arbitrary Android intent through <code>mobile_open_url</code>, HTTP mode reachable without authentication, and output path checks.</li><li>The README says binding to localhost enables Host-header DNS rebinding protection and shows Bearer token authorization for HTTP.</li><li>Cloud device tools exist (<code>mobile_allocate_remote_device</code>, login to a cloud provider).</li></ul>
+    <h2 id="install">Safe-install checklist</h2>
+    <p>Install command from the project's docs: <code>npx -y @mobilenext/mobile-mcp@latest</code>. </p>
+    <ol><li><strong>Pin the version.</strong> Use an exact version, not <code>latest</code>: <code>npx -y @mobilenext/mobile-mcp@1.0.21</code>. Use an emulator, not your daily phone.</li><li><strong>Scope the credential.</strong> If you use <code>--listen</code>, bind to localhost and set MOBILEMCP_AUTH.</li><li>Use an emulator or a spare device, not your personal phone.</li><li>Stay on stdio, or set <code>MOBILEMCP_AUTH</code> and bind to localhost, and run 1.0.15 or later.</li><li><strong>Deny the tools you do not need.</strong> In Claude Code, deny rules in <code>.claude/settings.json</code> use the form <code>mcp__&lt;server name&gt;__&lt;tool&gt;</code>, where the server name is whatever you called it in your config. Example, if you named it <code>mobile-mcp</code>:<pre tabindex="0"><code>{
+  &quot;permissions&quot;: {
+    &quot;deny&quot;: [
+      &quot;mcp__mobile-mcp__mobile_click_on_screen_at_coordinates&quot;,
+      &quot;mcp__mobile-mcp__mobile_type_keys&quot;,
+      &quot;mcp__mobile-mcp__mobile_install_app&quot;,
+      &quot;mcp__mobile-mcp__mobile_uninstall_app&quot;,
+      &quot;mcp__mobile-mcp__mobile_clear_app_data&quot;,
+      &quot;mcp__mobile-mcp__mobile_save_screenshot&quot;,
+      &quot;mcp__mobile-mcp__mobile_start_screen_recording&quot;,
+      &quot;mcp__mobile-mcp__mobile_clipboard&quot;
+    ]
+  }
+}</code></pre></li><li><strong>Snapshot the tool list.</strong> Save the <code>tools/list</code> output right after you install, then compare it before every upgrade with the free <a href="/tools/mcp-tool-diff/">PTS MCP tool diff checker</a>. It runs in your browser and flags new tools and changed descriptions or schemas.</li><li><strong>Watch for fixes.</strong> Watch <a href="https://github.com/mobile-next/mobile-mcp/security/advisories">the project's security advisories</a> and upgrade on purpose, after the diff.</li></ol>
+    <p>For the general version of this list, see the <a href="/articles/mcp-server-security-checklist.html">MCP server security checklist</a>. Not sure about a server that is not listed here? Read <a href="/questions/is-an-mcp-server-safe-to-install/">Is an MCP server safe to install?</a></p>
+    <h2 id="faq">Quick follow-ups</h2>
+    <div class="faq"><details><summary>What can Mobile MCP do on my machine or accounts?</summary><p>Based on its public tool definitions, it can: reads local files or data; creates or changes files, records or settings; deletes or destroys data; runs commands, scripts or code; reaches the open web or a third-party service beyond the account you connect it to. The agent sees whatever is on the device screen, including private messages and banking apps.</p></details><details><summary>Does Mobile MCP need a token or API key?</summary><p>Yes, depending on setup: MOBILEMCP_AUTH (HTTP mode only). No credential for stdio. The README documents a bearer token for HTTP mode.</p></details><details><summary>Has Mobile MCP had public security advisories?</summary><p>Yes. 6 public advisories (GitHub or OSV) listed for it as of December 5, 2026. Each one is linked on this page with its affected and fixed versions, so you can check the version you run. Fixed issues are normal for active projects. Running a current, pinned version is what matters.</p></details><details><summary>How do I keep Mobile MCP from changing under me?</summary><p>Pin the version, for example npx -y @mobilenext/mobile-mcp@1.0.21. Then save its tool list (name, description, input schema) with the free PTS MCP tool diff checker and compare it before each upgrade.</p></details></div>
+    <h2 id="sources">Sources</h2>
+    <ul class="sources"><li><a href="https://github.com/mobile-next/mobile-mcp/blob/main/README.md">README</a></li><li><a href="https://github.com/mobile-next/mobile-mcp/security/advisories">Repo advisories</a></li><li><a href="https://www.npmjs.com/package/@mobilenext/mobile-mcp">npm package</a></li></ul>
+    <p class="mcp-note">This page is a factual summary of public information about the software. It is not a verdict on the maintainers and not an audit. Check the project's own docs for your version before you rely on it. Educational, not legal or security advice.</p>
+  </article>
+  <div class="wrap-narrow">
+    <div class="cta-box reveal">
+      <h2>Get the free checklist</h2>
+      <p>A 9-page worksheet plus starter files for Claude Code and Codex. It maps what your agent can reach and shrinks it. Download it on Gumroad. This site does not collect email.</p>
+      <p><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_campaign=mcp-mobile-mcp">Get the free checklist</a></p>
+      <p class="fine">Before you install anything, <a href="/tools/mcp-tool-diff/">try the MCP tool diff checker</a>. See <a href="/mcp-servers/">all 54 servers</a>.</p>
+    </div>
+    <h2>More server pages</h2>
+    <div class="related"><a class="card reveal" href="/mcp-servers/blender-mcp/"><h3>Is Blender MCP server safe to install?</h3><p>Community server that lets an agent drive Blender, including running Python inside it.</p><span class="more">Read the page</span></a><a class="card reveal" href="/mcp-servers/unity-mcp/"><h3>Is MCP for Unity safe to install?</h3><p>Server and Unity package that let an agent edit scenes, assets and scripts in the Unity Editor.</p><span class="more">Read the page</span></a><a class="card reveal" href="/mcp-servers/windows-mcp/"><h3>Is Windows-MCP safe to install?</h3><p>Community server that lets an agent drive your Windows desktop, shell, files and registry.</p><span class="more">Read the page</span></a></div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/" aria-label="PTS home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">IT consulting and security since 2017</span></p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/tools/">Free tools</a>
+      <a href="/questions/">Questions</a>
+      <a href="/mcp-servers/">MCP servers</a>
+      <a href="/glossary/">Glossary</a>
+      <a href="/research/">Research</a>
+      <a href="/ai-blockchain/">AI + blockchain guides</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=mcp-mobile-mcp">Free checklist</a>
+      <a href="/es" lang="es" hreflang="es">Español</a>
+      <a href="/pt" lang="pt-BR" hreflang="pt-BR">Português</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Starter repo</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=mcp-mobile-mcp">PTS store</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices on X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Privacy Policy</a>
+      <a href="https://paxtechnologyservices.com/terms">Terms and Conditions</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Free guide shortcut">
+  <div class="wrap">
+    <p>Free 9-page checklist and starter files.</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=mcp-sticky&amp;utm_campaign=mcp-mobile-mcp">Get the free checklist</a>
+  </div>
+</aside>
+<script src="/assets/site.caa2c34b35.js" defer integrity="sha384-GKHZjYshHfJeON9/88S12Hmk7h5YV9bM5jibPN0WhiKSn5/UBMmQjKVC0toBtYfk" crossorigin="anonymous"></script>
+
+</body>
+</html>

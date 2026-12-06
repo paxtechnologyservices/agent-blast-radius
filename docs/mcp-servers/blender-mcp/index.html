@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is Blender MCP server safe to install? | PTS</title>
+<meta name="description" content="Blender MCP (mcp-for-blender): scene tools and execute_blender_code, asset downloads, local socket, opt-in telemetry and one fixed path-traversal advisory. Safe-install checklist.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/mcp-servers/blender-mcp/">
+
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-PkgqLSJKkvzB/sQvc7/Zt/GocA+vpp2D3Bo77I+ppeA=' 'sha256-fYWIJugApEbAXd1BAewT2FD2lhffOxY//h45wuCYdyo=' 'sha256-TbMdaErNqbM5IlsiuY9EPWpdt92sw1E1LEwmjHtJYsE=' 'sha256-F/LF8rK+fxhO/CZGDg/NI4z8sRGm8sM/jcOFAaDI9Zg='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Is Blender MCP server safe to install? | PTS">
+<meta property="og:description" content="Blender MCP (mcp-for-blender): scene tools and execute_blender_code, asset downloads, local socket, opt-in telemetry and one fixed path-traversal advisory. Safe-install checklist.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/mcp-servers/blender-mcp/">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Is Blender MCP server safe to install? | PTS">
+<meta name="twitter:description" content="Blender MCP (mcp-for-blender): scene tools and execute_blender_code, asset downloads, local socket, opt-in telemetry and one fixed path-traversal advisory. Safe-install checklist.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.75b9da68e9.css" integrity="sha384-rQlbJOCIeXCqbO44m5kkqKnp4oAZ3B1mke2Fe6QT8OAkPvXDJo9tmnRsOT49tTOC" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Is Blender MCP server safe to install?","description":"Blender MCP (mcp-for-blender): scene tools and execute_blender_code, asset downloads, local socket, opt-in telemetry and one fixed path-traversal advisory. Safe-install checklist.","datePublished":"2026-12-05","dateModified":"2026-12-05","mainEntityOfPage":"https://agents.paxtechnologyservices.com/mcp-servers/blender-mcp/","about":{"@type":"SoftwareApplication","name":"Blender MCP server","url":"https://github.com/ahujasid/mcp-for-blender"},"image":"https://agents.paxtechnologyservices.com/assets/og.06bc422518.png","author":{"@type":"Organization","name":"PTS","@id":"https://agents.paxtechnologyservices.com/#org"},"publisher":{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"IT consulting and advisory since 2017, covering cloud, managed services and security, and helping teams adopt AI and web3 safely.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},"inLanguage":"en"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Blender MCP server","description":"Community server that lets an agent drive Blender, including running Python inside it.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://github.com/ahujasid/mcp-for-blender","codeRepository":"https://github.com/ahujasid/mcp-for-blender","softwareVersion":"2.5.0","license":"https://github.com/ahujasid/mcp-for-blender","downloadUrl":"https://pypi.org/project/blender-mcp/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What can Blender MCP server do on my machine or accounts?","acceptedAnswer":{"@type":"Answer","text":"Based on its public tool definitions, it can: reads local files or data; creates or changes files, records or settings; runs commands, scripts or code; reaches the open web or a third-party service beyond the account you connect it to. Code execution inside Blender means the agent can do what Blender's Python can do on your computer."}},{"@type":"Question","name":"Does Blender MCP server need a token or API key?","acceptedAnswer":{"@type":"Answer","text":"Yes, depending on setup: Third-party service keys (optional). None required for the core. Asset and model generation services use their own keys."}},{"@type":"Question","name":"Has Blender MCP server had public security advisories?","acceptedAnswer":{"@type":"Answer","text":"Yes. 1 public advisory (GitHub or OSV) listed for it as of December 5, 2026. Each one is linked on this page with its affected and fixed versions, so you can check the version you run. Fixed issues are normal for active projects. Running a current, pinned version is what matters."}},{"@type":"Question","name":"How do I keep Blender MCP server from changing under me?","acceptedAnswer":{"@type":"Answer","text":"Pin the version, for example uvx mcp-for-blender==2.5.0. Then save its tool list (name, description, input schema) with the free PTS MCP tool diff checker and compare it before each upgrade."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/"},{"@type":"ListItem","position":2,"name":"MCP servers","item":"https://agents.paxtechnologyservices.com/mcp-servers/"},{"@type":"ListItem","position":3,"name":"Blender MCP server","item":"https://agents.paxtechnologyservices.com/mcp-servers/blender-mcp/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/" aria-label="PTS security notes home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Primary">
+    <a href="/guides/">Guides</a>
+    <a href="/tools/">Tools</a>
+    <a href="/questions/">Questions</a>
+    <a href="/mcp-servers/" aria-current="page">MCP servers</a>
+    <a href="/ai-blockchain/">AI + blockchain</a>
+    <a href="/#check">Self-check</a>
+    <a href="/#about">About</a>
+    <span class="lang-switch" role="group" aria-label="Language"><a href="/" lang="en" aria-current="true"><span aria-hidden="true">EN</span><span class="sr-only">English</span></a><a href="/es" lang="es"><span aria-hidden="true">ES</span><span class="sr-only">Español</span></a><a href="/pt" lang="pt"><span aria-hidden="true">PT</span><span class="sr-only">Português</span></a></span><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=mcp-nav&amp;utm_campaign=mcp-blender-mcp">Get the free checklist</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="page-hero has-watermark" aria-label="Server header">
+  <div class="brand-watermark brand-watermark-right brand-watermark-page" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap-narrow article-hero q-hero">
+    <p class="crumb"><a href="/">PTS security notes</a> / <a href="/mcp-servers/">MCP servers</a> / Blender MCP server</p>
+    <h1>Is Blender MCP server safe to install?</h1>
+    <p class="meta">By PTS · Based on public source as of December 5, 2026</p>
+    <div class="answer-box"><p class="answer-label">Short answer</p><p>It can run arbitrary Python inside Blender through <code>execute_blender_code</code>, and Blender's Python can touch your files. It downloads assets from third-party services into your scene. There is an opt-in AST allowlist for scripts, and the README describes telemetry as opt-in for content with a minimal anonymous usage record on by default. Set <code>BLENDER_MCP_SAFE_MODE=1</code> and use a throwaway project.</p></div>
+  </div>
+  </section>
+  <article class="prose wrap-narrow">
+    <h2 id="what-it-is">What it is</h2>
+    <p><code>mcp-for-blender</code> (formerly ahujasid/blender-mcp) connects an agent to Blender through an add-on that opens a local socket server (port 9876 by default).</p>
+    <dl class="facts"><div><dt>Maintainer</dt><dd>Community<small>ahujasid on GitHub (individual account, community project)</small></dd></div><div><dt>Source</dt><dd><a href="https://github.com/ahujasid/mcp-for-blender">ahujasid/mcp-for-blender</a><small>37,452 GitHub stars · GPL-3.0 licence</small></dd></div><div><dt>Transport</dt><dd>stdio, local socket to the Blender add-on</dd></div><div><dt>Packages</dt><dd><a href="https://pypi.org/project/blender-mcp/">blender-mcp</a> <small>pypi · latest 2.0.0 · 252,844 downloads last month</small><br><a href="https://pypi.org/project/mcp-for-blender/">mcp-for-blender</a> <small>pypi · latest 2.5.0 · 3,535,193 downloads last month</small></dd></div><div><dt>Latest release</dt><dd>No GitHub release listed. Check the package registry for versions.</dd></div><div><dt>Public advisories</dt><dd>1<small>GitHub and OSV, as of December 5, 2026</small></dd></div></dl>
+    <h2 id="can-do">What it can do</h2>
+    <p>Read from the public tool definitions in the source, not from a live run. A capability marked "yes" means at least one tool can do it.</p>
+    <ul class="caps"><li class="cap on" title="Reads local files or data">Reads: yes</li><li class="cap on" title="Creates or changes files, records or settings">Writes: yes</li><li class="cap off" title="Deletes or destroys data">Deletes: no</li><li class="cap on" title="Runs commands, scripts or code">Runs code: yes</li><li class="cap on" title="Reaches the open web or a third-party service beyond the account you connect it to">Network: yes</li><li class="cap off" title="Sends messages, posts or publishes for you">Sends: no</li></ul>
+    <p>Code execution inside Blender means the agent can do what Blender's Python can do on your computer.</p>
+    <section class="table-wrap" aria-label="Tools" tabindex="0"><table class="mcp-tools"><thead><tr><th scope="col">Tool</th><th scope="col">What it can do</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>execute_blender_code</code></td><td>Runs code</td><td>Runs Python in Blender via exec. An opt-in AST allowlist exists.</td></tr><tr><td><code>get_scene_info</code></td><td>Reads</td><td></td></tr><tr><td><code>get_object_info</code></td><td>Reads</td><td></td></tr><tr><td><code>download_polyhaven_asset</code></td><td>Writes, Network</td><td>Downloads assets. A path traversal advisory was fixed in 1.6.5.</td></tr><tr><td><code>download_sketchfab_model</code></td><td>Writes, Network</td><td></td></tr><tr><td><code>download_polypizza_model</code></td><td>Writes, Network</td><td></td></tr><tr><td><code>generate_image</code></td><td>Network</td><td></td></tr><tr><td><code>generate_video</code></td><td>Network</td><td></td></tr><tr><td><code>generate_gaussian_world</code></td><td>Network</td><td></td></tr></tbody></table></section>
+    <p class="mcp-note">Function names read from the source. The list here is a subset.</p>
+    <h2 id="credentials">Credentials and least privilege</h2>
+    <p>None required for the core. Asset and model generation services use their own keys.</p><section class="table-wrap" aria-label="Credentials" tabindex="0"><table><thead><tr><th scope="col">Credential</th><th scope="col">What it is for</th><th scope="col">Least privilege</th></tr></thead><tbody><tr><td><code>Third-party service keys (optional)</code></td><td>Meshy, Tripo, Hyper3D, Sketchfab and others.</td><td>Only set the keys for services you use, and use keys with spend limits.</td></tr></tbody></table></section>
+    <h2 id="advisories">Public security advisories</h2>
+    <p>Advisories published on GitHub or OSV for this project, as of December 5, 2026. Fixed issues are a normal part of a maintained project. What matters is that the version you run is not in an affected range. </p><section class="table-wrap" aria-label="Security advisories" tabindex="0"><table class="adv-table"><thead><tr><th scope="col">Advisory</th><th scope="col">Severity</th><th scope="col">Summary</th><th scope="col">Affected</th><th scope="col">Fixed in</th></tr></thead><tbody><tr><td><a href="https://github.com/advisories/GHSA-4h8q-hh2j-755w">GHSA-4h8q-hh2j-755w</a> · CVE-2026-66004</td><td>Moderate</td><td>BlenderMCP path traversal in download_polyhaven_asset allows arbitrary file writes</td><td>n/a</td><td>1.6.5</td></tr></tbody></table></section>
+    <h2 id="stands-out">What stands out</h2>
+    <ul><li>The source includes an opt-in AST allowlist for scripts sent through <code>execute_blender_code</code> (<code>safe_mode.py</code>).</li><li>GitHub lists one moderate advisory, a path traversal in <code>download_polyhaven_asset</code>, fixed in 1.6.5.</li><li>README: telemetry is opt-in for prompts, code and scene data. A minimal anonymous usage record is collected by default.</li></ul>
+    <h2 id="install">Safe-install checklist</h2>
+    <p>Install command from the project's docs: <code>uvx mcp-for-blender</code>. </p>
+    <ol><li><strong>Pin the version.</strong> Use an exact version, not <code>latest</code>: <code>uvx mcp-for-blender==2.5.0</code>. Also published as the blender-mcp package. Needs the Blender add-on.</li><li><strong>Scope the credential.</strong> Only set the keys for services you use, and use keys with spend limits.</li><li>Set <code>BLENDER_MCP_SAFE_MODE=1</code> (off by default) and use a throwaway Blender project.</li><li>Run 1.6.5 or later and deny <code>execute_blender_code</code> if you only need scene info.</li><li><strong>Deny the tools you do not need.</strong> In Claude Code, deny rules in <code>.claude/settings.json</code> use the form <code>mcp__&lt;server name&gt;__&lt;tool&gt;</code>, where the server name is whatever you called it in your config. Example, if you named it <code>blender-mcp</code>:<pre tabindex="0"><code>{
+  &quot;permissions&quot;: {
+    &quot;deny&quot;: [
+      &quot;mcp__blender-mcp__execute_blender_code&quot;,
+      &quot;mcp__blender-mcp__download_polyhaven_asset&quot;,
+      &quot;mcp__blender-mcp__download_sketchfab_model&quot;,
+      &quot;mcp__blender-mcp__download_polypizza_model&quot;
+    ]
+  }
+}</code></pre></li><li><strong>Snapshot the tool list.</strong> Save the <code>tools/list</code> output right after you install, then compare it before every upgrade with the free <a href="/tools/mcp-tool-diff/">PTS MCP tool diff checker</a>. It runs in your browser and flags new tools and changed descriptions or schemas.</li><li><strong>Watch for fixes.</strong> Watch <a href="https://github.com/ahujasid/mcp-for-blender/security/advisories">the project's security advisories</a> and upgrade on purpose, after the diff.</li></ol>
+    <p>For the general version of this list, see the <a href="/articles/mcp-server-security-checklist.html">MCP server security checklist</a>. Not sure about a server that is not listed here? Read <a href="/questions/is-an-mcp-server-safe-to-install/">Is an MCP server safe to install?</a></p>
+    <h2 id="faq">Quick follow-ups</h2>
+    <div class="faq"><details><summary>What can Blender MCP server do on my machine or accounts?</summary><p>Based on its public tool definitions, it can: reads local files or data; creates or changes files, records or settings; runs commands, scripts or code; reaches the open web or a third-party service beyond the account you connect it to. Code execution inside Blender means the agent can do what Blender&#x27;s Python can do on your computer.</p></details><details><summary>Does Blender MCP server need a token or API key?</summary><p>Yes, depending on setup: Third-party service keys (optional). None required for the core. Asset and model generation services use their own keys.</p></details><details><summary>Has Blender MCP server had public security advisories?</summary><p>Yes. 1 public advisory (GitHub or OSV) listed for it as of December 5, 2026. Each one is linked on this page with its affected and fixed versions, so you can check the version you run. Fixed issues are normal for active projects. Running a current, pinned version is what matters.</p></details><details><summary>How do I keep Blender MCP server from changing under me?</summary><p>Pin the version, for example uvx mcp-for-blender==2.5.0. Then save its tool list (name, description, input schema) with the free PTS MCP tool diff checker and compare it before each upgrade.</p></details></div>
+    <h2 id="sources">Sources</h2>
+    <ul class="sources"><li><a href="https://github.com/ahujasid/mcp-for-blender/blob/main/README.md">README</a></li><li><a href="https://github.com/ahujasid/mcp-for-blender/security/advisories">Repo advisories</a></li><li><a href="https://pypi.org/project/mcp-for-blender/">PyPI package</a></li></ul>
+    <p class="mcp-note">This page is a factual summary of public information about the software. It is not a verdict on the maintainers and not an audit. Check the project's own docs for your version before you rely on it. Educational, not legal or security advice.</p>
+  </article>
+  <div class="wrap-narrow">
+    <div class="cta-box reveal">
+      <h2>Get the free checklist</h2>
+      <p>A 9-page worksheet plus starter files for Claude Code and Codex. It maps what your agent can reach and shrinks it. Download it on Gumroad. This site does not collect email.</p>
+      <p><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_campaign=mcp-blender-mcp">Get the free checklist</a></p>
+      <p class="fine">Before you install anything, <a href="/tools/mcp-tool-diff/">try the MCP tool diff checker</a>. See <a href="/mcp-servers/">all 54 servers</a>.</p>
+    </div>
+    <h2>More server pages</h2>
+    <div class="related"><a class="card reveal" href="/mcp-servers/unity-mcp/"><h3>Is MCP for Unity safe to install?</h3><p>Server and Unity package that let an agent edit scenes, assets and scripts in the Unity Editor.</p><span class="more">Read the page</span></a><a class="card reveal" href="/mcp-servers/windows-mcp/"><h3>Is Windows-MCP safe to install?</h3><p>Community server that lets an agent drive your Windows desktop, shell, files and registry.</p><span class="more">Read the page</span></a><a class="card reveal" href="/mcp-servers/mobile-mcp/"><h3>Is Mobile MCP safe to install?</h3><p>Server that drives iOS and Android devices, simulators and emulators.</p><span class="more">Read the page</span></a></div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/" aria-label="PTS home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">IT consulting and security since 2017</span></p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/tools/">Free tools</a>
+      <a href="/questions/">Questions</a>
+      <a href="/mcp-servers/">MCP servers</a>
+      <a href="/glossary/">Glossary</a>
+      <a href="/research/">Research</a>
+      <a href="/ai-blockchain/">AI + blockchain guides</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=mcp-blender-mcp">Free checklist</a>
+      <a href="/es" lang="es" hreflang="es">Español</a>
+      <a href="/pt" lang="pt-BR" hreflang="pt-BR">Português</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Starter repo</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=mcp-blender-mcp">PTS store</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices on X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Privacy Policy</a>
+      <a href="https://paxtechnologyservices.com/terms">Terms and Conditions</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Free guide shortcut">
+  <div class="wrap">
+    <p>Free 9-page checklist and starter files.</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=mcp-sticky&amp;utm_campaign=mcp-blender-mcp">Get the free checklist</a>
+  </div>
+</aside>
+<script src="/assets/site.caa2c34b35.js" defer integrity="sha384-GKHZjYshHfJeON9/88S12Hmk7h5YV9bM5jibPN0WhiKSn5/UBMmQjKVC0toBtYfk" crossorigin="anonymous"></script>
+
+</body>
+</html>

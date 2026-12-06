@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is MCP for Unity safe to install? | PTS</title>
+<meta name="description" content="MCP for Unity (CoplayDev/unity-mcp): execute_code, script editing, asset and build tools for the Unity Editor over a local HTTP server. Tool groups, no advisories listed, safe-install checklist.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/mcp-servers/unity-mcp/">
+
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-V9sYpxK/hEjiQgWytwNmbLtsDyuAZb9Ds33UWjIDQF0=' 'sha256-uilc59TvvAOB66/BkPemz3a5biW/Pj9Mwin/dr0AT8s=' 'sha256-d6IPhQJbrz9IKMnuIsGzR0Q4DwjTlusCoejyU3plSio=' 'sha256-RUqOXi95OqXj9ybp5QHlKPeynr7YDZajYIkdSF7kBJY='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Is MCP for Unity safe to install? | PTS">
+<meta property="og:description" content="MCP for Unity (CoplayDev/unity-mcp): execute_code, script editing, asset and build tools for the Unity Editor over a local HTTP server. Tool groups, no advisories listed, safe-install checklist.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/mcp-servers/unity-mcp/">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Is MCP for Unity safe to install? | PTS">
+<meta name="twitter:description" content="MCP for Unity (CoplayDev/unity-mcp): execute_code, script editing, asset and build tools for the Unity Editor over a local HTTP server. Tool groups, no advisories listed, safe-install checklist.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.75b9da68e9.css" integrity="sha384-rQlbJOCIeXCqbO44m5kkqKnp4oAZ3B1mke2Fe6QT8OAkPvXDJo9tmnRsOT49tTOC" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Is MCP for Unity safe to install?","description":"MCP for Unity (CoplayDev/unity-mcp): execute_code, script editing, asset and build tools for the Unity Editor over a local HTTP server. Tool groups, no advisories listed, safe-install checklist.","datePublished":"2026-12-05","dateModified":"2026-12-05","mainEntityOfPage":"https://agents.paxtechnologyservices.com/mcp-servers/unity-mcp/","about":{"@type":"SoftwareApplication","name":"MCP for Unity","url":"https://github.com/CoplayDev/unity-mcp/tree/HEAD/Server"},"image":"https://agents.paxtechnologyservices.com/assets/og.06bc422518.png","author":{"@type":"Organization","name":"PTS","@id":"https://agents.paxtechnologyservices.com/#org"},"publisher":{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"IT consulting and advisory since 2017, covering cloud, managed services and security, and helping teams adopt AI and web3 safely.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},"inLanguage":"en"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MCP for Unity","description":"Server and Unity package that let an agent edit scenes, assets and scripts in the Unity Editor.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://github.com/CoplayDev/unity-mcp/tree/HEAD/Server","codeRepository":"https://github.com/CoplayDev/unity-mcp/tree/HEAD/Server","softwareVersion":"10.3.0","license":"https://github.com/CoplayDev/unity-mcp/tree/HEAD/Server","downloadUrl":"https://pypi.org/project/mcpforunityserver/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What can MCP for Unity do on my machine or accounts?","acceptedAnswer":{"@type":"Answer","text":"Based on its public tool definitions, it can: reads local files or data; creates or changes files, records or settings; deletes or destroys data; runs commands, scripts or code; reaches the open web or a third-party service beyond the account you connect it to. Editor code execution can reach your whole machine, because it runs inside the Unity Editor process."}},{"@type":"Question","name":"Does MCP for Unity need a token or API key?","acceptedAnswer":{"@type":"Answer","text":"No credential for the core. The asset-generation tools use their own provider settings."}},{"@type":"Question","name":"Has MCP for Unity had public security advisories?","acceptedAnswer":{"@type":"Answer","text":"No published advisory was listed for it on GitHub or OSV as of December 5, 2026. That is not proof it has no issues, only that none had been published."}},{"@type":"Question","name":"How do I keep MCP for Unity from changing under me?","acceptedAnswer":{"@type":"Answer","text":"Pin the version, for example uvx --from mcpforunityserver==10.3.0 mcp-for-unity --transport http --http-url http://localhost:8080. Then save its tool list (name, description, input schema) with the free PTS MCP tool diff checker and compare it before each upgrade."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/"},{"@type":"ListItem","position":2,"name":"MCP servers","item":"https://agents.paxtechnologyservices.com/mcp-servers/"},{"@type":"ListItem","position":3,"name":"MCP for Unity","item":"https://agents.paxtechnologyservices.com/mcp-servers/unity-mcp/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/" aria-label="PTS security notes home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Primary">
+    <a href="/guides/">Guides</a>
+    <a href="/tools/">Tools</a>
+    <a href="/questions/">Questions</a>
+    <a href="/mcp-servers/" aria-current="page">MCP servers</a>
+    <a href="/ai-blockchain/">AI + blockchain</a>
+    <a href="/#check">Self-check</a>
+    <a href="/#about">About</a>
+    <span class="lang-switch" role="group" aria-label="Language"><a href="/" lang="en" aria-current="true"><span aria-hidden="true">EN</span><span class="sr-only">English</span></a><a href="/es" lang="es"><span aria-hidden="true">ES</span><span class="sr-only">Español</span></a><a href="/pt" lang="pt"><span aria-hidden="true">PT</span><span class="sr-only">Português</span></a></span><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=mcp-nav&amp;utm_campaign=mcp-unity-mcp">Get the free checklist</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="page-hero has-watermark" aria-label="Server header">
+  <div class="brand-watermark brand-watermark-right brand-watermark-page" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap-narrow article-hero q-hero">
+    <p class="crumb"><a href="/">PTS security notes</a> / <a href="/mcp-servers/">MCP servers</a> / MCP for Unity</p>
+    <h1>Is MCP for Unity safe to install?</h1>
+    <p class="meta">By PTS · Based on public source as of December 5, 2026</p>
+    <div class="answer-box"><p class="answer-label">Short answer</p><p>It lets an agent change your Unity project: scripts, scenes, assets, packages and builds, and it has an <code>execute_code</code> tool and a menu item runner. The Python server runs over HTTP on localhost:8080 by default. GitHub lists no advisories. Use a copy of the project in version control and a localhost-only bind.</p></div>
+  </div>
+  </section>
+  <article class="prose wrap-narrow">
+    <h2 id="what-it-is">What it is</h2>
+    <p>MCP for Unity by Coplay connects an agent to the Unity Editor through a Unity package and a Python server (<code>mcpforunityserver</code>).</p>
+    <dl class="facts"><div><dt>Maintainer</dt><dd>Community<small>CoplayDev on GitHub (organisation account, community project)</small></dd></div><div><dt>Source</dt><dd><a href="https://github.com/CoplayDev/unity-mcp/tree/HEAD/Server">CoplayDev/unity-mcp</a><small>16,468 GitHub stars · MIT licence</small></dd></div><div><dt>Transport</dt><dd>Streamable HTTP (localhost:8080 by default), stdio</dd></div><div><dt>Packages</dt><dd><a href="https://pypi.org/project/mcpforunityserver/">mcpforunityserver</a> <small>pypi · latest 10.3.0 · 180,923 downloads last month</small></dd></div><div><dt>Latest release</dt><dd><a href="https://github.com/CoplayDev/unity-mcp/releases/tag/v10.3.0">v10.3.0</a> <small>2026-10-04</small></dd></div><div><dt>Public advisories</dt><dd>0<small>GitHub and OSV, as of December 5, 2026</small></dd></div></dl>
+    <h2 id="can-do">What it can do</h2>
+    <p>Read from the public tool definitions in the source, not from a live run. A capability marked "yes" means at least one tool can do it.</p>
+    <ul class="caps"><li class="cap on" title="Reads local files or data">Reads: yes</li><li class="cap on" title="Creates or changes files, records or settings">Writes: yes</li><li class="cap on" title="Deletes or destroys data">Deletes: yes</li><li class="cap on" title="Runs commands, scripts or code">Runs code: yes</li><li class="cap on" title="Reaches the open web or a third-party service beyond the account you connect it to">Network: yes</li><li class="cap off" title="Sends messages, posts or publishes for you">Sends: no</li></ul>
+    <p>Editor code execution can reach your whole machine, because it runs inside the Unity Editor process.</p>
+    <section class="table-wrap" aria-label="Tools" tabindex="0"><table class="mcp-tools"><thead><tr><th scope="col">Tool</th><th scope="col">What it can do</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>execute_code</code></td><td>Runs code</td><td>Runs code in the Unity Editor.</td></tr><tr><td><code>execute_menu_item</code></td><td>Runs code</td><td>Runs an Editor menu item.</td></tr><tr><td><code>manage_script</code></td><td>Writes</td><td>Creates and edits C# scripts.</td></tr><tr><td><code>script_apply_edits</code></td><td>Writes</td><td></td></tr><tr><td><code>manage_asset</code></td><td>Writes, Deletes</td><td>Creates, moves and deletes assets.</td></tr><tr><td><code>manage_packages</code></td><td>Writes</td><td></td></tr><tr><td><code>manage_build</code></td><td>Runs code</td><td></td></tr><tr><td><code>manage_scene</code></td><td>Writes</td><td></td></tr><tr><td><code>manage_gameobject</code></td><td>Writes, Deletes</td><td></td></tr><tr><td><code>run_tests</code></td><td>Runs code</td><td></td></tr><tr><td><code>read_console</code></td><td>Reads</td><td></td></tr><tr><td><code>generate_image</code></td><td>Network</td><td></td></tr><tr><td><code>generate_model</code></td><td>Network</td><td></td></tr></tbody></table></section>
+    <p class="mcp-note">Names from the Server tool files. The list here is a subset. Tool groups can switch sets on and off.</p>
+    <h2 id="credentials">Credentials and least privilege</h2>
+    <p>No credential for the core. The asset-generation tools use their own provider settings.</p>
+    <h2 id="advisories">Public security advisories</h2>
+    <p>No published security advisory was listed for this project on GitHub or OSV as of December 5, 2026. That only means none had been published. It does not mean the code has been audited.</p>
+    <h2 id="stands-out">What stands out</h2>
+    <ul><li>Tool groups (vfx, animation, ui, testing and others) let you expose fewer tools, per the README.</li><li>The default HTTP URL is localhost. The README's Docker examples bind 0.0.0.0, which exposes the server to your network.</li><li>No GitHub or OSV advisory was listed as of December 5, 2026.</li></ul>
+    <h2 id="install">Safe-install checklist</h2>
+    <p>Install command from the project's docs: <code>uvx --from mcpforunityserver mcp-for-unity --transport http --http-url http://localhost:8080</code>. </p>
+    <ol><li><strong>Pin the version.</strong> Use an exact version, not <code>latest</code>: <code>uvx --from mcpforunityserver==10.3.0 mcp-for-unity --transport http --http-url http://localhost:8080</code>. Pin the Unity package with #v&lt;version&gt; in the git URL.</li><li><strong>Keep secrets out.</strong> Start it with a clean environment, so it does not inherit your shell's keys.</li><li>Work on a copy under version control and keep the HTTP server bound to localhost.</li><li>Use tool groups to leave out <code>execute_code</code>, <code>execute_menu_item</code> and build tools unless you need them.</li><li><strong>Deny the tools you do not need.</strong> In Claude Code, deny rules in <code>.claude/settings.json</code> use the form <code>mcp__&lt;server name&gt;__&lt;tool&gt;</code>, where the server name is whatever you called it in your config. Example, if you named it <code>unity-mcp</code>:<pre tabindex="0"><code>{
+  &quot;permissions&quot;: {
+    &quot;deny&quot;: [
+      &quot;mcp__unity-mcp__execute_code&quot;,
+      &quot;mcp__unity-mcp__execute_menu_item&quot;,
+      &quot;mcp__unity-mcp__manage_script&quot;,
+      &quot;mcp__unity-mcp__script_apply_edits&quot;,
+      &quot;mcp__unity-mcp__manage_asset&quot;,
+      &quot;mcp__unity-mcp__manage_packages&quot;,
+      &quot;mcp__unity-mcp__manage_build&quot;,
+      &quot;mcp__unity-mcp__manage_scene&quot;
+    ]
+  }
+}</code></pre></li><li><strong>Snapshot the tool list.</strong> Save the <code>tools/list</code> output right after you install, then compare it before every upgrade with the free <a href="/tools/mcp-tool-diff/">PTS MCP tool diff checker</a>. It runs in your browser and flags new tools and changed descriptions or schemas.</li><li><strong>Watch for fixes.</strong> Watch <a href="https://github.com/CoplayDev/unity-mcp/tree/HEAD/Server/security/advisories">the project's security advisories</a> and upgrade on purpose, after the diff.</li></ol>
+    <p>For the general version of this list, see the <a href="/articles/mcp-server-security-checklist.html">MCP server security checklist</a>. Not sure about a server that is not listed here? Read <a href="/questions/is-an-mcp-server-safe-to-install/">Is an MCP server safe to install?</a></p>
+    <h2 id="faq">Quick follow-ups</h2>
+    <div class="faq"><details><summary>What can MCP for Unity do on my machine or accounts?</summary><p>Based on its public tool definitions, it can: reads local files or data; creates or changes files, records or settings; deletes or destroys data; runs commands, scripts or code; reaches the open web or a third-party service beyond the account you connect it to. Editor code execution can reach your whole machine, because it runs inside the Unity Editor process.</p></details><details><summary>Does MCP for Unity need a token or API key?</summary><p>No credential for the core. The asset-generation tools use their own provider settings.</p></details><details><summary>Has MCP for Unity had public security advisories?</summary><p>No published advisory was listed for it on GitHub or OSV as of December 5, 2026. That is not proof it has no issues, only that none had been published.</p></details><details><summary>How do I keep MCP for Unity from changing under me?</summary><p>Pin the version, for example uvx --from mcpforunityserver==10.3.0 mcp-for-unity --transport http --http-url http://localhost:8080. Then save its tool list (name, description, input schema) with the free PTS MCP tool diff checker and compare it before each upgrade.</p></details></div>
+    <h2 id="sources">Sources</h2>
+    <ul class="sources"><li><a href="https://github.com/CoplayDev/unity-mcp/blob/main/README.md">README</a></li><li><a href="https://github.com/CoplayDev/unity-mcp/blob/main/Server/README.md">Server README</a></li><li><a href="https://github.com/CoplayDev/unity-mcp/blob/main/SECURITY.md">Security policy</a></li></ul>
+    <p class="mcp-note">This page is a factual summary of public information about the software. It is not a verdict on the maintainers and not an audit. Check the project's own docs for your version before you rely on it. Educational, not legal or security advice.</p>
+  </article>
+  <div class="wrap-narrow">
+    <div class="cta-box reveal">
+      <h2>Get the free checklist</h2>
+      <p>A 9-page worksheet plus starter files for Claude Code and Codex. It maps what your agent can reach and shrinks it. Download it on Gumroad. This site does not collect email.</p>
+      <p><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_campaign=mcp-unity-mcp">Get the free checklist</a></p>
+      <p class="fine">Before you install anything, <a href="/tools/mcp-tool-diff/">try the MCP tool diff checker</a>. See <a href="/mcp-servers/">all 54 servers</a>.</p>
+    </div>
+    <h2>More server pages</h2>
+    <div class="related"><a class="card reveal" href="/mcp-servers/blender-mcp/"><h3>Is Blender MCP server safe to install?</h3><p>Community server that lets an agent drive Blender, including running Python inside it.</p><span class="more">Read the page</span></a><a class="card reveal" href="/mcp-servers/windows-mcp/"><h3>Is Windows-MCP safe to install?</h3><p>Community server that lets an agent drive your Windows desktop, shell, files and registry.</p><span class="more">Read the page</span></a><a class="card reveal" href="/mcp-servers/mobile-mcp/"><h3>Is Mobile MCP safe to install?</h3><p>Server that drives iOS and Android devices, simulators and emulators.</p><span class="more">Read the page</span></a></div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/" aria-label="PTS home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">IT consulting and security since 2017</span></p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/tools/">Free tools</a>
+      <a href="/questions/">Questions</a>
+      <a href="/mcp-servers/">MCP servers</a>
+      <a href="/glossary/">Glossary</a>
+      <a href="/research/">Research</a>
+      <a href="/ai-blockchain/">AI + blockchain guides</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=mcp-unity-mcp">Free checklist</a>
+      <a href="/es" lang="es" hreflang="es">Español</a>
+      <a href="/pt" lang="pt-BR" hreflang="pt-BR">Português</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Starter repo</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=mcp-unity-mcp">PTS store</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices on X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Privacy Policy</a>
+      <a href="https://paxtechnologyservices.com/terms">Terms and Conditions</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Free guide shortcut">
+  <div class="wrap">
+    <p>Free 9-page checklist and starter files.</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=mcp-sticky&amp;utm_campaign=mcp-unity-mcp">Get the free checklist</a>
+  </div>
+</aside>
+<script src="/assets/site.caa2c34b35.js" defer integrity="sha384-GKHZjYshHfJeON9/88S12Hmk7h5YV9bM5jibPN0WhiKSn5/UBMmQjKVC0toBtYfk" crossorigin="anonymous"></script>
+
+</body>
+</html>

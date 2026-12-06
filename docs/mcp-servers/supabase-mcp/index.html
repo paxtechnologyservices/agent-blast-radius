@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is Supabase MCP server safe to install? | PTS</title>
+<meta name="description" content="Supabase MCP server: tools that run SQL, apply migrations, deploy edge functions and manage projects, plus read_only and project_ref limits. Safe-install checklist.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/mcp-servers/supabase-mcp/">
+
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-aGMDGHvjfK9vzXDYIF9Mm7yhOeB+FTpK+U9T+Ldp4U0=' 'sha256-jsZisZLBnHj3YyiKadkCxsEQ+rzguCljRDUIHmxHMpI=' 'sha256-YCciuqOJ6v2pFj+phGjUKeX+jOVzA4mkeZPRBZyCQh0=' 'sha256-fYWwV0T7KS/d4CnuWBfagOS9q18j4bw9fqkcxHzl0Sg='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Is Supabase MCP server safe to install? | PTS">
+<meta property="og:description" content="Supabase MCP server: tools that run SQL, apply migrations, deploy edge functions and manage projects, plus read_only and project_ref limits. Safe-install checklist.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/mcp-servers/supabase-mcp/">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Is Supabase MCP server safe to install? | PTS">
+<meta name="twitter:description" content="Supabase MCP server: tools that run SQL, apply migrations, deploy edge functions and manage projects, plus read_only and project_ref limits. Safe-install checklist.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.75b9da68e9.css" integrity="sha384-rQlbJOCIeXCqbO44m5kkqKnp4oAZ3B1mke2Fe6QT8OAkPvXDJo9tmnRsOT49tTOC" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Is Supabase MCP server safe to install?","description":"Supabase MCP server: tools that run SQL, apply migrations, deploy edge functions and manage projects, plus read_only and project_ref limits. Safe-install checklist.","datePublished":"2026-12-05","dateModified":"2026-12-05","mainEntityOfPage":"https://agents.paxtechnologyservices.com/mcp-servers/supabase-mcp/","about":{"@type":"SoftwareApplication","name":"Supabase MCP server","url":"https://github.com/supabase/mcp"},"image":"https://agents.paxtechnologyservices.com/assets/og.06bc422518.png","author":{"@type":"Organization","name":"PTS","@id":"https://agents.paxtechnologyservices.com/#org"},"publisher":{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"IT consulting and advisory since 2017, covering cloud, managed services and security, and helping teams adopt AI and web3 safely.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},"inLanguage":"en"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Supabase MCP server","description":"Supabase's server for running SQL, migrations, branches and project admin.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://github.com/supabase/mcp","codeRepository":"https://github.com/supabase/mcp","softwareVersion":"0.21.0","license":"https://github.com/supabase/mcp","downloadUrl":"https://www.npmjs.com/package/@supabase/mcp-server-supabase"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What can Supabase MCP server do on my machine or accounts?","acceptedAnswer":{"@type":"Answer","text":"Based on its public tool definitions, it can: reads local files or data; creates or changes files, records or settings; deletes or destroys data; runs commands, scripts or code; reaches the open web or a third-party service beyond the account you connect it to. Executing SQL means the agent can read or change your data and schema to the extent your project role permits."}},{"@type":"Question","name":"Does Supabase MCP server need a token or API key?","acceptedAnswer":{"@type":"Answer","text":"Yes, depending on setup: Supabase login (OAuth) or SUPABASE_ACCESS_TOKEN. The access you grant at login defines what the tools can do."}},{"@type":"Question","name":"Has Supabase MCP server had public security advisories?","acceptedAnswer":{"@type":"Answer","text":"No published advisory was listed for it on GitHub or OSV as of December 5, 2026. That is not proof it has no issues, only that none had been published."}},{"@type":"Question","name":"How do I keep Supabase MCP server from changing under me?","acceptedAnswer":{"@type":"Answer","text":"Pin the version, for example npx -y @supabase/mcp-server-supabase@0.21.0 --read-only --project-ref=<ref>. Then save its tool list (name, description, input schema) with the free PTS MCP tool diff checker and compare it before each upgrade."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/"},{"@type":"ListItem","position":2,"name":"MCP servers","item":"https://agents.paxtechnologyservices.com/mcp-servers/"},{"@type":"ListItem","position":3,"name":"Supabase MCP server","item":"https://agents.paxtechnologyservices.com/mcp-servers/supabase-mcp/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/" aria-label="PTS security notes home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Primary">
+    <a href="/guides/">Guides</a>
+    <a href="/tools/">Tools</a>
+    <a href="/questions/">Questions</a>
+    <a href="/mcp-servers/" aria-current="page">MCP servers</a>
+    <a href="/ai-blockchain/">AI + blockchain</a>
+    <a href="/#check">Self-check</a>
+    <a href="/#about">About</a>
+    <span class="lang-switch" role="group" aria-label="Language"><a href="/" lang="en" aria-current="true"><span aria-hidden="true">EN</span><span class="sr-only">English</span></a><a href="/es" lang="es"><span aria-hidden="true">ES</span><span class="sr-only">Español</span></a><a href="/pt" lang="pt"><span aria-hidden="true">PT</span><span class="sr-only">Português</span></a></span><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=mcp-nav&amp;utm_campaign=mcp-supabase-mcp">Get the free checklist</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="page-hero has-watermark" aria-label="Server header">
+  <div class="brand-watermark brand-watermark-right brand-watermark-page" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap-narrow article-hero q-hero">
+    <p class="crumb"><a href="/">PTS security notes</a> / <a href="/mcp-servers/">MCP servers</a> / Supabase MCP server</p>
+    <h1>Is Supabase MCP server safe to install?</h1>
+    <p class="meta">By PTS · Based on public source as of December 5, 2026</p>
+    <div class="answer-box"><p class="answer-label">Short answer</p><p>It can run SQL and apply migrations on your Supabase project, and, at account level, create and pause projects. The README documents limits you should set: <code>read_only=true</code>, <code>project_ref=&lt;ref&gt;</code> and <code>features=...</code> in the server URL. Point it at a development branch, not your production database.</p></div>
+  </div>
+  </section>
+  <article class="prose wrap-narrow">
+    <h2 id="what-it-is">What it is</h2>
+    <p>The Supabase MCP server connects agents to Supabase. It offers database, docs, account, branching, edge function and storage tools through a hosted endpoint or a local package.</p>
+    <dl class="facts"><div><dt>Maintainer</dt><dd>Official (vendor)<small>supabase on GitHub (organisation account, project of the same name)</small></dd></div><div><dt>Source</dt><dd><a href="https://github.com/supabase/mcp">supabase/mcp</a><small>3,036 GitHub stars · Apache-2.0 licence</small></dd></div><div><dt>Transport</dt><dd>Streamable HTTP (hosted), stdio (npm package)<small>Hosted endpoint: https://mcp.supabase.com/mcp</small></dd></div><div><dt>Packages</dt><dd><a href="https://www.npmjs.com/package/@supabase/mcp-server-supabase">@supabase/mcp-server-supabase</a> <small>npm · latest 0.21.0 · 933,450 downloads last month</small></dd></div><div><dt>Latest release</dt><dd><a href="https://github.com/supabase/mcp/releases/tag/mcp-utils-v0.11.1">mcp-utils: v0.11.1</a> <small>2026-11-26</small></dd></div><div><dt>Public advisories</dt><dd>0<small>GitHub and OSV, as of December 5, 2026</small></dd></div></dl>
+    <h2 id="can-do">What it can do</h2>
+    <p>Read from the public tool definitions in the source, not from a live run. A capability marked "yes" means at least one tool can do it.</p>
+    <ul class="caps"><li class="cap on" title="Reads local files or data">Reads: yes</li><li class="cap on" title="Creates or changes files, records or settings">Writes: yes</li><li class="cap on" title="Deletes or destroys data">Deletes: yes</li><li class="cap on" title="Runs commands, scripts or code">Runs code: yes</li><li class="cap on" title="Reaches the open web or a third-party service beyond the account you connect it to">Network: yes</li><li class="cap off" title="Sends messages, posts or publishes for you">Sends: no</li></ul>
+    <p>Executing SQL means the agent can read or change your data and schema to the extent your project role permits.</p>
+    <section class="table-wrap" aria-label="Tools" tabindex="0"><table class="mcp-tools"><thead><tr><th scope="col">Tool</th><th scope="col">What it can do</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>execute_sql</code></td><td>Reads, Writes, Deletes</td><td>Runs SQL on the project database.</td></tr><tr><td><code>apply_migration</code></td><td>Writes, Deletes</td><td>Applies schema migrations.</td></tr><tr><td><code>deploy_edge_function</code></td><td>Runs code, Writes</td><td>Deploys an edge function.</td></tr><tr><td><code>create_project</code></td><td>Writes</td><td>Account-level. Can confirm cost.</td></tr><tr><td><code>pause_project</code></td><td>Writes</td><td>Account-level.</td></tr><tr><td><code>delete_branch</code></td><td>Deletes</td><td></td></tr><tr><td><code>merge_branch</code></td><td>Writes</td><td></td></tr><tr><td><code>reset_branch</code></td><td>Writes, Deletes</td><td></td></tr><tr><td><code>update_storage_config</code></td><td>Writes</td><td></td></tr><tr><td><code>list_tables</code></td><td>Reads</td><td></td></tr><tr><td><code>get_logs</code></td><td>Reads</td><td></td></tr><tr><td><code>get_advisors</code></td><td>Reads</td><td></td></tr><tr><td><code>search_docs</code></td><td>Network</td><td></td></tr></tbody></table></section>
+    <p class="mcp-note">Tool names found in packages/mcp-server-supabase. Feature groups can be switched on and off with `features`.</p>
+    <h2 id="credentials">Credentials and least privilege</h2>
+    <p>The access you grant at login defines what the tools can do.</p><section class="table-wrap" aria-label="Credentials" tabindex="0"><table><thead><tr><th scope="col">Credential</th><th scope="col">What it is for</th><th scope="col">Least privilege</th></tr></thead><tbody><tr><td><code>Supabase login (OAuth) or SUPABASE_ACCESS_TOKEN</code></td><td>Authenticates to the Supabase management API.</td><td>Scope the server to one project with <code>project_ref</code>, use <code>read_only=true</code>, and use a development project or branch.</td></tr></tbody></table></section>
+    <h2 id="advisories">Public security advisories</h2>
+    <p>No published security advisory was listed for this project on GitHub or OSV as of December 5, 2026. That only means none had been published. It does not mean the code has been audited.</p>
+    <h2 id="stands-out">What stands out</h2>
+    <ul><li><code>read_only=true</code>, <code>project_ref</code> and <code>features</code> are documented as URL parameters and as client options.</li><li>The repo's docs recommend using a development branch when moving to production.</li><li>Reading rows from your database sends their contents to the model, so user data can leave your project.</li></ul>
+    <h2 id="install">Safe-install checklist</h2>
+    <p>Install command from the project's docs: <code>https://mcp.supabase.com/mcp?project_ref=&lt;project-ref&gt;&amp;read_only=true&amp;features=database,docs</code>. </p>
+    <ol><li><strong>Pin the version.</strong> Use an exact version, not <code>latest</code>: <code>npx -y @supabase/mcp-server-supabase@0.21.0 --read-only --project-ref=&lt;ref&gt;</code>. Scope with project_ref, read_only and features.</li><li><strong>Scope the credential.</strong> Scope the server to one project with <code>project_ref</code>, use <code>read_only=true</code>, and use a development project or branch.</li><li>Use <code>read_only=true</code> and <code>project_ref</code> for every setup, and add <code>features=database,docs</code> to limit the rest.</li><li>Connect to a development branch or a local Supabase instance, never to a production project.</li><li><strong>Deny the tools you do not need.</strong> In Claude Code, deny rules in <code>.claude/settings.json</code> use the form <code>mcp__&lt;server name&gt;__&lt;tool&gt;</code>, where the server name is whatever you called it in your config. Example, if you named it <code>supabase-mcp</code>:<pre tabindex="0"><code>{
+  &quot;permissions&quot;: {
+    &quot;deny&quot;: [
+      &quot;mcp__supabase-mcp__execute_sql&quot;,
+      &quot;mcp__supabase-mcp__apply_migration&quot;,
+      &quot;mcp__supabase-mcp__deploy_edge_function&quot;,
+      &quot;mcp__supabase-mcp__create_project&quot;,
+      &quot;mcp__supabase-mcp__pause_project&quot;,
+      &quot;mcp__supabase-mcp__delete_branch&quot;,
+      &quot;mcp__supabase-mcp__merge_branch&quot;,
+      &quot;mcp__supabase-mcp__reset_branch&quot;
+    ]
+  }
+}</code></pre></li><li><strong>Snapshot the tool list.</strong> Save the <code>tools/list</code> output right after you install, then compare it before every upgrade with the free <a href="/tools/mcp-tool-diff/">PTS MCP tool diff checker</a>. It runs in your browser and flags new tools and changed descriptions or schemas.</li><li><strong>Watch for fixes.</strong> Watch <a href="https://github.com/supabase/mcp/security/advisories">the project's security advisories</a> and upgrade on purpose, after the diff.</li></ol>
+    <p>For the general version of this list, see the <a href="/articles/mcp-server-security-checklist.html">MCP server security checklist</a>. Not sure about a server that is not listed here? Read <a href="/questions/is-an-mcp-server-safe-to-install/">Is an MCP server safe to install?</a></p>
+    <h2 id="faq">Quick follow-ups</h2>
+    <div class="faq"><details><summary>What can Supabase MCP server do on my machine or accounts?</summary><p>Based on its public tool definitions, it can: reads local files or data; creates or changes files, records or settings; deletes or destroys data; runs commands, scripts or code; reaches the open web or a third-party service beyond the account you connect it to. Executing SQL means the agent can read or change your data and schema to the extent your project role permits.</p></details><details><summary>Does Supabase MCP server need a token or API key?</summary><p>Yes, depending on setup: Supabase login (OAuth) or SUPABASE_ACCESS_TOKEN. The access you grant at login defines what the tools can do.</p></details><details><summary>Has Supabase MCP server had public security advisories?</summary><p>No published advisory was listed for it on GitHub or OSV as of December 5, 2026. That is not proof it has no issues, only that none had been published.</p></details><details><summary>How do I keep Supabase MCP server from changing under me?</summary><p>Pin the version, for example npx -y @supabase/mcp-server-supabase@0.21.0 --read-only --project-ref=&lt;ref&gt;. Then save its tool list (name, description, input schema) with the free PTS MCP tool diff checker and compare it before each upgrade.</p></details></div>
+    <h2 id="sources">Sources</h2>
+    <ul class="sources"><li><a href="https://github.com/supabase/mcp/blob/main/README.md">README</a></li><li><a href="https://github.com/supabase/mcp/blob/main/docs/production.md">Production guide</a></li><li><a href="https://www.npmjs.com/package/@supabase/mcp-server-supabase">npm package</a></li></ul>
+    <p class="mcp-note">This page is a factual summary of public information about the software. It is not a verdict on the maintainers and not an audit. Check the project's own docs for your version before you rely on it. Educational, not legal or security advice.</p>
+  </article>
+  <div class="wrap-narrow">
+    <div class="cta-box reveal">
+      <h2>Get the free checklist</h2>
+      <p>A 9-page worksheet plus starter files for Claude Code and Codex. It maps what your agent can reach and shrinks it. Download it on Gumroad. This site does not collect email.</p>
+      <p><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_campaign=mcp-supabase-mcp">Get the free checklist</a></p>
+      <p class="fine">Before you install anything, <a href="/tools/mcp-tool-diff/">try the MCP tool diff checker</a>. See <a href="/mcp-servers/">all 54 servers</a>.</p>
+    </div>
+    <h2>More server pages</h2>
+    <div class="related"><a class="card reveal" href="/mcp-servers/mcp-toolbox/"><h3>Is MCP Toolbox for Databases safe to install?</h3><p>Google&#x27;s server that exposes your databases to agents through prebuilt or custom tools.</p><span class="more">Read the page</span></a><a class="card reveal" href="/mcp-servers/aws-mcp/"><h3>Is AWS MCP servers (awslabs/mcp) safe to install?</h3><p>AWS Labs&#x27; collection of 60+ MCP servers for AWS services, docs and infrastructure.</p><span class="more">Read the page</span></a><a class="card reveal" href="/mcp-servers/cloudflare-mcp/"><h3>Is Cloudflare MCP servers safe to install?</h3><p>Cloudflare&#x27;s remote MCP servers for its APIs, docs, browser and more.</p><span class="more">Read the page</span></a></div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/" aria-label="PTS home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">IT consulting and security since 2017</span></p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/tools/">Free tools</a>
+      <a href="/questions/">Questions</a>
+      <a href="/mcp-servers/">MCP servers</a>
+      <a href="/glossary/">Glossary</a>
+      <a href="/research/">Research</a>
+      <a href="/ai-blockchain/">AI + blockchain guides</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=mcp-supabase-mcp">Free checklist</a>
+      <a href="/es" lang="es" hreflang="es">Español</a>
+      <a href="/pt" lang="pt-BR" hreflang="pt-BR">Português</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Starter repo</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=mcp-supabase-mcp">PTS store</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices on X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Privacy Policy</a>
+      <a href="https://paxtechnologyservices.com/terms">Terms and Conditions</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Free guide shortcut">
+  <div class="wrap">
+    <p>Free 9-page checklist and starter files.</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=mcp-sticky&amp;utm_campaign=mcp-supabase-mcp">Get the free checklist</a>
+  </div>
+</aside>
+<script src="/assets/site.caa2c34b35.js" defer integrity="sha384-GKHZjYshHfJeON9/88S12Hmk7h5YV9bM5jibPN0WhiKSn5/UBMmQjKVC0toBtYfk" crossorigin="anonymous"></script>
+
+</body>
+</html>

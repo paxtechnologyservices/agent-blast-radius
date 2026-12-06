@@ -23,6 +23,7 @@ import gen_pages
 import i18n_pages
 import research_pages
 import seo_pages
+import mcp_pages
 
 BASE = os.environ.get("BASE_URL", "https://agents.paxtechnologyservices.com").rstrip("/")
 PREFIX = urlparse(BASE).path.rstrip("/") if BASE else ""
@@ -507,6 +508,7 @@ def nav(current: str, cta_medium: str, offer=None) -> str:
     {item(u('guides') + '/', 'Guides', 'guides')}
     {item(u('tools') + '/', 'Tools', 'tools')}
     {item(u('questions') + '/', 'Questions', 'questions')}
+    {item(u('mcp-servers') + '/', 'MCP servers', 'mcp-servers')}
     {item(u('ai-blockchain') + '/', 'AI + blockchain', 'aib') if AIB_LIVE else ''}
     {item(u('/') + '#check', 'Self-check', 'check')}
     {item(u('/') + '#about', 'About', 'about')}
@@ -525,6 +527,7 @@ def footer() -> str:
       <a href="{u('guides')}/">Guides</a>
       <a href="{u('tools')}/">Free tools</a>
       <a href="{u('questions')}/">Questions</a>
+      <a href="{u('mcp-servers')}/">MCP servers</a>
       <a href="{u('glossary')}/">Glossary</a>
       <a href="{u('research')}/">Research</a>
       {f'<a href="{u("ai-blockchain")}/">AI + blockchain guides</a>' if AIB_LIVE else ''}
@@ -1518,6 +1521,7 @@ def write_static() -> None:
     css += gen_pages.css()
     css += i18n_pages.css()
     css += research_pages.css()
+    css += mcp_pages.css()
     css_min = minify_css(css)
     tmp_css = Path("/tmp/pts-site.css")
     tmp_css.write_text(css_min, encoding="utf-8")
@@ -1532,6 +1536,7 @@ def write_static() -> None:
         bag.add(STATIC / "js" / "tools" / t["js"], t["js"])
     bag.add(STATIC / "js" / "tools" / "badges.js", "badges.js")
     i18n_pages.add_js(sys.modules[__name__])
+    bag.add(STATIC / "js" / mcp_pages.JS_NAME, mcp_pages.JS_NAME)
 
     img_dir = STATIC / "img"
     for img in img_dir.iterdir():
@@ -1556,6 +1561,7 @@ def write_meta(posts: list[dict]) -> None:
         + gen_pages.sitemap_urls()
         + i18n_pages.sitemap_urls(sys.modules[__name__])
         + research_pages.sitemap_urls()
+        + mcp_pages.sitemap_urls()
     )
     parts = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for path, pri, mod in urls:
@@ -1590,7 +1596,8 @@ def write_meta(posts: list[dict]) -> None:
     entries = seo_pages.feed_entries(sys.modules[__name__]) + entries
     entries = gen_pages.feed_entries(sys.modules[__name__]) + entries
     entries = research_pages.feed_entries(sys.modules[__name__]) + entries
-    newest = max(newest, seo_pages.PUBLISHED, research_pages.PUBLISHED)
+    entries = mcp_pages.feed_entries(sys.modules[__name__]) + entries
+    newest = max(newest, seo_pages.PUBLISHED, research_pages.PUBLISHED, mcp_pages.PUBLISHED)
     feed = (
         '<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom">'
         "<title>PTS security notes</title><subtitle>Plain-English guides on AI coding agent security</subtitle>"
@@ -1610,6 +1617,7 @@ def write_meta(posts: list[dict]) -> None:
     lines += seo_pages.llms_lines(sys.modules[__name__])
     lines += i18n_pages.llms_lines(sys.modules[__name__])
     lines += research_pages.llms_lines(sys.modules[__name__])
+    lines += mcp_pages.llms_lines(sys.modules[__name__])
     lines += ["", "## Optional", "", "- [Free checklist and starter files (open source)](%s)" % REPO, ""]
     (OUT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
     (OUT / "humans.txt").write_text(
@@ -1666,6 +1674,7 @@ def main() -> None:
     gen_pages.write_badges(sys.modules[__name__])
     i18n_pages.build(sys.modules[__name__], posts)
     research_pages.build(sys.modules[__name__])
+    mcp_pages.build(sys.modules[__name__], posts)
     (OUT / "404.html").write_text(not_found(), encoding="utf-8")
     write_meta(posts)
     print("built", len(posts), "articles ->", OUT, "BASE=", BASE, "PREFIX=", PREFIX)

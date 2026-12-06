@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is Excel MCP server safe to install? | PTS</title>
+<meta name="description" content="Excel MCP server: 46 tools to read, write and format workbooks, folder confinement, read-only and VBA flags, and a long, fixed advisory history including one critical. Safe-install checklist.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/mcp-servers/excel-mcp-server/">
+
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-d7A597T/4DfUt+gaXDjs3BKcTzvR6lHRs5rPm7MulaY=' 'sha256-9dulwUkHHLBWc6AbO6YQQq0TcJPQCUmiYFiNlLuG8ow=' 'sha256-4CY7krTcb+oly+VyxT8nhWc+B8FdSPaMIddlkvzicIo=' 'sha256-vg7vcZG63PUFSyBC+lcArHOKgYXwu3ieV+0qt19JzMo='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Is Excel MCP server safe to install? | PTS">
+<meta property="og:description" content="Excel MCP server: 46 tools to read, write and format workbooks, folder confinement, read-only and VBA flags, and a long, fixed advisory history including one critical. Safe-install checklist.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/mcp-servers/excel-mcp-server/">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Is Excel MCP server safe to install? | PTS">
+<meta name="twitter:description" content="Excel MCP server: 46 tools to read, write and format workbooks, folder confinement, read-only and VBA flags, and a long, fixed advisory history including one critical. Safe-install checklist.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.75b9da68e9.css" integrity="sha384-rQlbJOCIeXCqbO44m5kkqKnp4oAZ3B1mke2Fe6QT8OAkPvXDJo9tmnRsOT49tTOC" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Is Excel MCP server safe to install?","description":"Excel MCP server: 46 tools to read, write and format workbooks, folder confinement, read-only and VBA flags, and a long, fixed advisory history including one critical. Safe-install checklist.","datePublished":"2026-12-05","dateModified":"2026-12-05","mainEntityOfPage":"https://agents.paxtechnologyservices.com/mcp-servers/excel-mcp-server/","about":{"@type":"SoftwareApplication","name":"Excel MCP server","url":"https://github.com/haris-musa/excel-mcp-server"},"image":"https://agents.paxtechnologyservices.com/assets/og.06bc422518.png","author":{"@type":"Organization","name":"PTS","@id":"https://agents.paxtechnologyservices.com/#org"},"publisher":{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"IT consulting and advisory since 2017, covering cloud, managed services and security, and helping teams adopt AI and web3 safely.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},"inLanguage":"en"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Excel MCP server","description":"Community server that reads and edits Excel workbooks without Excel installed.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://github.com/haris-musa/excel-mcp-server","codeRepository":"https://github.com/haris-musa/excel-mcp-server","softwareVersion":"2.3.9","license":"https://github.com/haris-musa/excel-mcp-server","downloadUrl":"https://pypi.org/project/excel-mcp-server/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What can Excel MCP server do on my machine or accounts?","acceptedAnswer":{"@type":"Answer","text":"Based on its public tool definitions, it can: reads local files or data; creates or changes files, records or settings; deletes or destroys data. Overwrites and deletes act on the original file, so keep a copy."}},{"@type":"Question","name":"Does Excel MCP server need a token or API key?","acceptedAnswer":{"@type":"Answer","text":"No credential. The access boundary is `--allow-dir`."}},{"@type":"Question","name":"Has Excel MCP server had public security advisories?","acceptedAnswer":{"@type":"Answer","text":"Yes. 25 public advisories (GitHub or OSV) listed for it as of December 5, 2026. Each one is linked on this page with its affected and fixed versions, so you can check the version you run. Fixed issues are normal for active projects. Running a current, pinned version is what matters."}},{"@type":"Question","name":"How do I keep Excel MCP server from changing under me?","acceptedAnswer":{"@type":"Answer","text":"Pin the version, for example uvx excel-mcp-server==2.3.9 stdio --allow-dir /path/to/workbooks --read-only. Then save its tool list (name, description, input schema) with the free PTS MCP tool diff checker and compare it before each upgrade."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/"},{"@type":"ListItem","position":2,"name":"MCP servers","item":"https://agents.paxtechnologyservices.com/mcp-servers/"},{"@type":"ListItem","position":3,"name":"Excel MCP server","item":"https://agents.paxtechnologyservices.com/mcp-servers/excel-mcp-server/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/" aria-label="PTS security notes home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Primary">
+    <a href="/guides/">Guides</a>
+    <a href="/tools/">Tools</a>
+    <a href="/questions/">Questions</a>
+    <a href="/mcp-servers/" aria-current="page">MCP servers</a>
+    <a href="/ai-blockchain/">AI + blockchain</a>
+    <a href="/#check">Self-check</a>
+    <a href="/#about">About</a>
+    <span class="lang-switch" role="group" aria-label="Language"><a href="/" lang="en" aria-current="true"><span aria-hidden="true">EN</span><span class="sr-only">English</span></a><a href="/es" lang="es"><span aria-hidden="true">ES</span><span class="sr-only">Español</span></a><a href="/pt" lang="pt"><span aria-hidden="true">PT</span><span class="sr-only">Português</span></a></span><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=mcp-nav&amp;utm_campaign=mcp-excel-mcp-server">Get the free checklist</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="page-hero has-watermark" aria-label="Server header">
+  <div class="brand-watermark brand-watermark-right brand-watermark-page" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap-narrow article-hero q-hero">
+    <p class="crumb"><a href="/">PTS security notes</a> / <a href="/mcp-servers/">MCP servers</a> / Excel MCP server</p>
+    <h1>Is Excel MCP server safe to install?</h1>
+    <p class="meta">By PTS · Based on public source as of December 5, 2026</p>
+    <div class="answer-box"><p class="answer-label">Short answer</p><p>It can read and rewrite any workbook it can reach. Without <code>--allow-dir</code>, any absolute path to an Excel file works. It has <code>--read-only</code> and an opt-in <code>--allow-vba-write</code> flag, and the README says it never runs macros. GitHub lists 25 advisories, one critical, all with fixes up to 2.3.5. Use <code>--allow-dir</code> and <code>--read-only</code>, on a current version.</p></div>
+  </div>
+  </section>
+  <article class="prose wrap-narrow">
+    <h2 id="what-it-is">What it is</h2>
+    <p><code>excel-mcp-server</code> by haris-musa is a community MCP server for <code>.xlsx</code>, <code>.xlsm</code>, <code>.xltx</code> and <code>.xltm</code> files. It reads, writes, formats and builds charts and PivotTables through a Python library, not through Excel itself.</p>
+    <dl class="facts"><div><dt>Maintainer</dt><dd>Community<small>haris-musa on GitHub (individual account, community project)</small></dd></div><div><dt>Source</dt><dd><a href="https://github.com/haris-musa/excel-mcp-server">haris-musa/excel-mcp-server</a><small>4,406 GitHub stars · MIT licence</small></dd></div><div><dt>Transport</dt><dd>stdio, HTTP (localhost by default)</dd></div><div><dt>Packages</dt><dd><a href="https://pypi.org/project/excel-mcp-server/">excel-mcp-server</a> <small>pypi · latest 2.3.9 · 271,336 downloads last month</small></dd></div><div><dt>Latest release</dt><dd><a href="https://github.com/haris-musa/excel-mcp-server/releases/tag/v2.3.9">v2.3.9</a> <small>2026-12-03</small></dd></div><div><dt>Public advisories</dt><dd>25<small>GitHub and OSV, as of December 5, 2026</small></dd></div></dl>
+    <h2 id="can-do">What it can do</h2>
+    <p>Read from the public tool definitions in the source, not from a live run. A capability marked "yes" means at least one tool can do it.</p>
+    <ul class="caps"><li class="cap on" title="Reads local files or data">Reads: yes</li><li class="cap on" title="Creates or changes files, records or settings">Writes: yes</li><li class="cap on" title="Deletes or destroys data">Deletes: yes</li><li class="cap off" title="Runs commands, scripts or code">Runs code: no</li><li class="cap off" title="Reaches the open web or a third-party service beyond the account you connect it to">Network: no</li><li class="cap off" title="Sends messages, posts or publishes for you">Sends: no</li></ul>
+    <p>Overwrites and deletes act on the original file, so keep a copy.</p>
+    <section class="table-wrap" aria-label="Tools" tabindex="0"><table class="mcp-tools"><thead><tr><th scope="col">Tool</th><th scope="col">What it can do</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>read_range</code></td><td>Reads</td><td></td></tr><tr><td><code>describe_workbook</code></td><td>Reads</td><td></td></tr><tr><td><code>describe_sheet</code></td><td>Reads</td><td></td></tr><tr><td><code>export_csv</code></td><td>Writes</td><td></td></tr><tr><td><code>write_range</code></td><td>Writes, Deletes</td><td>Overwrites cells.</td></tr><tr><td><code>clear_range</code></td><td>Writes, Deletes</td><td></td></tr><tr><td><code>copy_range</code></td><td>Writes</td><td></td></tr><tr><td><code>sort_range</code></td><td>Writes</td><td></td></tr><tr><td><code>create_workbook</code></td><td>Writes</td><td></td></tr><tr><td><code>import_workbook</code></td><td>Writes</td><td>Remote upload. Can create macro workbooks only with `--allow-vba-write`.</td></tr><tr><td><code>import_csv</code></td><td>Writes</td><td></td></tr><tr><td><code>delete_sheet</code></td><td>Deletes</td><td></td></tr><tr><td><code>delete_rows_or_columns</code></td><td>Deletes</td><td></td></tr><tr><td><code>delete_chart</code></td><td>Deletes</td><td></td></tr><tr><td><code>delete_pivot_table</code></td><td>Deletes</td><td></td></tr></tbody></table></section>
+    <p class="mcp-note">46 tools counted in TOOLS.md, which is generated from the tool schemas. The list here is a subset.</p>
+    <h2 id="credentials">Credentials and least privilege</h2>
+    <p>No credential. The access boundary is <code>--allow-dir</code>.</p>
+    <h2 id="advisories">Public security advisories</h2>
+    <p>Advisories published on GitHub or OSV for this project, as of December 5, 2026. Fixed issues are a normal part of a maintained project. What matters is that the version you run is not in an affected range. Showing the 12 highest severity of 25, newest first within a level. <a href="https://github.com/haris-musa/excel-mcp-server/security/advisories">See the full list on GitHub</a>. </p><section class="table-wrap" aria-label="Security advisories" tabindex="0"><table class="adv-table"><thead><tr><th scope="col">Advisory</th><th scope="col">Severity</th><th scope="col">Summary</th><th scope="col">Affected</th><th scope="col">Fixed in</th></tr></thead><tbody><tr><td><a href="https://github.com/haris-musa/excel-mcp-server/security/advisories/GHSA-j98m-w3xp-9f56">GHSA-j98m-w3xp-9f56</a> · CVE-2026-40576</td><td>Critical</td><td>Improper Limitation of a Pathname to a Restricted Directory (&#x27;Path Traversal&#x27;) in excel-mcp-server  &lt;=0.1.7</td><td>&lt;=0.1.7</td><td>0.1.8</td></tr><tr><td><a href="https://github.com/haris-musa/excel-mcp-server/security/advisories/GHSA-9h7m-8h6c-6jh7">GHSA-9h7m-8h6c-6jh7</a></td><td>High</td><td>Arbitrary file read/write in stdio mode (no path confinement) and case-sensitive formula denylist bypass</td><td>&lt;= 0.1.8</td><td>1.0.0</td></tr><tr><td><a href="https://github.com/haris-musa/excel-mcp-server/security/advisories/GHSA-9r4q-rmpw-qv95">GHSA-9r4q-rmpw-qv95</a></td><td>High</td><td>Unbounded Excel Range Formatting Causes Remote DoS</td><td>&lt;= 0.1.8</td><td>1.0.0</td></tr><tr><td><a href="https://github.com/haris-musa/excel-mcp-server/security/advisories/GHSA-27w4-5876-h4xq">GHSA-27w4-5876-h4xq</a></td><td>High</td><td>Unbounded Excel Range Processing Denial of Service in excel-mcp-server</td><td>&lt;= 0.1.8</td><td>1.0.0</td></tr><tr><td><a href="https://github.com/haris-musa/excel-mcp-server/security/advisories/GHSA-h9g4-ghf5-r372">GHSA-h9g4-ghf5-r372</a></td><td>High</td><td>Stored formula injection via incomplete validation and unvalidated formula sinks</td><td>&lt;= 0.1.8</td><td>1.0.0</td></tr><tr><td><a href="https://github.com/haris-musa/excel-mcp-server/security/advisories/GHSA-vx23-x2cw-j2pq">GHSA-vx23-x2cw-j2pq</a></td><td>High</td><td>Formula Injection via write_data_to_excel and Case-Insensitive Blocklist Bypass</td><td>&lt;= 0.1.8</td><td>1.0.0</td></tr><tr><td><a href="https://github.com/haris-musa/excel-mcp-server/security/advisories/GHSA-rqj5-pgwc-mwjx">GHSA-rqj5-pgwc-mwjx</a></td><td>Moderate</td><td>Upload scanner bypass stores prohibited Excel external-data carriers</td><td>&gt;= 2.0.0, &lt;= 2.3.4</td><td>2.3.5</td></tr><tr><td><a href="https://github.com/haris-musa/excel-mcp-server/security/advisories/GHSA-v993-rc79-g9xf">GHSA-v993-rc79-g9xf</a></td><td>Moderate</td><td>Calculator work-limit undercounts array work, so one trace_formula or goal_seek call runs unbounded CPU (denial of service)</td><td>&gt;= 2.0.0, &lt;= 2.3.2</td><td>2.3.3</td></tr><tr><td><a href="https://github.com/haris-musa/excel-mcp-server/security/advisories/GHSA-gpj4-f8p7-cg2v">GHSA-gpj4-f8p7-cg2v</a></td><td>Moderate</td><td>A workbook with a long shared formula makes loading take time in proportion to formula length times cell count</td><td>&gt;= 1.0.0, &lt;= 2.2.7</td><td>2.2.8</td></tr><tr><td><a href="https://github.com/haris-musa/excel-mcp-server/security/advisories/GHSA-g84x-r4rx-gp3v">GHSA-g84x-r4rx-gp3v</a></td><td>Moderate</td><td>transform_range builds every split piece before the cell limit is applied, so a 1.6 MB workbook costs 2.3 GB of memory on a call the server then refuses</td><td>&gt;= 2.0.0, &lt;= 2.2.6</td><td>2.2.7</td></tr><tr><td><a href="https://github.com/haris-musa/excel-mcp-server/security/advisories/GHSA-xw9m-c2v4-2hhq">GHSA-xw9m-c2v4-2hhq</a></td><td>Moderate</td><td>add_slicer/rename_slicer inject unescaped names into DrawingML</td><td>&gt;= 2.0.0, &lt;= 2.2.4</td><td>2.2.5</td></tr><tr><td><a href="https://github.com/haris-musa/excel-mcp-server/security/advisories/GHSA-pwqg-v6rw-x2xh">GHSA-pwqg-v6rw-x2xh</a></td><td>Moderate</td><td>create_chart expands up to 1,048,575 series before MAX_SERIES=255 validation (DoS)</td><td>&gt;= 2.0.0, &lt;= 2.2.4</td><td>2.2.5</td></tr></tbody></table></section>
+    <h2 id="stands-out">What stands out</h2>
+    <ul><li>GitHub lists 25 advisories: 1 critical (path traversal, fixed 0.1.8), 5 high, 15 moderate and 4 low.</li><li>The five high ones, fixed in 1.0.0, were about arbitrary file read and write in stdio mode, formula injection and denial of service.</li><li>Later moderate advisories (fixed up to 2.3.5) were about resource limits and an upload scanner bypass.</li><li>The README says without <code>--allow-dir</code>, any absolute path to an Excel file works.</li></ul>
+    <h2 id="install">Safe-install checklist</h2>
+    <p>Install command from the project's docs: <code>uvx excel-mcp-server stdio --allow-dir /path/to/workbooks</code>. </p>
+    <ol><li><strong>Pin the version.</strong> Use an exact version, not <code>latest</code>: <code>uvx excel-mcp-server==2.3.9 stdio --allow-dir /path/to/workbooks --read-only</code>. Add --read-only when you only need to read.</li><li><strong>Keep secrets out.</strong> Start it with a clean environment, so it does not inherit your shell's keys.</li><li>Always pass <code>--allow-dir</code> with one folder, and add <code>--read-only</code> when you do not need edits.</li><li>Run a current version, and keep <code>--allow-vba-write</code> off.</li><li><strong>Deny the tools you do not need.</strong> In Claude Code, deny rules in <code>.claude/settings.json</code> use the form <code>mcp__&lt;server name&gt;__&lt;tool&gt;</code>, where the server name is whatever you called it in your config. Example, if you named it <code>excel-mcp-server</code>:<pre tabindex="0"><code>{
+  &quot;permissions&quot;: {
+    &quot;deny&quot;: [
+      &quot;mcp__excel-mcp-server__export_csv&quot;,
+      &quot;mcp__excel-mcp-server__write_range&quot;,
+      &quot;mcp__excel-mcp-server__clear_range&quot;,
+      &quot;mcp__excel-mcp-server__copy_range&quot;,
+      &quot;mcp__excel-mcp-server__sort_range&quot;,
+      &quot;mcp__excel-mcp-server__create_workbook&quot;,
+      &quot;mcp__excel-mcp-server__import_workbook&quot;,
+      &quot;mcp__excel-mcp-server__import_csv&quot;
+    ]
+  }
+}</code></pre></li><li><strong>Snapshot the tool list.</strong> Save the <code>tools/list</code> output right after you install, then compare it before every upgrade with the free <a href="/tools/mcp-tool-diff/">PTS MCP tool diff checker</a>. It runs in your browser and flags new tools and changed descriptions or schemas.</li><li><strong>Watch for fixes.</strong> Watch <a href="https://github.com/haris-musa/excel-mcp-server/security/advisories">the project's security advisories</a> and upgrade on purpose, after the diff.</li></ol>
+    <p>For the general version of this list, see the <a href="/articles/mcp-server-security-checklist.html">MCP server security checklist</a>. Not sure about a server that is not listed here? Read <a href="/questions/is-an-mcp-server-safe-to-install/">Is an MCP server safe to install?</a></p>
+    <h2 id="faq">Quick follow-ups</h2>
+    <div class="faq"><details><summary>What can Excel MCP server do on my machine or accounts?</summary><p>Based on its public tool definitions, it can: reads local files or data; creates or changes files, records or settings; deletes or destroys data. Overwrites and deletes act on the original file, so keep a copy.</p></details><details><summary>Does Excel MCP server need a token or API key?</summary><p>No credential. The access boundary is `--allow-dir`.</p></details><details><summary>Has Excel MCP server had public security advisories?</summary><p>Yes. 25 public advisories (GitHub or OSV) listed for it as of December 5, 2026. Each one is linked on this page with its affected and fixed versions, so you can check the version you run. Fixed issues are normal for active projects. Running a current, pinned version is what matters.</p></details><details><summary>How do I keep Excel MCP server from changing under me?</summary><p>Pin the version, for example uvx excel-mcp-server==2.3.9 stdio --allow-dir /path/to/workbooks --read-only. Then save its tool list (name, description, input schema) with the free PTS MCP tool diff checker and compare it before each upgrade.</p></details></div>
+    <h2 id="sources">Sources</h2>
+    <ul class="sources"><li><a href="https://github.com/haris-musa/excel-mcp-server/blob/main/README.md">README</a></li><li><a href="https://github.com/haris-musa/excel-mcp-server/blob/main/TOOLS.md">Tool reference</a></li><li><a href="https://github.com/haris-musa/excel-mcp-server/security/advisories">Repo advisories</a></li></ul>
+    <p class="mcp-note">This page is a factual summary of public information about the software. It is not a verdict on the maintainers and not an audit. Check the project's own docs for your version before you rely on it. Educational, not legal or security advice.</p>
+  </article>
+  <div class="wrap-narrow">
+    <div class="cta-box reveal">
+      <h2>Get the free checklist</h2>
+      <p>A 9-page worksheet plus starter files for Claude Code and Codex. It maps what your agent can reach and shrinks it. Download it on Gumroad. This site does not collect email.</p>
+      <p><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_campaign=mcp-excel-mcp-server">Get the free checklist</a></p>
+      <p class="fine">Before you install anything, <a href="/tools/mcp-tool-diff/">try the MCP tool diff checker</a>. See <a href="/mcp-servers/">all 54 servers</a>.</p>
+    </div>
+    <h2>More server pages</h2>
+    <div class="related"><a class="card reveal" href="/mcp-servers/filesystem/"><h3>Is Filesystem MCP server safe to install?</h3><p>Reference server that reads, writes and searches files inside the folders you allow.</p><span class="more">Read the page</span></a><a class="card reveal" href="/mcp-servers/git/"><h3>Is Git MCP server safe to install?</h3><p>Reference server that reads and changes a local Git repository.</p><span class="more">Read the page</span></a><a class="card reveal" href="/mcp-servers/serena/"><h3>Is Serena safe to install?</h3><p>Semantic code navigation and editing for agents, with a shell tool.</p><span class="more">Read the page</span></a></div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/" aria-label="PTS home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">IT consulting and security since 2017</span></p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/tools/">Free tools</a>
+      <a href="/questions/">Questions</a>
+      <a href="/mcp-servers/">MCP servers</a>
+      <a href="/glossary/">Glossary</a>
+      <a href="/research/">Research</a>
+      <a href="/ai-blockchain/">AI + blockchain guides</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=mcp-excel-mcp-server">Free checklist</a>
+      <a href="/es" lang="es" hreflang="es">Español</a>
+      <a href="/pt" lang="pt-BR" hreflang="pt-BR">Português</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Starter repo</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=mcp-excel-mcp-server">PTS store</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices on X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Privacy Policy</a>
+      <a href="https://paxtechnologyservices.com/terms">Terms and Conditions</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Free guide shortcut">
+  <div class="wrap">
+    <p>Free 9-page checklist and starter files.</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=mcp-sticky&amp;utm_campaign=mcp-excel-mcp-server">Get the free checklist</a>
+  </div>
+</aside>
+<script src="/assets/site.caa2c34b35.js" defer integrity="sha384-GKHZjYshHfJeON9/88S12Hmk7h5YV9bM5jibPN0WhiKSn5/UBMmQjKVC0toBtYfk" crossorigin="anonymous"></script>
+
+</body>
+</html>
