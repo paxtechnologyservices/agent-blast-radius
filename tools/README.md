@@ -8,6 +8,7 @@ In-browser versions, when published, live on the [tools page](https://agents.pax
 | --- | --- | --- |
 | `mcp_pin.py` | Pin an MCP stdio server's tool list and fail if it changes, including new tools | [mcp-pin](mcp-pin/README.md) |
 | `btc_script_type.py` | Classify a Bitcoin scriptPubKey and say whether a public key is on-chain | [btc-script-type](btc-script-type/README.md) |
+| `research/mcp_permissions_scan.py` | Static scan of public MCP server packages for tool permissions, behind the [Dec 2026 report](https://agents.paxtechnologyservices.com/research/mcp-server-permissions-2026/?utm_source=github&utm_medium=readme&utm_campaign=mcp-research) | [research](research/README.md) |
 | `claude_settings_scan.py` | Scan Claude Code settings files for risky keys and secret-like values, without printing the secrets | [claude-settings-scan](claude-settings-scan/README.md) |
 
 `classify_spk.py` is a compatibility wrapper around `btc_script_type.py`. Prefer the new name.

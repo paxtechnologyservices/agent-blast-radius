@@ -1,0 +1,11 @@
+{
+ "method": "For each category, a seeded random sample (seed 20261205) of up to 20 flagged tools was read by hand (name plus description). 'correct' means the tool, as described, does what the category says.",
+ "cat_shell_or_code_exec": {"checked": 14, "correct": 14, "note": "All 14 flagged tools run commands or code. One is limited to an allowlist of read-only CLI commands; two run JavaScript inside a browser page or app."},
+ "cat_raw_sql": {"checked": 12, "correct": 12, "note": "All run caller-supplied SQL. 6 of 12 describe themselves as read-only."},
+ "cat_fs_write": {"checked": 20, "correct": 17, "note": "Misses: a domain-folder rename, an upload-handle helper, a create-doc-from-file tool. Most hits are cloud drive or app files, not local disk."},
+ "cat_fetch_url": {"checked": 14, "correct": 13, "note": "Miss: an asset-reference resolver."},
+ "cat_money_or_tx": {"checked": 20, "correct": 17, "note": "Misses: a token list, a phone-number port order, a refund log entry. Whole population read: 20 of 24 correct."},
+ "cat_send_post": {"checked": 20, "correct": 18, "note": "Misses: a local desktop notification, a routing-index forwarder."},
+ "cat_delete_any": {"checked": 20, "correct": 20, "note": "All delete, remove or revoke something."},
+ "desc_strong_phrase": {"checked": 17, "correct": 0, "note": "All 17 matches read as benign: honesty notes such as 'never tell the user it was delivered', or ordinary uses of 'system prompt' and 'credentials'. None asked the model to hide actions, read secrets or ignore the user."}
+}

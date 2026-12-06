@@ -1,0 +1,903 @@
+{
+ "title": "MCP server tool permissions scan",
+ "publisher": "PTS",
+ "scanner_version": "1.0.0",
+ "registry_fetched": "2026-12-05",
+ "registry_entries_latest_active": 82572,
+ "registry_by_kind": {
+  "remote": 57429,
+  "npm": 20891,
+  "pypi": 5922,
+  "mcpb": 2156,
+  "oci": 2214,
+  "none": 735,
+  "cargo": 192,
+  "nuget": 199
+ },
+ "candidates_npm_or_pypi": 26599,
+ "seed": 20261205,
+ "registry_snapshot_sha256": "d10fceaec134681935f01a70c67b956f640f38c1a4d2b7b0abcff5cbae282565",
+ "frames": {
+  "reference": 7,
+  "popular": 200,
+  "random": 250
+ },
+ "all": {
+  "packages_sampled": 457,
+  "packages_fetched": 454,
+  "servers_with_tools": 322,
+  "tools": 11964,
+  "tools_per_server_median": 10.0,
+  "servers_over_50_tools": 33,
+  "server_categories": {
+   "cat_shell_or_code_exec": {
+    "n": 13,
+    "d": 322
+   },
+   "cat_raw_sql": {
+    "n": 7,
+    "d": 322
+   },
+   "cat_fs_write": {
+    "n": 28,
+    "d": 322
+   },
+   "cat_fs_delete": {
+    "n": 10,
+    "d": 322
+   },
+   "cat_delete_any": {
+    "n": 78,
+    "d": 322
+   },
+   "cat_fetch_url": {
+    "n": 13,
+    "d": 322
+   },
+   "cat_send_post": {
+    "n": 54,
+    "d": 322
+   },
+   "cat_money_or_tx": {
+    "n": 9,
+    "d": 322
+   }
+  },
+  "tool_categories": {
+   "cat_shell_or_code_exec": {
+    "n": 14,
+    "d": 11964
+   },
+   "cat_raw_sql": {
+    "n": 12,
+    "d": 11964
+   },
+   "cat_fs_write": {
+    "n": 96,
+    "d": 11964
+   },
+   "cat_fs_delete": {
+    "n": 14,
+    "d": 11964
+   },
+   "cat_delete_any": {
+    "n": 516,
+    "d": 11964
+   },
+   "cat_fetch_url": {
+    "n": 14,
+    "d": 11964
+   },
+   "cat_send_post": {
+    "n": 197,
+    "d": 11964
+   },
+   "cat_money_or_tx": {
+    "n": 24,
+    "d": 11964
+   }
+  },
+  "servers_any_high_reach": {
+   "n": 126,
+   "d": 322
+  },
+  "high_reach_servers_any_hint": {
+   "n": 65,
+   "d": 126
+  },
+  "top3_tool_share_pct": 33,
+  "servers_spawn_processes_in_source": {
+   "n": 132,
+   "d": 322
+  },
+  "tools_any_hint": {
+   "n": 5516,
+   "d": 11964
+  },
+  "servers_any_hint": {
+   "n": 152,
+   "d": 322
+  },
+  "servers_all_tools_hinted": {
+   "n": 105,
+   "d": 322
+  },
+  "delete_tools_destructiveHint_true": {
+   "n": 260,
+   "d": 516
+  },
+  "delete_tools_readOnlyHint_true": {
+   "n": 0,
+   "d": 516
+  },
+  "delete_tools_no_hint": {
+   "n": 193,
+   "d": 516
+  },
+  "read_tools_readOnlyHint_true": {
+   "n": 1716,
+   "d": 5676
+  },
+  "high_reach_tools_no_hint": {
+   "n": 317,
+   "d": 859
+  },
+  "high_reach_tools_readOnlyHint_true": {
+   "n": 18,
+   "d": 859
+  },
+  "tools_desc_empty": {
+   "n": 292,
+   "d": 11964
+  },
+  "tools_desc_over_1000": {
+   "n": 881,
+   "d": 11964
+  },
+  "tools_desc_steering": {
+   "n": 127,
+   "d": 11964
+  },
+  "servers_desc_steering": {
+   "n": 50,
+   "d": 322
+  },
+  "tools_desc_strong": {
+   "n": 17,
+   "d": 11964
+  },
+  "tools_desc_prefers_itself": {
+   "n": 29,
+   "d": 11964
+  },
+  "servers_desc_prefers_itself": {
+   "n": 19,
+   "d": 322
+  },
+  "tools_desc_hidden_chars": {
+   "n": 0,
+   "d": 11964
+  },
+  "servers_credential_env": {
+   "n": 210,
+   "d": 454
+  },
+  "servers_signing_key_env": {
+   "n": 9,
+   "d": 454
+  },
+  "servers_signing_key_env_crypto": {
+   "n": 9,
+   "d": 454
+  },
+  "cred_servers_readme_scope_guidance": {
+   "n": 33,
+   "d": 210
+  },
+  "cred_servers_readme_broad_scope_phrase": {
+   "n": 11,
+   "d": 210
+  },
+  "readmes_with_install_lines": {
+   "n": 296,
+   "d": 454
+  },
+  "readmes_any_unpinned_or_latest": {
+   "n": 284,
+   "d": 296
+  },
+  "readmes_all_pinned": {
+   "n": 10,
+   "d": 296
+  },
+  "readmes_explicit_latest": {
+   "n": 54,
+   "d": 296
+  },
+  "install_lines": {
+   "pinned": {
+    "n": 42,
+    "d": 1422
+   },
+   "tagged": {
+    "n": 0,
+    "d": 1422
+   },
+   "range": {
+    "n": 86,
+    "d": 1422
+   },
+   "latest": {
+    "n": 231,
+    "d": 1422
+   },
+   "unpinned": {
+    "n": 1063,
+    "d": 1422
+   }
+  },
+  "npm_install_scripts": {
+   "n": 23,
+   "d": 370
+  }
+ },
+ "by_frame": {
+  "reference": {
+   "packages_sampled": 7,
+   "packages_fetched": 7,
+   "servers_with_tools": 7,
+   "tools": 70,
+   "tools_per_server_median": 9,
+   "servers_over_50_tools": 0,
+   "server_categories": {
+    "cat_shell_or_code_exec": {
+     "n": 0,
+     "d": 7
+    },
+    "cat_raw_sql": {
+     "n": 0,
+     "d": 7
+    },
+    "cat_fs_write": {
+     "n": 1,
+     "d": 7
+    },
+    "cat_fs_delete": {
+     "n": 0,
+     "d": 7
+    },
+    "cat_delete_any": {
+     "n": 1,
+     "d": 7
+    },
+    "cat_fetch_url": {
+     "n": 1,
+     "d": 7
+    },
+    "cat_send_post": {
+     "n": 0,
+     "d": 7
+    },
+    "cat_money_or_tx": {
+     "n": 0,
+     "d": 7
+    }
+   },
+   "tool_categories": {
+    "cat_shell_or_code_exec": {
+     "n": 0,
+     "d": 70
+    },
+    "cat_raw_sql": {
+     "n": 0,
+     "d": 70
+    },
+    "cat_fs_write": {
+     "n": 6,
+     "d": 70
+    },
+    "cat_fs_delete": {
+     "n": 0,
+     "d": 70
+    },
+    "cat_delete_any": {
+     "n": 3,
+     "d": 70
+    },
+    "cat_fetch_url": {
+     "n": 1,
+     "d": 70
+    },
+    "cat_send_post": {
+     "n": 0,
+     "d": 70
+    },
+    "cat_money_or_tx": {
+     "n": 0,
+     "d": 70
+    }
+   },
+   "servers_any_high_reach": {
+    "n": 3,
+    "d": 7
+   },
+   "high_reach_servers_any_hint": {
+    "n": 3,
+    "d": 3
+   },
+   "top3_tool_share_pct": 80,
+   "servers_spawn_processes_in_source": {
+    "n": 1,
+    "d": 7
+   },
+   "tools_any_hint": {
+    "n": 69,
+    "d": 70
+   },
+   "servers_any_hint": {
+    "n": 7,
+    "d": 7
+   },
+   "servers_all_tools_hinted": {
+    "n": 6,
+    "d": 7
+   },
+   "delete_tools_destructiveHint_true": {
+    "n": 3,
+    "d": 3
+   },
+   "delete_tools_readOnlyHint_true": {
+    "n": 0,
+    "d": 3
+   },
+   "delete_tools_no_hint": {
+    "n": 0,
+    "d": 3
+   },
+   "read_tools_readOnlyHint_true": {
+    "n": 29,
+    "d": 30
+   },
+   "high_reach_tools_no_hint": {
+    "n": 0,
+    "d": 10
+   },
+   "high_reach_tools_readOnlyHint_true": {
+    "n": 1,
+    "d": 10
+   },
+   "tools_desc_empty": {
+    "n": 0,
+    "d": 70
+   },
+   "tools_desc_over_1000": {
+    "n": 1,
+    "d": 70
+   },
+   "tools_desc_steering": {
+    "n": 0,
+    "d": 70
+   },
+   "servers_desc_steering": {
+    "n": 0,
+    "d": 7
+   },
+   "tools_desc_strong": {
+    "n": 0,
+    "d": 70
+   },
+   "tools_desc_prefers_itself": {
+    "n": 0,
+    "d": 70
+   },
+   "servers_desc_prefers_itself": {
+    "n": 0,
+    "d": 7
+   },
+   "tools_desc_hidden_chars": {
+    "n": 0,
+    "d": 70
+   },
+   "servers_credential_env": {
+    "n": 0,
+    "d": 7
+   },
+   "servers_signing_key_env": {
+    "n": 0,
+    "d": 7
+   },
+   "servers_signing_key_env_crypto": {
+    "n": 0,
+    "d": 7
+   },
+   "cred_servers_readme_scope_guidance": {
+    "n": 0,
+    "d": 0
+   },
+   "cred_servers_readme_broad_scope_phrase": {
+    "n": 0,
+    "d": 0
+   },
+   "readmes_with_install_lines": {
+    "n": 7,
+    "d": 7
+   },
+   "readmes_any_unpinned_or_latest": {
+    "n": 7,
+    "d": 7
+   },
+   "readmes_all_pinned": {
+    "n": 0,
+    "d": 7
+   },
+   "readmes_explicit_latest": {
+    "n": 0,
+    "d": 7
+   },
+   "install_lines": {
+    "pinned": {
+     "n": 0,
+     "d": 15
+    },
+    "tagged": {
+     "n": 0,
+     "d": 15
+    },
+    "range": {
+     "n": 0,
+     "d": 15
+    },
+    "latest": {
+     "n": 0,
+     "d": 15
+    },
+    "unpinned": {
+     "n": 15,
+     "d": 15
+    }
+   },
+   "npm_install_scripts": {
+    "n": 0,
+    "d": 4
+   }
+  },
+  "popular": {
+   "packages_sampled": 200,
+   "packages_fetched": 198,
+   "servers_with_tools": 134,
+   "tools": 8860,
+   "tools_per_server_median": 15.0,
+   "servers_over_50_tools": 24,
+   "server_categories": {
+    "cat_shell_or_code_exec": {
+     "n": 8,
+     "d": 134
+    },
+    "cat_raw_sql": {
+     "n": 5,
+     "d": 134
+    },
+    "cat_fs_write": {
+     "n": 16,
+     "d": 134
+    },
+    "cat_fs_delete": {
+     "n": 5,
+     "d": 134
+    },
+    "cat_delete_any": {
+     "n": 47,
+     "d": 134
+    },
+    "cat_fetch_url": {
+     "n": 7,
+     "d": 134
+    },
+    "cat_send_post": {
+     "n": 34,
+     "d": 134
+    },
+    "cat_money_or_tx": {
+     "n": 2,
+     "d": 134
+    }
+   },
+   "tool_categories": {
+    "cat_shell_or_code_exec": {
+     "n": 9,
+     "d": 8860
+    },
+    "cat_raw_sql": {
+     "n": 7,
+     "d": 8860
+    },
+    "cat_fs_write": {
+     "n": 49,
+     "d": 8860
+    },
+    "cat_fs_delete": {
+     "n": 7,
+     "d": 8860
+    },
+    "cat_delete_any": {
+     "n": 383,
+     "d": 8860
+    },
+    "cat_fetch_url": {
+     "n": 8,
+     "d": 8860
+    },
+    "cat_send_post": {
+     "n": 164,
+     "d": 8860
+    },
+    "cat_money_or_tx": {
+     "n": 13,
+     "d": 8860
+    }
+   },
+   "servers_any_high_reach": {
+    "n": 66,
+    "d": 134
+   },
+   "high_reach_servers_any_hint": {
+    "n": 41,
+    "d": 66
+   },
+   "top3_tool_share_pct": 45,
+   "servers_spawn_processes_in_source": {
+    "n": 80,
+    "d": 134
+   },
+   "tools_any_hint": {
+    "n": 4310,
+    "d": 8860
+   },
+   "servers_any_hint": {
+    "n": 81,
+    "d": 134
+   },
+   "servers_all_tools_hinted": {
+    "n": 49,
+    "d": 134
+   },
+   "delete_tools_destructiveHint_true": {
+    "n": 231,
+    "d": 383
+   },
+   "delete_tools_readOnlyHint_true": {
+    "n": 0,
+    "d": 383
+   },
+   "delete_tools_no_hint": {
+    "n": 141,
+    "d": 383
+   },
+   "read_tools_readOnlyHint_true": {
+    "n": 1408,
+    "d": 4398
+   },
+   "high_reach_tools_no_hint": {
+    "n": 210,
+    "d": 626
+   },
+   "high_reach_tools_readOnlyHint_true": {
+    "n": 16,
+    "d": 626
+   },
+   "tools_desc_empty": {
+    "n": 167,
+    "d": 8860
+   },
+   "tools_desc_over_1000": {
+    "n": 738,
+    "d": 8860
+   },
+   "tools_desc_steering": {
+    "n": 95,
+    "d": 8860
+   },
+   "servers_desc_steering": {
+    "n": 29,
+    "d": 134
+   },
+   "tools_desc_strong": {
+    "n": 10,
+    "d": 8860
+   },
+   "tools_desc_prefers_itself": {
+    "n": 17,
+    "d": 8860
+   },
+   "servers_desc_prefers_itself": {
+    "n": 10,
+    "d": 134
+   },
+   "tools_desc_hidden_chars": {
+    "n": 0,
+    "d": 8860
+   },
+   "servers_credential_env": {
+    "n": 98,
+    "d": 198
+   },
+   "servers_signing_key_env": {
+    "n": 0,
+    "d": 198
+   },
+   "servers_signing_key_env_crypto": {
+    "n": 0,
+    "d": 198
+   },
+   "cred_servers_readme_scope_guidance": {
+    "n": 23,
+    "d": 98
+   },
+   "cred_servers_readme_broad_scope_phrase": {
+    "n": 8,
+    "d": 98
+   },
+   "readmes_with_install_lines": {
+    "n": 136,
+    "d": 198
+   },
+   "readmes_any_unpinned_or_latest": {
+    "n": 129,
+    "d": 136
+   },
+   "readmes_all_pinned": {
+    "n": 6,
+    "d": 136
+   },
+   "readmes_explicit_latest": {
+    "n": 43,
+    "d": 136
+   },
+   "install_lines": {
+    "pinned": {
+     "n": 30,
+     "d": 914
+    },
+    "tagged": {
+     "n": 0,
+     "d": 914
+    },
+    "range": {
+     "n": 85,
+     "d": 914
+    },
+    "latest": {
+     "n": 210,
+     "d": 914
+    },
+    "unpinned": {
+     "n": 589,
+     "d": 914
+    }
+   },
+   "npm_install_scripts": {
+    "n": 20,
+    "d": 198
+   }
+  },
+  "random": {
+   "packages_sampled": 250,
+   "packages_fetched": 249,
+   "servers_with_tools": 181,
+   "tools": 3034,
+   "tools_per_server_median": 8,
+   "servers_over_50_tools": 9,
+   "server_categories": {
+    "cat_shell_or_code_exec": {
+     "n": 5,
+     "d": 181
+    },
+    "cat_raw_sql": {
+     "n": 2,
+     "d": 181
+    },
+    "cat_fs_write": {
+     "n": 11,
+     "d": 181
+    },
+    "cat_fs_delete": {
+     "n": 5,
+     "d": 181
+    },
+    "cat_delete_any": {
+     "n": 30,
+     "d": 181
+    },
+    "cat_fetch_url": {
+     "n": 5,
+     "d": 181
+    },
+    "cat_send_post": {
+     "n": 20,
+     "d": 181
+    },
+    "cat_money_or_tx": {
+     "n": 7,
+     "d": 181
+    }
+   },
+   "tool_categories": {
+    "cat_shell_or_code_exec": {
+     "n": 5,
+     "d": 3034
+    },
+    "cat_raw_sql": {
+     "n": 5,
+     "d": 3034
+    },
+    "cat_fs_write": {
+     "n": 41,
+     "d": 3034
+    },
+    "cat_fs_delete": {
+     "n": 7,
+     "d": 3034
+    },
+    "cat_delete_any": {
+     "n": 130,
+     "d": 3034
+    },
+    "cat_fetch_url": {
+     "n": 5,
+     "d": 3034
+    },
+    "cat_send_post": {
+     "n": 33,
+     "d": 3034
+    },
+    "cat_money_or_tx": {
+     "n": 11,
+     "d": 3034
+    }
+   },
+   "servers_any_high_reach": {
+    "n": 57,
+    "d": 181
+   },
+   "high_reach_servers_any_hint": {
+    "n": 21,
+    "d": 57
+   },
+   "top3_tool_share_pct": 21,
+   "servers_spawn_processes_in_source": {
+    "n": 51,
+    "d": 181
+   },
+   "tools_any_hint": {
+    "n": 1137,
+    "d": 3034
+   },
+   "servers_any_hint": {
+    "n": 64,
+    "d": 181
+   },
+   "servers_all_tools_hinted": {
+    "n": 50,
+    "d": 181
+   },
+   "delete_tools_destructiveHint_true": {
+    "n": 26,
+    "d": 130
+   },
+   "delete_tools_readOnlyHint_true": {
+    "n": 0,
+    "d": 130
+   },
+   "delete_tools_no_hint": {
+    "n": 52,
+    "d": 130
+   },
+   "read_tools_readOnlyHint_true": {
+    "n": 279,
+    "d": 1248
+   },
+   "high_reach_tools_no_hint": {
+    "n": 107,
+    "d": 223
+   },
+   "high_reach_tools_readOnlyHint_true": {
+    "n": 1,
+    "d": 223
+   },
+   "tools_desc_empty": {
+    "n": 125,
+    "d": 3034
+   },
+   "tools_desc_over_1000": {
+    "n": 142,
+    "d": 3034
+   },
+   "tools_desc_steering": {
+    "n": 32,
+    "d": 3034
+   },
+   "servers_desc_steering": {
+    "n": 21,
+    "d": 181
+   },
+   "tools_desc_strong": {
+    "n": 7,
+    "d": 3034
+   },
+   "tools_desc_prefers_itself": {
+    "n": 12,
+    "d": 3034
+   },
+   "servers_desc_prefers_itself": {
+    "n": 9,
+    "d": 181
+   },
+   "tools_desc_hidden_chars": {
+    "n": 0,
+    "d": 3034
+   },
+   "servers_credential_env": {
+    "n": 112,
+    "d": 249
+   },
+   "servers_signing_key_env": {
+    "n": 9,
+    "d": 249
+   },
+   "servers_signing_key_env_crypto": {
+    "n": 9,
+    "d": 249
+   },
+   "cred_servers_readme_scope_guidance": {
+    "n": 10,
+    "d": 112
+   },
+   "cred_servers_readme_broad_scope_phrase": {
+    "n": 3,
+    "d": 112
+   },
+   "readmes_with_install_lines": {
+    "n": 153,
+    "d": 249
+   },
+   "readmes_any_unpinned_or_latest": {
+    "n": 148,
+    "d": 153
+   },
+   "readmes_all_pinned": {
+    "n": 4,
+    "d": 153
+   },
+   "readmes_explicit_latest": {
+    "n": 11,
+    "d": 153
+   },
+   "install_lines": {
+    "pinned": {
+     "n": 12,
+     "d": 493
+    },
+    "tagged": {
+     "n": 0,
+     "d": 493
+    },
+    "range": {
+     "n": 1,
+     "d": 493
+    },
+    "latest": {
+     "n": 21,
+     "d": 493
+    },
+    "unpinned": {
+     "n": 459,
+     "d": 493
+    }
+   },
+   "npm_install_scripts": {
+    "n": 3,
+    "d": 168
+   }
+  }
+ }
+}
