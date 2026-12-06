@@ -72,6 +72,10 @@
 - [Como impedir que o seu agente de programação leia .env e segredos](https://agents.paxtechnologyservices.com/pt/guias/impedir-agente-de-ler-env-e-segredos/): Listas deny, arquivos de ignore e sandboxes para Claude Code, Codex e Cursor, com o que cada controle não bloqueia.
 - [Auditoria de permissões de um agente de programação em 10 minutos](https://agents.paxtechnologyservices.com/pt/guias/auditoria-de-permissoes-agente-de-codigo/): Uma auditoria rápida das permissões do Claude Code, das configurações de sandbox do Codex e dos arquivos de ignore do Cursor, com a documentação oficial para conferir.
 
+## Research
+
+- [What MCP servers can do: a static scan of 457 packages](https://agents.paxtechnologyservices.com/research/mcp-server-permissions-2026/): We read the tool definitions of 457 public MCP server packages without running them. 126 of 322 servers with readable tools can delete, send, write, run or pay. Data and script are free. Dataset: https://github.com/paxtechnologyservices/agent-blast-radius/tree/main/data/mcp-permissions-2026-12
+
 ## Optional
 
 - [Free checklist and starter files (open source)](https://github.com/paxtechnologyservices/agent-blast-radius)
