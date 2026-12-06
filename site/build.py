@@ -410,7 +410,7 @@ def md(text: str) -> tuple[str, list[tuple[str, str]]]:
             out.append(
                 '<div class="code-block"><div class="code-bar"><span>%s</span>'
                 '<button type="button" class="copy-btn">Copy</button></div>'
-                '<pre><code class="lang-%s">%s</code></pre></div>' % (lang or "code", lang, code)
+                '<pre tabindex="0"><code class="lang-%s">%s</code></pre></div>' % (lang or "code", lang, code)
             )
         elif line.startswith("### "):
             title = inline(line[4:])
@@ -556,9 +556,9 @@ def page(title, desc, path, body, jsonld, *, cta_medium="nav", noindex=False, st
     csp = (
         "default-src 'none'; base-uri 'self'; form-action 'none'; "
         "script-src 'self' {shas}; style-src 'self'; img-src 'self' data:; "
-        "font-src 'self'; manifest-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; "
+        "font-src 'self'; manifest-src 'self'; connect-src {connect}; frame-src 'none'; object-src 'none'; "
         "upgrade-insecure-requests"
-    ).format(shas=" ".join("'%s'" % h for h in hashes))
+    ).format(shas=" ".join("'%s'" % h for h in hashes), connect="'none'" if extra_js else "'self'")
     css = bag.url("site.css")
     js = bag.url("site.js")
     extra_scripts = "\n".join(
@@ -1055,6 +1055,7 @@ def aib_page() -> str:
   </div>
   </section>
   <section class="block block-tight"><div class="wrap">
+    <h2>Start here</h2>
     <div class="cards cards-spaced">
       <a class="card aib-card reveal" href="{html.escape(map_url('aib-page'), True)}">
         {picture('aib-map', 'Cover of The AI + Blockchain Map, a free PTS starter guide.')}

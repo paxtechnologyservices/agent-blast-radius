@@ -2,7 +2,7 @@
 title: How to stop your AI coding agent reading .env and secrets
 slug: stop-ai-agent-reading-env-secrets
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-05
 author: PTS
 related: what-can-your-coding-agent-read,ai-coding-agent-permissions-audit,dangerously-skip-permissions-safe,mcp-server-security-checklist
 description: Deny lists, ignore files and sandboxes for Claude Code, Codex and Cursor, including what each control does not block.
@@ -50,7 +50,9 @@ Two limits matter, and they come from the same docs:
 - Deny rules "aren't a complete block." They apply to built-in file tools and to some Bash commands such as `cat .env`. They do not apply to a script that opens files itself, or to a command that reads files without naming them, such as `grep -r pattern .`.
 - A Bash deny rule matches the command as Claude writes it. `Bash(curl *)` does not stop `/usr/bin/curl` or `sh -c 'curl …'`.
 
-For OS-level enforcement, enable the sandbox ([sandboxing](https://code.claude.com/docs/en/sandboxing)):
+For OS-level enforcement, enable the sandbox ([sandboxing](https://code.claude.com/docs/en/sandboxing)). Where you put these entries matters, because sandbox paths resolve by their prefix ([sandbox path prefixes](https://code.claude.com/docs/en/settings-reference#sandbox-path-prefixes)). `~/` is your home directory and `/` is absolute, in any file. A `./` path or a bare path is relative to the project root in project settings, but relative to `~/.claude` in user settings.
+
+So the project file can name the project's `.env` files:
 
 ```json
 {
@@ -63,6 +65,22 @@ For OS-level enforcement, enable the sandbox ([sandboxing](https://code.claude.c
   }
 }
 ```
+
+That block belongs in your project's `.claude/settings.json`, where `./.env` means `<project>/.env`. In `~/.claude/settings.json`, the same `./.env` would point inside `~/.claude`, so keep only the `~/` entries there:
+
+```json
+{
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyRead": ["~/.ssh", "~/.aws/credentials"]
+    }
+  }
+}
+```
+
+The `Read(./.env)` deny rules above are different. Permission rules treat `./path` as relative to the current directory, so they work in either file.
 
 The sandbox is off by default. When it is on, writes are limited, but reads still include most of the machine, including `~/.ssh` and `~/.aws/credentials`, unless you add `filesystem.denyRead`. Network starts closed and goes through a proxy. Environment variables are inherited, including secrets already in the process environment.
 

@@ -13,7 +13,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="author" content="PTS">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-1XPNDPStnvTY0+iDyVN4a2BpSJJK3d8OSux+FxJiqWY=' 'sha256-aki57ChOIUsq6zxGOjXKWVq4ezuLvaqiiqnp9R2SK0c='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-1XPNDPStnvTY0+iDyVN4a2BpSJJK3d8OSux+FxJiqWY=' 'sha256-aki57ChOIUsq6zxGOjXKWVq4ezuLvaqiiqnp9R2SK0c='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="PTS security notes">
 <meta property="og:title" content="Codex config.toml security settings explained: sandbox_mode, approval_policy and network access | PTS">
@@ -32,7 +32,7 @@
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/site.08cb446b57.css" integrity="sha384-M9Wt7J1UYxgJFCkSyEVxYE0ZlWFfAP5HBcDT4SW75cBhu3EghA70CEcxYDKtrx/O" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/site.b1bb8b57f3.css" integrity="sha384-oyEYZH2uyrzTSg75wy1N9rJN8vSZTvZtHWRArNPQ9aDmc1/BIY41JqZ94cp68UuY" crossorigin="anonymous">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Codex config.toml security settings explained: sandbox_mode, approval_policy and network access","description":"A plain-English guide to the Codex settings that control what the agent can touch, when it asks, and whether it can reach the network.","datePublished":"2026-12-03","dateModified":"2026-12-03","mainEntityOfPage":"https://agents.paxtechnologyservices.com/articles/codex-config-toml-security-settings.html","image":"https://agents.paxtechnologyservices.com/assets/og.06bc422518.png","author":{"@type":"Organization","name":"PTS","@id":"https://agents.paxtechnologyservices.com/#org"},"publisher":{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"IT consulting and advisory since 2017, covering cloud, managed services and security, and helping teams adopt AI and web3 safely.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},"inLanguage":"en"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agents.paxtechnologyservices.com/guides/"},{"@type":"ListItem","position":3,"name":"Codex config.toml security settings explained: sandbox_mode, approval_policy and network access","item":"https://agents.paxtechnologyservices.com/articles/codex-config-toml-security-settings.html"}]}</script>
 </head>
 <body>
@@ -77,18 +77,18 @@
 <p>If you use <code>approvals_reviewer = "auto_review"</code> with an interactive policy, eligible approval requests go to a reviewer agent before the action runs.</p>
 <h3 id="the-retired-untrusted-value">The retired <code>untrusted</code> value</h3>
 <p>Codex no longer supports <code>approval_policy = "untrusted"</code>, and the docs say leaving it in a config can stop the client starting. Remove it from user and project config, profile files, startup scripts and managed defaults. For a cautious interactive setup, OpenAI suggests:</p>
-<div class="code-block"><div class="code-bar"><span>toml</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-toml">sandbox_mode = &quot;read-only&quot;
+<div class="code-block"><div class="code-bar"><span>toml</span><button type="button" class="copy-btn">Copy</button></div><pre tabindex="0"><code class="lang-toml">sandbox_mode = &quot;read-only&quot;
 approval_policy = &quot;on-request&quot;</code></pre></div>
 <p>To keep the stricter "approve commands" behavior for one project, omit an explicit <code>approval_policy</code> and mark the project in your user-level config:</p>
-<div class="code-block"><div class="code-bar"><span>toml</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-toml">[projects.&quot;/path/to/project&quot;]
+<div class="code-block"><div class="code-bar"><span>toml</span><button type="button" class="copy-btn">Copy</button></div><pre tabindex="0"><code class="lang-toml">[projects.&quot;/path/to/project&quot;]
 trust_level = &quot;untrusted&quot;</code></pre></div>
 <p>Commands then need approval unless an execution-policy rule allows them. This also turns off project-local configuration.</p>
 <h2 id="network-access">Network access</h2>
 <p>By default the <code>workspace-write</code> sandbox keeps network access off. To allow it:</p>
-<div class="code-block"><div class="code-bar"><span>toml</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-toml">[sandbox_workspace_write]
+<div class="code-block"><div class="code-bar"><span>toml</span><button type="button" class="copy-btn">Copy</button></div><pre tabindex="0"><code class="lang-toml">[sandbox_workspace_write]
 network_access = true</code></pre></div>
 <p>Think before you do. OpenAI's docs say prompt injection can cause the agent to fetch and follow untrusted instructions. If you need network access, there is a <code>network_proxy</code> feature that limits where commands can connect:</p>
-<div class="code-block"><div class="code-bar"><span>toml</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-toml">[features.network_proxy]
+<div class="code-block"><div class="code-bar"><span>toml</span><button type="button" class="copy-btn">Copy</button></div><pre tabindex="0"><code class="lang-toml">[features.network_proxy]
 enabled = true
 domains = { &quot;api.openai.com&quot; = &quot;allow&quot; }</code></pre></div>
 <p>The docs spell out how the pieces combine:</p>
@@ -97,7 +97,7 @@ domains = { &quot;api.openai.com&quot; = &quot;allow&quot; }</code></pre></div>
 <h2 id="common-combinations">Common combinations</h2>
 <ul><li>Everyday coding in a git repo: <code>--sandbox workspace-write --ask-for-approval on-request</code>. This is the Auto preset.</li><li>Looking around unfamiliar code: <code>--sandbox read-only --ask-for-approval on-request</code>.</li><li>Non-interactive CI that must not change files: <code>--sandbox read-only --ask-for-approval never</code>.</li><li>Scripted edits: <code>codex exec --sandbox workspace-write</code>.</li><li>Everything off: <code>--dangerously-bypass-approvals-and-sandbox</code> (alias <code>--yolo</code>). The docs mark it "not recommended."</li></ul>
 <p>A starter file that pulls these together:</p>
-<div class="code-block"><div class="code-bar"><span>toml</span><button type="button" class="copy-btn">Copy</button></div><pre><code class="lang-toml">sandbox_mode = &quot;workspace-write&quot;
+<div class="code-block"><div class="code-bar"><span>toml</span><button type="button" class="copy-btn">Copy</button></div><pre tabindex="0"><code class="lang-toml">sandbox_mode = &quot;workspace-write&quot;
 approval_policy = &quot;on-request&quot;
 
 [sandbox_workspace_write]

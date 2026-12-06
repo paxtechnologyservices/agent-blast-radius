@@ -286,7 +286,7 @@ article.prose pre, .code-block pre{
   border-radius:0 0 12px 12px;overflow:auto;font: .85rem/1.5 var(--font-mono);
 }
 article.prose code{font-family:var(--font-mono);font-size:.92em}
-article.prose p code,article.prose li code{background:var(--surface-2);padding:.1em .35em;border-radius:5px;color:var(--gold-2)}
+article.prose p code,article.prose li code{background:var(--surface-2);padding:.1em .35em;border-radius:5px;color:var(--gold-2);overflow-wrap:anywhere}
 article.prose pre code{background:transparent;padding:0;color:inherit}
 .code-block{margin:0 0 var(--space-4);border:1px solid var(--line-2);border-radius:12px;overflow:hidden}
 .code-bar{display:flex;justify-content:space-between;align-items:center;background:var(--surface);padding:.4rem .7rem;border-bottom:1px solid var(--line-2)}
