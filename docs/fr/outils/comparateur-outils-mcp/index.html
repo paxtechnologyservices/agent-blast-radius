@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comparateur de listes d’outils MCP | PTS</title>
+<meta name="description" content="Comparateur gratuit de listes d’outils MCP. Collez deux résultats de tools/list ou un lockfile et voyez quels outils sont nouveaux, lesquels ont été retirés et lesquels ont changé, annotations comme readOnlyHint comprises. Fonctionne dans votre navigateur.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/fr/outils/comparateur-outils-mcp/">
+<link rel="alternate" hreflang="en" href="https://agents.paxtechnologyservices.com/tools/mcp-tool-diff/">
+<link rel="alternate" hreflang="es" href="https://agents.paxtechnologyservices.com/es/herramientas/comparador-herramientas-mcp/">
+<link rel="alternate" hreflang="pt-BR" href="https://agents.paxtechnologyservices.com/pt/ferramentas/comparador-ferramentas-mcp/">
+<link rel="alternate" hreflang="fr" href="https://agents.paxtechnologyservices.com/fr/outils/comparateur-outils-mcp/">
+<link rel="alternate" hreflang="x-default" href="https://agents.paxtechnologyservices.com/tools/mcp-tool-diff/">
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-YmHWx615DyYUEX3DgVPQLn1UtVK/6TFn1fEv5Isx4Hg=' 'sha256-Qg490xf9vFvIqFztUABf/UvT+kR6vMpKkt0zaPTBU/s='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Comparateur de listes d’outils MCP | PTS">
+<meta property="og:description" content="Comparateur gratuit de listes d’outils MCP. Collez deux résultats de tools/list ou un lockfile et voyez quels outils sont nouveaux, lesquels ont été retirés et lesquels ont changé, annotations comme readOnlyHint comprises. Fonctionne dans votre navigateur.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/fr/outils/comparateur-outils-mcp/">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Comparateur de listes d’outils MCP | PTS">
+<meta name="twitter:description" content="Comparateur gratuit de listes d’outils MCP. Collez deux résultats de tools/list ou un lockfile et voyez quels outils sont nouveaux, lesquels ont été retirés et lesquels ont changé, annotations comme readOnlyHint comprises. Fonctionne dans votre navigateur.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.75b9da68e9.css" integrity="sha384-rQlbJOCIeXCqbO44m5kkqKnp4oAZ3B1mke2Fe6QT8OAkPvXDJo9tmnRsOT49tTOC" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","SoftwareApplication"],"@id":"https://agents.paxtechnologyservices.com/fr/outils/comparateur-outils-mcp/#app","name":"Comparateur de listes d’outils MCP","url":"https://agents.paxtechnologyservices.com/fr/outils/comparateur-outils-mcp/","description":"Comparateur gratuit de listes d’outils MCP. Collez deux résultats de tools/list ou un lockfile et voyez quels outils sont nouveaux, lesquels ont été retirés et lesquels ont changé, annotations comme readOnlyHint comprises. Fonctionne dans votre navigateur.","applicationCategory":"SecurityApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"fr","author":{"@type":"Organization","name":"PTS","@id":"https://agents.paxtechnologyservices.com/#org"},"publisher":{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"Services-conseils en TI depuis 2017 : infonuagique, services gérés et sécurité, et accompagnement des équipes pour adopter l’IA et le web3 en toute sécurité.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},"isPartOf":{"@id":"https://agents.paxtechnologyservices.com/fr/#website"},"datePublished":"2026-12-05","dateModified":"2026-12-05"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/fr/"},{"@type":"ListItem","position":2,"name":"Outils gratuits","item":"https://agents.paxtechnologyservices.com/fr/outils/"},{"@type":"ListItem","position":3,"name":"Comparateur de listes d’outils MCP","item":"https://agents.paxtechnologyservices.com/fr/outils/comparateur-outils-mcp/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Passer au contenu</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/fr" aria-label="Accueil de PTS security notes"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Principal">
+    <a href="/fr/guides">Guides</a>
+    <a href="/fr/outils" aria-current="page">Outils</a>
+    <a href="/fr#about">À propos de PTS</a>
+    <span class="lang-switch" role="group" aria-label="Langue"><a href="/tools/mcp-tool-diff" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="sr-only">English</span></a><a href="/es/herramientas/comparador-herramientas-mcp" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="sr-only">Español</span></a><a href="/pt/ferramentas/comparador-ferramentas-mcp" lang="pt" hreflang="pt-BR"><span aria-hidden="true">PT</span><span class="sr-only">Português</span></a><a href="/fr/outils/comparateur-outils-mcp" lang="fr" hreflang="fr" aria-current="true"><span aria-hidden="true">FR</span><span class="sr-only">Français</span></a></span>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=nav&amp;utm_campaign=fr-comparateur-outils-mcp">Liste de contrôle gratuite (en anglais)</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="page-hero has-watermark" aria-label="En-tête de l’outil">
+  <div class="brand-watermark brand-watermark-right brand-watermark-page" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap article-hero guides-hero">
+    <p class="crumb"><a href="/fr">PTS security notes</a> / <a href="/fr/outils">Outils gratuits</a> / Comparateur de listes d’outils MCP</p>
+    <h1>Comparateur de listes d’outils MCP</h1>
+    <p class="lede">Vous avez approuvé un serveur MCP le mois dernier ? Collez la liste que vous avez approuvée et celle qu’il annonce maintenant. Vous verrez ce qui est nouveau, ce qui a disparu et ce qui a changé, y compris un readOnlyHint inversé.</p>
+  </div>
+  </section>
+  <section class="block block-tight"><div class="wrap">
+    <h2 class="sr-only">L’outil</h2>
+    <div class="tool-privacy"><p><strong>Fonctionne dans votre navigateur. Rien n’est envoyé.</strong> Ce que vous collez reste sur cette page. Rien n’est transmis, enregistré ni journalisé. La Content-Security-Policy de la page bloque les requêtes réseau des scripts, et vous pouvez le vérifier dans le code source.</p></div><noscript><p class="tool-noscript">Cet outil nécessite JavaScript. Il ne contacte jamais aucun serveur : activer les scripts sur cette page est donc sans risque.</p></noscript>
+    <div class="tool-shell">
+  <div class="tool-grid">
+    <div class="tool-field">
+      <label class="tool-label" for="mcp-before">Avant : la liste que vous avez approuvée</label>
+      <p class="tool-hint" id="mcp-before-hint">Un lockfile de mcp_pin.py ou un résultat de tools/list.</p>
+      <textarea id="mcp-before" class="tool-input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="mcp-before-hint" placeholder='{"tools": [ ... ]}'></textarea>
+    </div>
+    <div class="tool-field">
+      <label class="tool-label" for="mcp-after">Après : la liste que vous avez maintenant</label>
+      <p class="tool-hint" id="mcp-after-hint">Le même serveur, listé de nouveau aujourd’hui.</p>
+      <textarea id="mcp-after" class="tool-input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="mcp-after-hint" placeholder='{"tools": [ ... ]}'></textarea>
+    </div>
+  </div>
+  <div class="tool-actions">
+    <button type="button" class="tool-btn" id="mcp-run">Comparer</button>
+    <button type="button" class="tool-btn tool-btn-quiet" id="mcp-example">Charger un exemple</button>
+    <button type="button" class="tool-btn tool-btn-quiet" id="mcp-swap">Inverser les côtés</button>
+    <button type="button" class="tool-btn tool-btn-quiet" id="mcp-clear">Effacer</button>
+  </div>
+  <div id="mcp-result" class="tool-result" aria-live="polite"></div>
+</div>
+  </div></section>
+  <article class="prose wrap-narrow">
+    <h2 id="mode-d-emploi">Mode d’emploi</h2>
+    <ol><li>Récupérez la liste que vous avez approuvée. Si vous l’avez épinglée avec <a href="https://github.com/paxtechnologyservices/agent-blast-radius/blob/main/tools/mcp_pin.py"><code>mcp_pin.py</code></a>, ce lockfile convient tel quel. Sinon, copiez le JSON d’un appel <code>tools/list</code> depuis votre inspecteur MCP ou les journaux de votre client.</li><li>Récupérez de la même façon la liste que le serveur annonce aujourd’hui.</li><li>Collez la première dans <strong>Avant</strong> et la seconde dans <strong>Après</strong>, puis cliquez sur <strong>Comparer</strong>.</li><li>Lisez chaque ligne <strong>NOUVEAU</strong>, <strong>SUPPRIMÉ</strong> et <strong>MODIFIÉ</strong> avant d’approuver de nouveau. Pour une modification, l’encadré montre quel champ a bougé, avec l’ancienne et la nouvelle valeur.</li></ol>
+    <p>Accepte un lockfile de <code>mcp_pin.py</code>, une réponse JSON-RPC complète, <code>{"tools": [...]}</code>, un tableau d’outils ou un document JSON par ligne pour les listes paginées.</p>
+    <h2 id="ce-qui-est-verifie">Ce qui est vérifié</h2>
+    <ul><li>Compare l’objet complet de chaque outil, pas seulement la description. Il compare aussi les annotations comme <code>readOnlyHint</code>, parce que c’est le serveur lui-même qui les déclare et qu’une indication modifiée compte autant qu’une description modifiée.</li><li>Traite un nouvel outil comme un échec, au même titre qu’une modification, pour que l’agent ne voie jamais un outil que personne n’a approuvé.</li><li>Ignore l’ordre des clés. L’ordre des tableaux compte, comme dans <code>mcp_pin.py</code>.</li></ul>
+    <h2 id="limites">Limites réelles</h2>
+    <ul><li>Compare ce que le serveur dit de ses outils. Il n’exécute pas le serveur, et un serveur peut changer ce que fait un outil sans toucher à sa description.</li><li>C’est une comparaison, pas un verdict. Une description modifiée peut être inoffensive. C’est vous qui décidez.</li><li>Ne voit que ce que vous collez. Pour une liste paginée, collez toutes les pages.</li><li>Les annotations sont des indications du serveur. Ne les traitez pas comme un contrôle de sécurité.</li></ul>
+    <h2 id="pour-en-savoir-plus">Pour en savoir plus</h2>
+    <ul><li><a href="https://dev.to/paxtechnologyservices/you-approved-that-mcp-tool-how-would-you-know-if-it-changed-33ec">Vous avez approuvé cet outil MCP. Comment sauriez-vous s’il avait changé ? (en anglais)</a></li><li><a href="/fr/guides/securite-serveur-mcp-liste-de-verification/">Liste de vérification de sécurité des serveurs MCP</a></li><li><a href="https://github.com/paxtechnologyservices/agent-blast-radius/blob/main/tools/mcp-pin/README.md">Vous préférez le terminal ? L’outil en ligne de commande mcp-pin (en anglais)</a></li></ul>
+  </article>
+  <div class="wrap-narrow">
+    <div class="cta-box reveal">
+      <h2>Décidez ce que chaque serveur doit pouvoir atteindre</h2>
+      <p>La comparaison vous dit ce qui a changé. L’Agent Blast Radius Checklist gratuite vous aide à décider, dès le départ, ce que chaque serveur MCP, jeton et outil doit pouvoir atteindre. Elle est en anglais.</p>
+      <p><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=tool-cta&amp;utm_campaign=fr-comparateur-outils-mcp">Obtenir la liste de contrôle gratuite (en anglais)</a></p>
+      <p class="fine">Gratuit sur Gumroad. Ce site n’a ni formulaires, ni témoins, ni traceurs. Vous préférez une note hebdomadaire ? <a href="https://paxtechservices.substack.com">Lire l’infolettre de PTS sur Substack (en anglais)</a>.</p>
+    </div>
+    <h2>Plus d’outils gratuits</h2>
+    <div class="tool-more"><a class="btn btn-ghost" href="/fr/outils/analyseur-configuration-claude-code">Analyseur de configuration de Claude Code</a><a class="btn btn-ghost" href="/fr/outils/verificateur-type-script-bitcoin">Vérificateur de type de script Bitcoin</a></div>
+    <p class="fine">Outil vérifié le 5 décembre 2026. À des fins éducatives seulement. Ne constitue pas un conseil financier ni juridique.</p>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/fr" aria-label="Accueil de PTS"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">Services-conseils en TI et en sécurité depuis 2017</span></p>
+    <nav aria-label="Pied de page">
+      <a href="/fr">Accueil</a>
+      <a href="/fr/guides">Guides</a>
+      <a href="/fr/outils">Outils gratuits</a>
+      <a href="/" lang="en" hreflang="en">English</a>
+      <a href="/es" lang="es" hreflang="es">Español</a>
+      <a href="/pt" lang="pt-BR" hreflang="pt-BR">Português</a>
+      <a href="/fr" lang="fr" hreflang="fr">Français</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=fr-comparateur-outils-mcp">Liste de contrôle gratuite (en anglais)</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Dépôt de départ</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=fr-comparateur-outils-mcp">Boutique PTS</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices sur X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Politique de confidentialité (en anglais)</a>
+      <a href="https://paxtechnologyservices.com/terms">Conditions générales (en anglais)</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Accès rapide au guide gratuit">
+  <div class="wrap">
+    <p>Liste de contrôle gratuite de 9 pages et fichiers de départ (en anglais).</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=sticky&amp;utm_campaign=fr-comparateur-outils-mcp">Liste de contrôle gratuite (en anglais)</a>
+  </div>
+</aside>
+<script src="/assets/site.caa2c34b35.js" defer integrity="sha384-GKHZjYshHfJeON9/88S12Hmk7h5YV9bM5jibPN0WhiKSn5/UBMmQjKVC0toBtYfk" crossorigin="anonymous"></script>
+<script src="/assets/i18n-fr.184fa2e35e.js" defer integrity="sha384-HkYGmb7WykbFQZHvuo2sJ5sFO0Ql7QpjhOFIIwBYnW+Zhv5AV7I9bLmiTpb/FyrC" crossorigin="anonymous"></script>
+<script src="/assets/mcp-diff.80e116ddf5.js" defer integrity="sha384-pA5+MxCymIn3Rq5SbiIDAecDsny3jpFJWUr4MhL2kWCLVKE1HA6W+SDOECTI1fWo" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
-"""Spanish (es) and Brazilian Portuguese (pt-BR) versions of the top pages.
+"""Spanish (es), Brazilian Portuguese (pt-BR) and French (fr) versions of the top pages.
 
-Built from build.py (see main(), page(), write_meta()). All copy lives in i18n_es.py and
-i18n_pt.py plus the guide sources in content-es/ and content-pt/. The tool JavaScript is the
+Built from build.py (see main(), page(), write_meta()). All copy lives in i18n_es.py,
+i18n_pt.py and i18n_fr.py plus the guide sources in content-es/, content-pt/ and content-fr/. The tool JavaScript is the
 same file as the English one. Only the display strings go through a lookup table that is
 generated from the JS rows in the language modules (see js_source()).
 """
@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-LANGS = ("es", "pt")
+LANGS = ("es", "pt", "fr")
 DATE = "2026-12-05"
 
 # English slug -> the four guides that have translations.
@@ -39,7 +39,8 @@ def e(text: str, quote: bool = False) -> str:
 
 def fmt_date(iso: str, L) -> str:
     y, m, d = (int(x) for x in iso.split("-"))
-    return L.DATE_FMT.format(d=d, month=L.MONTHS[m - 1], y=y)
+    day = "1er" if (L.CODE == "fr" and d == 1) else d
+    return L.DATE_FMT.format(d=day, month=L.MONTHS[m - 1], y=y)
 
 
 # ---------------------------------------------------------------- paths and groups
@@ -64,6 +65,22 @@ def guide_path(L, en_slug: str) -> str:
     return f"/{L.CODE}/{L.SEC_GUIDES}/{guides(L)[en_slug]['slug']}/"
 
 
+def typo_markdown(md: str, fn) -> str:
+    """Apply a typography function to prose only: not to code fences, inline code or link targets."""
+    out, fence = [], False
+    for line in md.split("\n"):
+        if line.lstrip().startswith("```"):
+            fence = not fence
+            out.append(line)
+            continue
+        if fence:
+            out.append(line)
+            continue
+        parts = re.split(r"(`[^`]*`|\]\([^)]*\))", line)
+        out.append("".join(p if (i % 2) else fn(p) for i, p in enumerate(parts)))
+    return "\n".join(out)
+
+
 def guides(L) -> dict:
     """Guide sources keyed by English slug."""
     key = ("guides", L.CODE)
@@ -75,6 +92,10 @@ def guides(L) -> dict:
         _, fm, body = raw.split("---", 2)
         meta = dict(re.findall(r"^(\w+): (.*)$", fm, re.M))
         meta["body"] = body.strip()
+        if hasattr(L, "typo"):
+            meta["body"] = typo_markdown(meta["body"], L.typo)
+            for k in ("title", "description"):
+                meta[k] = L.typo(meta[k])
         out[meta["source"]] = meta
     _cache[key] = out
     return out
@@ -106,14 +127,15 @@ def group_for(B, path: str):
     return None
 
 
-HREFLANG = {"en": "en", "es": "es", "pt": "pt-BR"}
+HREFLANG = {"en": "en", "es": "es", "pt": "pt-BR", "fr": "fr"}
+ORDER = ("en",) + LANGS
 
 
 def alternates_for(B, path: str):
     g = group_for(B, path)
     if not g:
         return None
-    out = [(HREFLANG[c], B.absurl(g[c])) for c in ("en", "es", "pt")]
+    out = [(HREFLANG[c], B.absurl(g[c])) for c in ORDER]
     out.append(("x-default", B.absurl(g["en"])))
     return out
 
@@ -142,7 +164,7 @@ def sitemap_alternates(B, path: str) -> str:
         return ""
     parts = [
         f'<xhtml:link rel="alternate" hreflang="{HREFLANG[c]}" href="{html.escape(B.absurl(g[c]), True)}"/>'
-        for c in ("en", "es", "pt")
+        for c in ORDER
     ]
     parts.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{html.escape(B.absurl(g["en"]), True)}"/>')
     return "".join(parts)
@@ -176,9 +198,9 @@ def llms_lines(B) -> list[str]:
 
 def _switch_links(B, L_cur: str, g, path_homes: bool):
     """Return the inner HTML of the switcher. L_cur is 'en', 'es' or 'pt'."""
-    names = {"en": ("EN", "English"), "es": ("ES", "Español"), "pt": ("PT", "Português")}
+    names = {"en": ("EN", "English"), "es": ("ES", "Español"), "pt": ("PT", "Português"), "fr": ("FR", "Français")}
     items = []
-    for c in ("en", "es", "pt"):
+    for c in ORDER:
         if g:
             href = B.u(g[c])
             hl = f' hreflang="{HREFLANG[c]}"'
@@ -207,6 +229,7 @@ def add_footer_langs(B, footer_html: str) -> str:
     links = (
         f'<a href="{B.u(home_path(mod("es")))}" lang="es" hreflang="es">Español</a>\n      '
         f'<a href="{B.u(home_path(mod("pt")))}" lang="pt-BR" hreflang="pt-BR">Português</a>\n      '
+        f'<a href="{B.u(home_path(mod("fr")))}" lang="fr" hreflang="fr">Français</a>\n      '
     )
     anchor = '<a href="https://github.com/paxtechnologyservices/agent-blast-radius">Starter repo</a>'
     return footer_html.replace(anchor, links + anchor, 1)
@@ -314,6 +337,7 @@ def chrome(B, L, path: str, slug: str, *, current: str, which="checklist", stick
       <a href="{B.u('/')}" lang="en" hreflang="en">English</a>
       <a href="{B.u(home_path(mod('es')))}" lang="es" hreflang="es">Español</a>
       <a href="{B.u(home_path(mod('pt')))}" lang="pt-BR" hreflang="pt-BR">Português</a>
+      <a href="{B.u(home_path(mod('fr')))}" lang="fr" hreflang="fr">Français</a>
       <a href="{html.escape(cta_url(B, L, 'checklist', slug, 'footer'), True)}">{e(U['footer_checklist'])}</a>
       <a href="{B.REPO}">{e(U['footer_repo'])}</a>
       <a href="{html.escape(store_url(B, L, slug, 'footer'), True)}">{e(U['footer_store'])}</a>
@@ -556,7 +580,7 @@ def tools_cards(B, L) -> str:
 def guides_index(B, L) -> str:
     U = L.UI
     path = guides_index_path(L)
-    slug = "guias"
+    slug = "guias" if L.CODE in ("es", "pt") else L.SEC_GUIDES
     cards = ""
     for en in GUIDE_SLUGS:
         g = guides(L)[en]
@@ -665,7 +689,7 @@ def guide_page(B, L, en: str) -> str:
 def tools_index(B, L) -> str:
     U = L.UI
     path = tools_index_path(L)
-    slug = "herramientas" if L.CODE == "es" else "ferramentas"
+    slug = {"es": "herramientas", "pt": "ferramentas"}.get(L.CODE, L.SEC_TOOLS)
     body = f"""<main id="main">
   <section class="page-hero has-watermark" aria-label="{e(U['tools_title'], True)}">
   {B.brand_watermark("right", kind="page")}

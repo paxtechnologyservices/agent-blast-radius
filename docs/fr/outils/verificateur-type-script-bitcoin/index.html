@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vérificateur de type de script Bitcoin | PTS</title>
+<meta name="description" content="Vérificateur gratuit de type de script Bitcoin. Collez un scriptPubKey en hex ou une adresse pour voir s’il s’agit de P2PK, P2PKH, P2SH, P2WPKH, P2WSH ou P2TR et si la clé publique est exposée. Fonctionne dans votre navigateur.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/fr/outils/verificateur-type-script-bitcoin/">
+<link rel="alternate" hreflang="en" href="https://agents.paxtechnologyservices.com/tools/bitcoin-script-type-checker/">
+<link rel="alternate" hreflang="es" href="https://agents.paxtechnologyservices.com/es/herramientas/verificador-tipo-script-bitcoin/">
+<link rel="alternate" hreflang="pt-BR" href="https://agents.paxtechnologyservices.com/pt/ferramentas/verificador-tipo-script-bitcoin/">
+<link rel="alternate" hreflang="fr" href="https://agents.paxtechnologyservices.com/fr/outils/verificateur-type-script-bitcoin/">
+<link rel="alternate" hreflang="x-default" href="https://agents.paxtechnologyservices.com/tools/bitcoin-script-type-checker/">
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-sit3rYip03b5RqssXt3t9gGbfmNRNDBKvSSSXYg5P1Q=' 'sha256-RJukw/YY/XFN3ifUdBtKJfefgEcg6vnNsEEBa01knHY='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Vérificateur de type de script Bitcoin | PTS">
+<meta property="og:description" content="Vérificateur gratuit de type de script Bitcoin. Collez un scriptPubKey en hex ou une adresse pour voir s’il s’agit de P2PK, P2PKH, P2SH, P2WPKH, P2WSH ou P2TR et si la clé publique est exposée. Fonctionne dans votre navigateur.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/fr/outils/verificateur-type-script-bitcoin/">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Vérificateur de type de script Bitcoin | PTS">
+<meta name="twitter:description" content="Vérificateur gratuit de type de script Bitcoin. Collez un scriptPubKey en hex ou une adresse pour voir s’il s’agit de P2PK, P2PKH, P2SH, P2WPKH, P2WSH ou P2TR et si la clé publique est exposée. Fonctionne dans votre navigateur.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.75b9da68e9.css" integrity="sha384-rQlbJOCIeXCqbO44m5kkqKnp4oAZ3B1mke2Fe6QT8OAkPvXDJo9tmnRsOT49tTOC" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","SoftwareApplication"],"@id":"https://agents.paxtechnologyservices.com/fr/outils/verificateur-type-script-bitcoin/#app","name":"Vérificateur de type de script Bitcoin","url":"https://agents.paxtechnologyservices.com/fr/outils/verificateur-type-script-bitcoin/","description":"Vérificateur gratuit de type de script Bitcoin. Collez un scriptPubKey en hex ou une adresse pour voir s’il s’agit de P2PK, P2PKH, P2SH, P2WPKH, P2WSH ou P2TR et si la clé publique est exposée. Fonctionne dans votre navigateur.","applicationCategory":"DeveloperApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"fr","author":{"@type":"Organization","name":"PTS","@id":"https://agents.paxtechnologyservices.com/#org"},"publisher":{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"Services-conseils en TI depuis 2017 : infonuagique, services gérés et sécurité, et accompagnement des équipes pour adopter l’IA et le web3 en toute sécurité.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},"isPartOf":{"@id":"https://agents.paxtechnologyservices.com/fr/#website"},"datePublished":"2026-12-05","dateModified":"2026-12-05"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/fr/"},{"@type":"ListItem","position":2,"name":"Outils gratuits","item":"https://agents.paxtechnologyservices.com/fr/outils/"},{"@type":"ListItem","position":3,"name":"Vérificateur de type de script Bitcoin","item":"https://agents.paxtechnologyservices.com/fr/outils/verificateur-type-script-bitcoin/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Passer au contenu</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/fr" aria-label="Accueil de PTS security notes"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Principal">
+    <a href="/fr/guides">Guides</a>
+    <a href="/fr/outils" aria-current="page">Outils</a>
+    <a href="/fr#about">À propos de PTS</a>
+    <span class="lang-switch" role="group" aria-label="Langue"><a href="/tools/bitcoin-script-type-checker" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="sr-only">English</span></a><a href="/es/herramientas/verificador-tipo-script-bitcoin" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="sr-only">Español</span></a><a href="/pt/ferramentas/verificador-tipo-script-bitcoin" lang="pt" hreflang="pt-BR"><span aria-hidden="true">PT</span><span class="sr-only">Português</span></a><a href="/fr/outils/verificateur-type-script-bitcoin" lang="fr" hreflang="fr" aria-current="true"><span aria-hidden="true">FR</span><span class="sr-only">Français</span></a></span>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/dont-get-drained?utm_source=site&amp;utm_medium=nav&amp;utm_campaign=fr-verificateur-type-script-bitcoin">Don't Get Drained gratuit (en anglais)</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="page-hero has-watermark" aria-label="En-tête de l’outil">
+  <div class="brand-watermark brand-watermark-right brand-watermark-page" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap article-hero guides-hero">
+    <p class="crumb"><a href="/fr">PTS security notes</a> / <a href="/fr/outils">Outils gratuits</a> / Vérificateur de type de script Bitcoin</p>
+    <h1>Vérificateur de type de script Bitcoin</h1>
+    <p class="lede">Chaque sortie Bitcoin est verrouillée par un script. Collez un scriptPubKey ou une adresse et voyez le type de sortie, et si une clé publique se trouve sur la chaîne ou reste cachée jusqu’à ce que les fonds soient dépensés.</p>
+  </div>
+  </section>
+  <section class="block block-tight"><div class="wrap">
+    <h2 class="sr-only">L’outil</h2>
+    <div class="tool-privacy"><p><strong>Fonctionne dans votre navigateur. Rien n’est envoyé.</strong> Ce que vous collez reste sur cette page. Rien n’est transmis, enregistré ni journalisé. La Content-Security-Policy de la page bloque les requêtes réseau des scripts, et vous pouvez le vérifier dans le code source.</p></div><noscript><p class="tool-noscript">Cet outil nécessite JavaScript. Il ne contacte jamais aucun serveur : activer les scripts sur cette page est donc sans risque.</p></noscript>
+    <div class="tool-shell">
+  <div class="tool-field">
+    <label class="tool-label" for="btc-input">scriptPubKey (hex) ou adresse Bitcoin</label>
+    <p class="tool-hint" id="btc-hint">Ne collez jamais une clé privée ni une phrase secrète. Cet outil les refuse, mais aucun site n’en a besoin. Appuyez sur Ctrl+Entrée pour vérifier.</p>
+    <textarea id="btc-input" class="tool-input tool-input-short" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="btc-hint" placeholder="76a91462e907b15cbf27d5425399ebf6f0fb50ebb88f1888ac"></textarea>
+  </div>
+  <div class="tool-actions">
+    <button type="button" class="tool-btn" id="btc-run">Vérifier</button>
+    <button type="button" class="tool-btn tool-btn-quiet" id="btc-clear">Effacer</button>
+  </div>
+  <p class="tool-hint" id="btc-examples-label">Essayez un exemple :</p>
+  <div class="tool-examples" id="btc-examples" role="group" aria-labelledby="btc-examples-label"></div>
+  <div id="btc-result" class="tool-result" aria-live="polite"></div>
+</div>
+  </div></section>
+  <article class="prose wrap-narrow">
+    <h2 id="mode-d-emploi">Mode d’emploi</h2>
+    <ol><li>Récupérez un scriptPubKey en hex, par exemple avec <code>bitcoin-cli getrawtransaction &lt;txid&gt; 1</code> (le <code>scriptPubKey.hex</code> d’une sortie) ou depuis la vue de données brutes d’un explorateur de blocs. Ou utilisez une adresse ordinaire.</li><li>Collez-le dans la zone de texte et cliquez sur <strong>Vérifier</strong>.</li><li>Lisez le type, la ligne d’exposition et la note en dessous. Une adresse est d’abord reconvertie en son script.</li></ol>
+    <p>Lit P2PK, P2PKH, P2SH, P2WPKH, P2WSH et P2TR, ainsi que le multisig nu et OP_RETURN. Les adresses base58 et bech32 ou bech32m sont vérifiées avec leur somme de contrôle sur mainnet et testnet.</p>
+    <h2 id="ce-qui-est-verifie">Ce que signifie chaque type</h2>
+    <ul><li>P2PK et le multisig nu montrent une clé publique dans la sortie dès le départ.</li><li>P2TR (taproot) place dès le départ une clé de sortie de 32 octets dans la sortie.</li><li>P2PKH et P2WPKH ne contiennent qu’un hash de la clé jusqu’à la première dépense. P2SH et P2WSH contiennent un hash d’un script.</li><li>Les formes suivent les modèles que reconnaît Solver() dans Bitcoin Core (<code>src/script/solver.cpp</code>). Le classificateur est un portage de <a href="https://github.com/paxtechnologyservices/agent-blast-radius/blob/main/tools/classify_spk.py"><code>classify_spk.py</code></a>, testé avec les mêmes vecteurs et comparé à la version Python.</li></ul>
+    <h2 id="limites">Limites réelles</h2>
+    <ul><li>Il ne lit que le script. Il ne voit pas la chaîne et ne peut donc pas savoir si une adresse a déjà dépensé. Une adresse réutilisée peut déjà avoir sa clé publique exposée.</li><li>Il reconnaît les formes de script standard. Il n’exécute pas et ne valide pas complètement les scripts, et tout ce qui est inhabituel apparaît comme non standard.</li><li>Il ne dit rien sur les soldes, la propriété ou ce que vous devriez faire de vos pièces.</li><li>Savoir si les ordinateurs quantiques compteront, et quand, est une question ouverte. Cet outil montre seulement quelles sorties exposent une clé aujourd’hui.</li><li>À des fins éducatives seulement. Ne constitue pas un conseil financier.</li></ul>
+    <h2 id="pour-en-savoir-plus">Pour en savoir plus</h2>
+    <ul><li><a href="https://dev.to/paxtechnologyservices/is-bitcoin-freezing-satoshis-coins-what-the-draft-bips-say-down-to-the-script-level-5c41">Bitcoin va-t-il geler les pièces de Satoshi ? Ce que disent les BIP en brouillon, au niveau du script (en anglais)</a></li><li><a href="https://github.com/paxtechnologyservices/agent-blast-radius/blob/main/tools/btc-script-type/README.md">Vous préférez le terminal ? L’outil en ligne de commande btc-script-type (en anglais)</a></li></ul>
+  </article>
+  <div class="wrap-narrow">
+    <div class="cta-box reveal">
+      <h2>Protégez le portefeuille, ne vous contentez pas de comprendre le script</h2>
+      <p>De faux avis de mise à jour et des liens de drainers atteignent aujourd’hui de vrais portefeuilles. Don't Get Drained est un guide gratuit de PTS, en anglais, pour les repérer avant de signer quoi que ce soit.</p>
+      <p><a class="btn" href="https://paxtechservices.gumroad.com/l/dont-get-drained?utm_source=site&amp;utm_medium=tool-cta&amp;utm_campaign=fr-verificateur-type-script-bitcoin">Don't Get Drained gratuit (en anglais)</a></p>
+      <p class="fine">Gratuit sur Gumroad. Ce site n’a ni formulaires, ni témoins, ni traceurs. Vous préférez une note hebdomadaire ? <a href="https://paxtechservices.substack.com">Lire l’infolettre de PTS sur Substack (en anglais)</a>.</p>
+    </div>
+    <h2>Plus d’outils gratuits</h2>
+    <div class="tool-more"><a class="btn btn-ghost" href="/fr/outils/comparateur-outils-mcp">Comparateur de listes d’outils MCP</a><a class="btn btn-ghost" href="/fr/outils/analyseur-configuration-claude-code">Analyseur de configuration de Claude Code</a></div>
+    <p class="fine">Outil vérifié le 5 décembre 2026. À des fins éducatives seulement. Ne constitue pas un conseil financier ni juridique.</p>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/fr" aria-label="Accueil de PTS"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">Services-conseils en TI et en sécurité depuis 2017</span></p>
+    <nav aria-label="Pied de page">
+      <a href="/fr">Accueil</a>
+      <a href="/fr/guides">Guides</a>
+      <a href="/fr/outils">Outils gratuits</a>
+      <a href="/" lang="en" hreflang="en">English</a>
+      <a href="/es" lang="es" hreflang="es">Español</a>
+      <a href="/pt" lang="pt-BR" hreflang="pt-BR">Português</a>
+      <a href="/fr" lang="fr" hreflang="fr">Français</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=fr-verificateur-type-script-bitcoin">Liste de contrôle gratuite (en anglais)</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Dépôt de départ</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=fr-verificateur-type-script-bitcoin">Boutique PTS</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices sur X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Politique de confidentialité (en anglais)</a>
+      <a href="https://paxtechnologyservices.com/terms">Conditions générales (en anglais)</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Accès rapide au guide gratuit">
+  <div class="wrap">
+    <p>Guide gratuit sur la sécurité des portefeuilles et les liens d’arnaque (en anglais).</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/dont-get-drained?utm_source=site&amp;utm_medium=sticky&amp;utm_campaign=fr-verificateur-type-script-bitcoin">Don't Get Drained gratuit (en anglais)</a>
+  </div>
+</aside>
+<script src="/assets/site.caa2c34b35.js" defer integrity="sha384-GKHZjYshHfJeON9/88S12Hmk7h5YV9bM5jibPN0WhiKSn5/UBMmQjKVC0toBtYfk" crossorigin="anonymous"></script>
+<script src="/assets/i18n-fr.184fa2e35e.js" defer integrity="sha384-HkYGmb7WykbFQZHvuo2sJ5sFO0Ql7QpjhOFIIwBYnW+Zhv5AV7I9bLmiTpb/FyrC" crossorigin="anonymous"></script>
+<script src="/assets/btc-script.bc54dfad20.js" defer integrity="sha384-iFSkpk/M9VFn0Or6jLgvdiuabpMYdMLkEqjA0QRAW4Bo2hmTbR/wQaCaH26NNIWx" crossorigin="anonymous"></script>
+</body>
+</html>

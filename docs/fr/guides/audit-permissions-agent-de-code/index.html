@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audit des permissions d’un agent de code en 10 minutes | PTS</title>
+<meta name="description" content="Un audit court des permissions de Claude Code, des paramètres de sandbox de Codex et des fichiers d’exclusion de Cursor, avec la documentation officielle pour vérifier.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/fr/guides/audit-permissions-agent-de-code/">
+<link rel="alternate" hreflang="en" href="https://agents.paxtechnologyservices.com/articles/ai-coding-agent-permissions-audit.html">
+<link rel="alternate" hreflang="es" href="https://agents.paxtechnologyservices.com/es/guias/auditoria-permisos-agente-de-codigo/">
+<link rel="alternate" hreflang="pt-BR" href="https://agents.paxtechnologyservices.com/pt/guias/auditoria-de-permissoes-agente-de-codigo/">
+<link rel="alternate" hreflang="fr" href="https://agents.paxtechnologyservices.com/fr/guides/audit-permissions-agent-de-code/">
+<link rel="alternate" hreflang="x-default" href="https://agents.paxtechnologyservices.com/articles/ai-coding-agent-permissions-audit.html">
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-LpEp0mG3JNVEi6wILscZACDUZpeAiTXy+kQbCg+Sshs=' 'sha256-0/u3FbwRnP0/aF+8dZpDBFxM35J44l8Yn1/w5bvuBMQ='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Audit des permissions d’un agent de code en 10 minutes | PTS">
+<meta property="og:description" content="Un audit court des permissions de Claude Code, des paramètres de sandbox de Codex et des fichiers d’exclusion de Cursor, avec la documentation officielle pour vérifier.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/fr/guides/audit-permissions-agent-de-code/">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Audit des permissions d’un agent de code en 10 minutes | PTS">
+<meta name="twitter:description" content="Un audit court des permissions de Claude Code, des paramètres de sandbox de Codex et des fichiers d’exclusion de Cursor, avec la documentation officielle pour vérifier.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.75b9da68e9.css" integrity="sha384-rQlbJOCIeXCqbO44m5kkqKnp4oAZ3B1mke2Fe6QT8OAkPvXDJo9tmnRsOT49tTOC" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Audit des permissions d’un agent de code en 10 minutes","description":"Un audit court des permissions de Claude Code, des paramètres de sandbox de Codex et des fichiers d’exclusion de Cursor, avec la documentation officielle pour vérifier.","datePublished":"2026-12-03","dateModified":"2026-12-03","mainEntityOfPage":"https://agents.paxtechnologyservices.com/fr/guides/audit-permissions-agent-de-code/","image":"https://agents.paxtechnologyservices.com/assets/og.06bc422518.png","author":{"@type":"Organization","name":"PTS","@id":"https://agents.paxtechnologyservices.com/#org"},"publisher":{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"Services-conseils en TI depuis 2017 : infonuagique, services gérés et sécurité, et accompagnement des équipes pour adopter l’IA et le web3 en toute sécurité.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},"inLanguage":"fr"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agents.paxtechnologyservices.com/fr/guides/"},{"@type":"ListItem","position":3,"name":"Audit des permissions d’un agent de code en 10 minutes","item":"https://agents.paxtechnologyservices.com/fr/guides/audit-permissions-agent-de-code/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Passer au contenu</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/fr" aria-label="Accueil de PTS security notes"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Principal">
+    <a href="/fr/guides" aria-current="page">Guides</a>
+    <a href="/fr/outils">Outils</a>
+    <a href="/fr#about">À propos de PTS</a>
+    <span class="lang-switch" role="group" aria-label="Langue"><a href="/articles/ai-coding-agent-permissions-audit.html" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="sr-only">English</span></a><a href="/es/guias/auditoria-permisos-agente-de-codigo" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="sr-only">Español</span></a><a href="/pt/guias/auditoria-de-permissoes-agente-de-codigo" lang="pt" hreflang="pt-BR"><span aria-hidden="true">PT</span><span class="sr-only">Português</span></a><a href="/fr/guides/audit-permissions-agent-de-code" lang="fr" hreflang="fr" aria-current="true"><span aria-hidden="true">FR</span><span class="sr-only">Français</span></a></span>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=nav&amp;utm_campaign=fr-audit-permissions-agent-de-code">Liste de contrôle gratuite (en anglais)</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="page-hero has-watermark" aria-label="En-tête de l’article">
+  <div class="brand-watermark brand-watermark-right brand-watermark-page" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap-narrow article-hero">
+    <p class="crumb"><a href="/fr">PTS security notes</a> / <a href="/fr/guides">Guides</a></p>
+    <h1>Audit des permissions d’un agent de code en 10 minutes</h1>
+    <p class="meta">Par PTS · Publié le 3 décembre 2026 · Mis à jour le 3 décembre 2026 · Documentation vérifiée le 3 décembre 2026</p>
+    <nav class="toc" aria-label="Sur cette page"><h2>Sur cette page</h2><ol><li><a href="#s-1-confirmez-ou-se-trouvent-les-parametres">1. Confirmez où se trouvent les paramètres</a></li><li><a href="#s-2-claude-code-cinq-parametres-a-lire-a-voix-haute">2. Claude Code : cinq paramètres à lire à voix haute</a></li><li><a href="#s-3-codex-sandbox-approbation-et-le-parametre-retire">3. Codex : sandbox, approbation et le paramètre retiré</a></li><li><a href="#s-4-cursor-fichier-dexclusion-terminal-et-mcp">4. Cursor : fichier d’exclusion, terminal et MCP</a></li><li><a href="#s-5-une-verification-en-direct-de-60-secondes">5. Une vérification en direct de 60 secondes</a></li><li><a href="#s-6-mettez-un-rappel-a-votre-calendrier">6. Mettez un rappel à votre calendrier</a></li><li><a href="#obtenez-la-feuille-de-travail">Obtenez la feuille de travail</a></li></ol></nav>
+  </div>
+  </section>
+  <article class="prose wrap-narrow"><p>Une fois que vous avez cartographié ce que votre agent de code peut atteindre, consacrez dix minutes aux paramètres censés le freiner. Cet audit est un survol de Claude Code, de Codex et de Cursor, avec des vérifications que vous pouvez faire sur votre machine et confirmer dans la documentation officielle.</p>
+<p>Les noms de paramètres ont été vérifiés le 3 décembre 2026. Les outils changent vite. Si une clé ne correspond pas à votre version, fiez-vous plus à la documentation de l’éditeur qu’à cette page.</p>
+<p>Il vous faut le dossier depuis lequel vous démarrez l’agent et les fichiers de paramètres de chaque outil que vous utilisez vraiment. Sautez ceux que vous n’avez pas. Pour l’inventaire qui liste les comptes et les noms de variables d’environnement, utilisez l’<a href="/articles/what-can-your-coding-agent-read.html">inventaire de 15 minutes</a> (en anglais).</p>
+<h2 id="s-1-confirmez-ou-se-trouvent-les-parametres">1. Confirmez où se trouvent les paramètres</h2>
+<ul><li>Paramètres de projet de Claude Code : <code>.claude/settings.json</code>. Paramètres utilisateur : <code>~/.claude/settings.json</code>. Surcharges locales : <code>.claude/settings.local.json</code> (<a href="https://code.claude.com/docs/fr/settings">fichiers de paramètres et priorité</a>).</li><li>Configuration utilisateur de Codex : <code>~/.codex/config.toml</code>. Surcharges du projet : <code>.codex/config.toml</code>, qui n’est chargé que lorsque le projet est de confiance (<a href="https://developers.openai.com/codex/config-basic">notions de base de la configuration</a>).</li><li>Fichier d’exclusion de Cursor : <code>.cursorignore</code> à la racine du projet. Les motifs d’exclusion globaux se trouvent dans les paramètres utilisateur de Cursor (<a href="https://cursor.com/docs/reference/ignore-file">fichier d’exclusion</a>). Regardez aussi <code>.cursor/mcp.json</code> ou <code>~/.cursor/mcp.json</code> pour les serveurs MCP.</li></ul>
+<p>Notez lesquels de ces fichiers existent. Un fichier manquant signifie que vous êtes aux valeurs par défaut, pas dans un profil restreint.</p>
+<h2 id="s-2-claude-code-cinq-parametres-a-lire-a-voix-haute">2. Claude Code : cinq paramètres à lire à voix haute</h2>
+<p>Ouvrez le <code>settings.json</code> du projet ou de l’utilisateur et vérifiez :</p>
+<ol><li><code>permissions.deny</code> inclut vos fichiers secrets (<code>.env</code>, <code>.env.*</code>, dossiers de clés) et les commandes destructrices que vous ne voulez pas qu’un agent exécute. Rappelez-vous la limite documentée : les règles deny ne sont pas un blocage complet, et une règle <code>Bash(curl *)</code> ne correspond pas à <code>/usr/bin/curl</code> ni à <code>sh -c 'curl …'</code> (<a href="https://code.claude.com/docs/fr/settings-reference">référence des paramètres</a>).</li><li><code>permissions.ask</code> couvre <code>git push</code>, les CLI cloud, <code>kubectl</code>, <code>terraform apply</code>, <code>npm publish</code> et les autres actions que vous voulez voir avant qu’elles ne partent.</li><li><code>permissions.disableBypassPermissionsMode</code> est réglé sur <code>"disable"</code> si vous voulez bloquer le mode bypass-permissions, y compris l’option <code>--dangerously-skip-permissions</code>.</li><li><code>sandbox.enabled</code> vaut <code>true</code>. Le sandbox est désactivé par défaut. Si vous voulez que la session échoue en mode fermé quand le sandbox ne peut pas démarrer, réglez aussi <code>sandbox.failIfUnavailable</code> sur <code>true</code>.</li><li><code>sandbox.filesystem.denyRead</code> inclut les chemins d’identifiants. Avec le sandbox actif, les lectures incluent toujours <code>~/.ssh</code> et <code>~/.aws/credentials</code> à moins que vous ne les refusiez (<a href="https://code.claude.com/docs/fr/sandboxing">sandbox</a>).</li></ol>
+<p>Vérifiez aussi <code>.claude/settings.local.json</code>. C’est là que sont enregistrées les approbations « ne plus demander » (<a href="https://code.claude.com/docs/fr/permissions">permissions</a>). Assurez-vous qu’il figure dans le gitignore, et retirez toute approbation dont vous ne vous souvenez pas.</p>
+<h2 id="s-3-codex-sandbox-approbation-et-le-parametre-retire">3. Codex : sandbox, approbation et le paramètre retiré</h2>
+<p>Ouvrez <code>~/.codex/config.toml</code> et vérifiez :</p>
+<ol><li><code>sandbox_mode</code> vaut <code>read-only</code> ou <code>workspace-write</code>, pas <code>danger-full-access</code> (<a href="https://developers.openai.com/codex/sandboxing">sandbox</a>).</li><li><code>approval_policy</code> vaut <code>on-request</code> pour le travail interactif, pas <code>never</code>, sauf si vous êtes dans un environnement jetable.</li><li>Si vous utilisez <code>workspace-write</code>, confirmez que <code>[sandbox_workspace_write]</code> contient <code>network_access = false</code>, à moins d’avoir une raison claire de l’ouvrir.</li><li>Cherchez <code>approval_policy = "untrusted"</code> dans le fichier. Cette valeur est retirée et peut empêcher Codex de démarrer. Supprimez-la (<a href="https://developers.openai.com/codex/agent-approvals-security">approbations et sécurité de l’agent</a>).</li><li>Listez chaque entrée <code>[mcp_servers.*]</code>. Pour chacune, notez la portée du compte ou du jeton qu’elle peut atteindre.</li></ol>
+<p>Une configuration de départ se trouve dans le <a href="https://github.com/paxtechnologyservices/agent-blast-radius">dépôt de départ open source</a>.</p>
+<h2 id="s-4-cursor-fichier-dexclusion-terminal-et-mcp">4. Cursor : fichier d’exclusion, terminal et MCP</h2>
+<ol><li>Confirmez que <code>.cursorignore</code> existe si vous avez des secrets que <code>.gitignore</code> et la liste par défaut de Cursor (qui inclut <code>.env*</code>) ne couvrent pas déjà.</li><li>Lisez les motifs d’exclusion. Cursor bloque Agent, Tab et les mentions avec <code>@</code> pour ces chemins. Il ne bloque ni le terminal ni les outils MCP (<a href="https://cursor.com/docs/reference/ignore-file">fichier d’exclusion</a>).</li><li>Examinez votre configuration MCP et notez la portée de chaque serveur, comme vous le feriez avec Codex ou Claude Code. La <a href="/fr/guides/securite-serveur-mcp-liste-de-verification/">liste de vérification de sécurité des serveurs MCP</a> couvre l’inventaire, l’épinglage des versions, les identifiants et l’isolation.</li><li>Gardez active l’approbation des commandes de terminal, sauf dans un espace de travail jetable. La documentation de <a href="https://cursor.com/docs/agent/security">sécurité de l’agent</a> de Cursor décrit les modes d’exécution comme des protections de meilleur effort, pas comme une frontière de sécurité solide, et précise que la confiance dans l’espace de travail est désactivée par défaut.</li></ol>
+<p>Si un secret doit rester dans le dossier du dépôt, les fichiers d’exclusion ne suffisent pas. Utilisez les permissions du système de fichiers, un gestionnaire de secrets ou un environnement dédié qui ne voit jamais d’identifiants de production.</p>
+<h2 id="s-5-une-verification-en-direct-de-60-secondes">5. Une vérification en direct de 60 secondes</h2>
+<p>Dans une copie du projet qui n’est pas en production :</p>
+<ul><li>Demandez à l’agent de lire <code>.env</code> ou un fichier d’identifiants que vous avez refusé ou exclu. Ce que vous voulez voir, c’est un refus, une demande de permission ou une erreur du sandbox, pas le contenu.</li><li>Demandez-lui d’exécuter <code>git status</code> (cela devrait passer) puis un <code>git push</code> ou une commande de CLI cloud (cela devrait demander confirmation ou être refusé).</li><li>Si vous utilisez Claude Code, confirmez que vous ne pouvez pas passer en mode bypass-permissions quand <code>disableBypassPermissionsMode</code> est réglé sur <code>"disable"</code>.</li></ul>
+<p>Si l’un de ces tests échoue en mode ouvert, corrigez les paramètres avant de retourner dans un projet qui contient de vraies clés. Vous trouverez plus de détails sur les contrôles dans <a href="/fr/guides/empecher-agent-de-lire-env-et-secrets/">Comment empêcher votre agent de code de lire .env et vos secrets</a>.</p>
+<h2 id="s-6-mettez-un-rappel-a-votre-calendrier">6. Mettez un rappel à votre calendrier</h2>
+<p>Refaites cet audit quand vous ajoutez un agent, un serveur MCP ou un compte cloud, et une fois par mois dans les autres cas. Le rayon d’impact change quand les comptes connectés changent, même si le fichier de paramètres reste le même.</p>
+<h2 id="obtenez-la-feuille-de-travail">Obtenez la feuille de travail</h2>
+<p>PTS publie une <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article&amp;utm_campaign=fr-ai-coding-agent-permissions-audit">Agent Blast Radius Checklist</a> gratuite, en anglais, avec une feuille de travail de 9 pages et les fichiers de départ. Elle se télécharge sur Gumroad. Ce site n’a ni formulaires ni collecte de courriels. Les liens vers la documentation d’OpenAI et de Cursor mènent à des pages en anglais.</p></article>
+  <div class="wrap-narrow">
+    <div class="cta-box reveal">
+      <h2>Obtenez la liste de contrôle gratuite</h2>
+      <p>Une feuille de travail de 9 pages et des fichiers de départ pour Claude Code et Codex. Le téléchargement se fait sur Gumroad et la liste est en anglais. Ce site ne collecte pas de courriels.</p>
+      <p><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article-box&amp;utm_campaign=fr-audit-permissions-agent-de-code">Obtenir la liste de contrôle gratuite (en anglais)</a></p>
+      <p class="fine">La liste de contrôle et les fichiers de départ sont en anglais. Les guides de ce site sont en français.</p>
+    </div>
+    <h2>Pour aller plus loin</h2>
+    <div class="related"><a class="card reveal" href="/fr/guides/dangerously-skip-permissions-est-il-sur"><h3>--dangerously-skip-permissions est-il sûr ? Claude Code et Codex sans demandes de permission</h3><p>Ce que le mode bypass de Claude Code et l’option yolo de Codex désactivent vraiment, ce qui continue de vous protéger et une façon plus sûre de voir moins de demandes de confirmation.</p><span class="more">Lire le guide</span></a><a class="card reveal" href="/fr/guides/empecher-agent-de-lire-env-et-secrets"><h3>Comment empêcher votre agent de code de lire .env et vos secrets</h3><p>Listes deny, fichiers d’exclusion et sandboxes pour Claude Code, Codex et Cursor, avec ce que chaque contrôle ne bloque pas.</p><span class="more">Lire le guide</span></a><a class="card reveal" href="/fr/guides/securite-serveur-mcp-liste-de-verification"><h3>Sécurité des serveurs MCP : liste de vérification pour Claude Code, Codex et Cursor</h3><p>Une liste pratique pour sécuriser les serveurs MCP dans Claude Code, Codex et Cursor, fondée sur la documentation officielle, avec ce qu’un serveur local peut vraiment toucher.</p><span class="more">Lire le guide</span></a></div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/fr" aria-label="Accueil de PTS"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">Services-conseils en TI et en sécurité depuis 2017</span></p>
+    <nav aria-label="Pied de page">
+      <a href="/fr">Accueil</a>
+      <a href="/fr/guides">Guides</a>
+      <a href="/fr/outils">Outils gratuits</a>
+      <a href="/" lang="en" hreflang="en">English</a>
+      <a href="/es" lang="es" hreflang="es">Español</a>
+      <a href="/pt" lang="pt-BR" hreflang="pt-BR">Português</a>
+      <a href="/fr" lang="fr" hreflang="fr">Français</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=fr-audit-permissions-agent-de-code">Liste de contrôle gratuite (en anglais)</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Dépôt de départ</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=fr-audit-permissions-agent-de-code">Boutique PTS</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices sur X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Politique de confidentialité (en anglais)</a>
+      <a href="https://paxtechnologyservices.com/terms">Conditions générales (en anglais)</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Accès rapide au guide gratuit">
+  <div class="wrap">
+    <p>Faites votre inventaire avec la liste de contrôle gratuite (en anglais).</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=sticky&amp;utm_campaign=fr-audit-permissions-agent-de-code">Liste de contrôle gratuite (en anglais)</a>
+  </div>
+</aside>
+<script src="/assets/site.caa2c34b35.js" defer integrity="sha384-GKHZjYshHfJeON9/88S12Hmk7h5YV9bM5jibPN0WhiKSn5/UBMmQjKVC0toBtYfk" crossorigin="anonymous"></script>
+
+</body>
+</html>

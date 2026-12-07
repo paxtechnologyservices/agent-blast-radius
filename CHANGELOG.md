@@ -4,6 +4,7 @@
 
 ### Added
 
+- Site: French version (`/fr/`) of the home page, the three tools and four top guides, with the language switcher, hreflang alternates, sitemap alternates and `llms.txt` entries, built the same way as `/es/` and `/pt/`.
 - Site: Claude Code config generator, Codex config generator and README badges (`/tools/claude-code-config-generator/`, `/tools/codex-config-generator/`, `/badges/`). All client-side, with tests that parse every generated JSON and TOML file and check that the settings scanner rates generated Claude Code configs clean.
 
 ## 0.3.0 - 2026-12-05
