@@ -10,6 +10,7 @@ In-browser versions, when published, live on the [tools page](https://agents.pax
 | `btc_script_type.py` | Classify a Bitcoin scriptPubKey and say whether a public key is on-chain | [btc-script-type](btc-script-type/README.md) |
 | `research/mcp_permissions_scan.py` | Static scan of public MCP server packages for tool permissions, behind the [Dec 2026 report](https://agents.paxtechnologyservices.com/research/mcp-server-permissions-2026/?utm_source=github&utm_medium=readme&utm_campaign=mcp-research) | [research](research/README.md) |
 | `claude_settings_scan.py` | Scan Claude Code settings files for risky keys and secret-like values, without printing the secrets | [claude-settings-scan](claude-settings-scan/README.md) |
+| `repo_preflight.py` | Read-only check of a cloned or downloaded folder for files that make your coding agent, editor or git run a command (MCP configs, hooks, folder-open tasks, devcontainer, `.git/config`) | this file's docstring |
 
 `classify_spk.py` is a compatibility wrapper around `btc_script_type.py`. Prefer the new name.
 
@@ -19,6 +20,7 @@ In-browser versions, when published, live on the [tools page](https://agents.pax
 python3 tools/mcp_pin.py check mcp-tools.lock.json -- npx -y some-mcp-server@1.2.3
 python3 tools/btc_script_type.py --json 76a91462e907b15cbf27d5425399ebf6f0fb50ebb88f1888ac
 python3 tools/claude_settings_scan.py
+python3 tools/repo_preflight.py path/to/cloned-repo
 ```
 
 Curl one file, or install a subdirectory:
