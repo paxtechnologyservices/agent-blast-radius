@@ -1,5 +1,7 @@
 # Agent blast radius starter files
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/github-com-paxtechnologyservices-agent-blast-radius-tree-main-mcp-server)
+
 Small, safe-by-default starter files for people using Claude Code or Codex, from PTS (IT consulting and security since 2017, @paxtechservices).
 
 Your coding agent can do whatever your user account can do, from the folder you start it in. These files help you decide, on purpose, what it can touch.
