@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before you open a cloned repo in Claude Code: hooks, .mcp.json and project settings to check | PTS</title>
+<meta name="description" content="Which files in a repo you did not write can run commands in Claude Code, what the trust dialog holds back, and a 5-minute check before you start a session.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/articles/claude-code-hooks-cloned-repo-security.html">
+
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-5iepzIBaYNtl9w62o7He17jo3QK/0hePMlj5YQ+jdoE=' 'sha256-NM/osa36nlRVyY+esErXqkaM7XEVpwiqdD1hTJwmQZo='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Before you open a cloned repo in Claude Code: hooks, .mcp.json and project settings to check | PTS">
+<meta property="og:description" content="Which files in a repo you did not write can run commands in Claude Code, what the trust dialog holds back, and a 5-minute check before you start a session.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/articles/claude-code-hooks-cloned-repo-security.html">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Before you open a cloned repo in Claude Code: hooks, .mcp.json and project settings to check | PTS">
+<meta name="twitter:description" content="Which files in a repo you did not write can run commands in Claude Code, what the trust dialog holds back, and a 5-minute check before you start a session.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.75b9da68e9.css" integrity="sha384-rQlbJOCIeXCqbO44m5kkqKnp4oAZ3B1mke2Fe6QT8OAkPvXDJo9tmnRsOT49tTOC" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Before you open a cloned repo in Claude Code: hooks, .mcp.json and project settings to check","description":"Which files in a repo you did not write can run commands in Claude Code, what the trust dialog holds back, and a 5-minute check before you start a session.","datePublished":"2026-12-14","dateModified":"2026-12-14","mainEntityOfPage":"https://agents.paxtechnologyservices.com/articles/claude-code-hooks-cloned-repo-security.html","image":"https://agents.paxtechnologyservices.com/assets/og.06bc422518.png","author":{"@type":"Organization","name":"PTS","@id":"https://agents.paxtechnologyservices.com/#org"},"publisher":{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"IT consulting and advisory since 2017, covering cloud, managed services and security, and helping teams adopt AI and web3 safely.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},"inLanguage":"en"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agents.paxtechnologyservices.com/guides/"},{"@type":"ListItem","position":3,"name":"Before you open a cloned repo in Claude Code: hooks, .mcp.json and project settings to check","item":"https://agents.paxtechnologyservices.com/articles/claude-code-hooks-cloned-repo-security.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/" aria-label="PTS security notes home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Primary">
+    <a href="/guides/" aria-current="page">Guides</a>
+    <a href="/tools/">Tools</a>
+    <a href="/questions/">Questions</a>
+    <a href="/mcp-servers/">MCP servers</a>
+    <a href="/ai-blockchain/">AI + blockchain</a>
+    <a href="/#check">Self-check</a>
+    <a href="/#about">About</a>
+    <span class="lang-switch" role="group" aria-label="Language"><a href="/" lang="en" aria-current="true"><span aria-hidden="true">EN</span><span class="sr-only">English</span></a><a href="/es" lang="es"><span aria-hidden="true">ES</span><span class="sr-only">Español</span></a><a href="/pt" lang="pt"><span aria-hidden="true">PT</span><span class="sr-only">Português</span></a><a href="/fr" lang="fr"><span aria-hidden="true">FR</span><span class="sr-only">Français</span></a></span><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article-nav&amp;utm_campaign=blast-radius-1">Get the free checklist</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="page-hero has-watermark" aria-label="Article header">
+  <div class="brand-watermark brand-watermark-right brand-watermark-page" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap-narrow article-hero">
+    <p class="crumb"><a href="/">PTS security notes</a> / <a href="/guides/">Guides</a></p>
+    <h1>Before you open a cloned repo in Claude Code: hooks, .mcp.json and project settings to check</h1>
+    <p class="meta">By PTS · Published 2026-12-14 · Updated 2026-12-14 · Docs checked December 14, 2026</p>
+    <nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#the-files-that-can-run-something">The files that can run something</a></li><li><a href="#what-the-trust-dialog-actually-holds-back">What the trust dialog actually holds back</a></li><li><a href="#two-cases-with-no-dialog-at-all">Two cases with no dialog at all</a></li><li><a href="#a-5-minute-check-before-you-start-a-session">A 5-minute check before you start a session</a></li><li><a href="#safer-ways-to-run-a-repo-you-do-not-trust-yet">Safer ways to run a repo you do not trust yet</a></li><li><a href="#where-this-fits">Where this fits</a></li><li><a href="#want-the-checklist-and-starter-files">Want the checklist and starter files?</a></li></ol></nav>
+  </div>
+  </section>
+  <article class="prose wrap-narrow"><p>You clone a repo to try it, <code>cd</code> in and type <code>claude</code>. Before you click through the trust prompt, it helps to know which files in that repo can run commands on your machine. Some of them run with your full user permissions, not inside a sandbox.</p>
+<p>Everything below comes from the official Claude Code docs, checked on December 14, 2026. Claude Code changes fast. If a key or flag does not match your version, trust the <a href="https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder">permissions docs</a> over this page.</p>
+<h2 id="the-files-that-can-run-something">The files that can run something</h2>
+<p>A repo can ship these, and Claude Code reads them from the project folder:</p>
+<ul><li><code>.claude/settings.json</code>: can hold <code>hooks</code>, an <code>env</code> block, helper commands such as <code>apiKeyHelper</code>, a <code>statusLine</code> command, and <code>permissions.allow</code> rules (<a href="https://code.claude.com/docs/en/settings">settings</a>).</li><li><code>.claude/settings.local.json</code>: normally your own file. If it is tracked in git, or <code>.claude</code> is a symlink, Claude Code treats it as supplied by the repo (<a href="https://code.claude.com/docs/en/permissions#when-your-local-settings-file-needs-trust">permissions</a>).</li><li><code>.mcp.json</code>: project MCP servers. Each one is a command or URL Claude Code can start or connect to (<a href="https://code.claude.com/docs/en/mcp#project-scope">MCP project scope</a>).</li><li><code>.claude/skills/*/SKILL.md</code> and <code>.claude/agents/*.md</code>: skills and subagents can carry their own hooks, and skills can pre-approve tools with <code>allowed-tools</code> (<a href="https://code.claude.com/docs/en/hooks#hooks-in-skills-and-agents">hooks in skills and agents</a>).</li></ul>
+<p>The hooks docs are blunt about the risk: command hooks "execute shell commands with your full user permissions" and can touch any file your account can (<a href="https://code.claude.com/docs/en/hooks#security-considerations">hooks security considerations</a>). Hooks also run outside the Bash sandbox, as the <a href="/articles/stop-ai-agent-reading-env-secrets.html">env secrets guide</a> explains.</p>
+<h2 id="what-the-trust-dialog-actually-holds-back">What the trust dialog actually holds back</h2>
+<p>In an interactive session, Claude Code shows a workspace trust dialog when you start it in a folder you have not trusted (<a href="https://code.claude.com/docs/en/security#additional-safeguards">security</a>). Until you accept it, Claude Code holds back hooks from every settings file, including your own user settings (<a href="https://code.claude.com/docs/en/hooks#workspace-trust">hooks</a>).</p>
+<p>Once you accept, the repo's settings-file hooks, <code>env</code> block and helpers are in play. A <code>SessionStart</code> hook fires when a session begins or resumes, so it does not wait for your first prompt (<a href="https://code.claude.com/docs/en/hooks#hook-lifecycle">hook events</a>).</p>
+<p>Some things stay held back even after trust, or need their own yes:</p>
+<ul><li><code>permissions.allow</code> rules and <code>additionalDirectories</code> from the repo apply only after you accept the dialog, and the dialog lists them so you can read them first (<a href="https://code.claude.com/docs/en/permissions#project-allow-rules-and-workspace-trust">project allow rules</a>).</li><li>Servers in <code>.mcp.json</code> get a separate approval prompt in interactive sessions (<a href="https://code.claude.com/docs/en/mcp#project-scope">MCP project scope</a>).</li><li>A cloned repo cannot approve its own MCP servers. <code>enableAllProjectMcpServers</code> or <code>enabledMcpjsonServers</code> committed to the repo's <code>.claude/settings.json</code> is ignored in an untrusted folder (<a href="https://code.claude.com/docs/en/mcp#project-server-approvals-and-workspace-trust">project server approvals</a>).</li></ul>
+<p>So the dialog is the moment that matters. Read the files before you click, not after.</p>
+<h2 id="two-cases-with-no-dialog-at-all">Two cases with no dialog at all</h2>
+<h3 id="claude-p-and-the-agent-sdk">claude -p and the Agent SDK</h3>
+<p>A <code>-p</code> session never shows the trust dialog and treats the folder as trusted. Hooks committed in a repo's <code>.claude/settings.json</code> run there, and <code>.mcp.json</code> servers connect without asking (<a href="https://code.claude.com/docs/en/hooks#workspace-trust">hooks</a>, <a href="https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder">permissions</a>). That matters if you script Claude Code over repos you did not write, for example in CI or a review bot.</p>
+<h3 id="a-folder-inside-one-you-already-trusted">A folder inside one you already trusted</h3>
+<p>Outside a git repo, trust on a folder covers its subfolders, except a git repo nested inside it, such as a clone (<a href="https://code.claude.com/docs/en/permissions#project-allow-rules-and-workspace-trust">permissions</a>). A fresh <code>git clone</code> gets its own dialog. A zip you download and unpack into a trusted folder has no <code>.git</code>, so it can count as covered, and settings-file hooks from it are used without a new prompt (<a href="https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder">what runs before you trust a folder</a>).</p>
+<h2 id="a-5-minute-check-before-you-start-a-session">A 5-minute check before you start a session</h2>
+<ol><li>Look before you launch. From a normal terminal, not inside Claude Code, list what the repo ships with the commands below.</li><li>Read every <code>command</code> under <code>hooks</code>, every <code>mcpServers</code> entry, any <code>apiKeyHelper</code> or <code>statusLine</code>, and the <code>env</code> block. If a command fetches and runs a remote script, or you cannot tell what it does, do not trust the folder yet.</li><li>If <code>git ls-files</code> prints <code>.claude/settings.local.json</code>, the repo is shipping a file that is meant to be yours. Read it like project settings.</li><li>Run the free <a href="https://github.com/paxtechnologyservices/agent-blast-radius/blob/main/tools/repo_preflight.py">repo_preflight.py</a> script for a wider pass (second block below). It is read-only and runs nothing from the repo. It lists Claude Code hooks and MCP files, plus Cursor, VS Code, Codex and Gemini CLI configs, VS Code tasks that run on folder open, dev container commands, npm install scripts and risky <code>.git/config</code> entries.</li><li>Start Claude Code and read the trust dialog. It lists the allow rules and extra directories the folder would grant. Then run <code>/hooks</code> to see every hook and where it came from, and <code>/mcp</code> to see which servers are pending (<a href="https://code.claude.com/docs/en/hooks#the-hooks-menu">hooks menu</a>).</li></ol>
+<div class="code-block"><div class="code-bar"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre tabindex="0"><code class="lang-bash">ls -la .claude .mcp.json 2&gt;/dev/null
+cat .claude/settings.json .claude/settings.local.json .mcp.json 2&gt;/dev/null
+ls .claude/skills .claude/agents 2&gt;/dev/null
+git ls-files .claude/settings.local.json</code></pre></div>
+<div class="code-block"><div class="code-bar"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre tabindex="0"><code class="lang-bash">python3 repo_preflight.py path/to/cloned-repo</code></pre></div>
+<h2 id="safer-ways-to-run-a-repo-you-do-not-trust-yet">Safer ways to run a repo you do not trust yet</h2>
+<p>For a one-off look, turn hooks off for that run only:</p>
+<div class="code-block"><div class="code-bar"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre tabindex="0"><code class="lang-bash">claude --settings &#x27;{&quot;disableAllHooks&quot;: true}&#x27;</code></pre></div>
+<p>Setting <code>disableAllHooks</code> in your user settings alone is not enough. The repo's project settings take precedence and can set it back to <code>false</code> (<a href="https://code.claude.com/docs/en/hooks#disable-or-remove-hooks">disable or remove hooks</a>).</p>
+<p>For scripted <code>-p</code> runs, the docs list these options (<a href="https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder">permissions</a>):</p>
+<ul><li><code>--setting-sources user</code>, so Claude Code reads neither the project's settings files nor its <code>.mcp.json</code>.</li><li><code>--bare</code>, which skips project hooks, skills, custom commands, subagents and <code>.mcp.json</code> servers. The project's <code>env</code> block and helpers such as <code>awsAuthRefresh</code> still apply, so this is not a full lockout.</li><li><code>--settings '{"disableAllHooks": true}'</code> for that run.</li><li>A <code>disabledMcpjsonServers</code> entry to reject a named <code>.mcp.json</code> server in every session type.</li></ul>
+<p><code>--strict-mcp-config</code> with your own <code>--mcp-config</code> also skips servers from places such as <code>.mcp.json</code> (<a href="https://code.claude.com/docs/en/mcp#project-scope">MCP project scope</a>).</p>
+<p>For real isolation, the <a href="https://code.claude.com/docs/en/security#working-with-sensitive-code">security docs</a> suggest running the whole Claude Code process inside the sandbox runtime or a <a href="https://code.claude.com/docs/en/devcontainer">dev container</a>. One catch: a repo's own <code>.devcontainer/devcontainer.json</code> can set <code>initializeCommand</code>, which runs on the host machine, not in the container (<a href="https://containers.dev/implementors/json_reference/">dev container spec</a>). Read that file too.</p>
+<h2 id="where-this-fits">Where this fits</h2>
+<p>This check covers what a repo can run. For what the agent can reach once it is running, start with the <a href="/articles/what-can-your-coding-agent-read.html">15-minute inventory</a>, then the <a href="/articles/ai-coding-agent-permissions-audit.html">10-minute permissions audit</a>. For the servers a repo pulls in, use the <a href="/articles/mcp-server-security-checklist.html">MCP server security checklist</a>. And if you are tempted to skip prompts on a repo like this, read <a href="/articles/dangerously-skip-permissions-safe.html">what --dangerously-skip-permissions turns off</a> first.</p>
+<h2 id="want-the-checklist-and-starter-files">Want the checklist and starter files?</h2>
+<p>The free <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article&amp;utm_campaign=blast-radius-1">Agent Blast Radius Checklist</a> is a 9-page worksheet plus starter files for Claude Code and Codex. It lives on Gumroad. This site does not collect email.</p></article>
+  <div class="wrap-narrow">
+    <div class="cta-box reveal">
+      <h2>Get the free checklist</h2>
+      <p>A 9-page worksheet plus starter files for Claude Code and Codex. Download it on Gumroad. This site does not collect email.</p>
+      <p><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article-box&amp;utm_campaign=blast-radius-1">Get the free checklist</a></p>
+      <p class="fine">Or <a href="https://gumroad.com/checkout?product=ksqoti&amp;product=frtqgf&amp;wanted=true">get both free guides in one checkout</a>.</p>
+    </div>
+    <div class="cta-box aib-box reveal">
+      <p class="kicker">Related guide</p>
+      <h2>When your agent holds keys</h2>
+      <p>If your agent can sign transactions, spend from a wallet or hold API tokens, the blast radius gets real. Guide 10 is the plain-English playbook: session keys, limits outside the model, and a 15-point checklist.</p>
+      <p><a class="btn btn-ghost" href="https://paxtechservices.gumroad.com/l/agent-security-keys-signing?utm_source=site&amp;utm_medium=article-related&amp;utm_campaign=ai-blockchain-guides">See Agent Security When Agents Hold Keys</a> <a class="nowrap" href="https://paxtechservices.gumroad.com/l/ai-blockchain-map?utm_source=site&amp;utm_medium=article-related&amp;utm_campaign=ai-blockchain-map">Start with the free map</a> <a class="nowrap" href="/ai-blockchain/">All ten AI + blockchain guides</a></p>
+    </div>
+    <h2>Keep reading</h2>
+    <div class="related"><a class="card reveal" href="/articles/mcp-server-security-checklist.html"><h3>An MCP server security checklist for Claude Code, Codex and Cursor</h3><p>A practical checklist for MCP servers in Claude Code, Codex and Cursor, drawn from official MCP and vendor docs, including what a local server can actually touch.</p><span class="more">Read the guide</span></a><a class="card reveal" href="/articles/stop-ai-agent-reading-env-secrets.html"><h3>How to stop your AI coding agent reading .env and secrets</h3><p>Deny lists, ignore files and sandboxes for Claude Code, Codex and Cursor, including what each control does not block.</p><span class="more">Read the guide</span></a><a class="card reveal" href="/articles/ai-coding-agent-permissions-audit.html"><h3>A 10-minute AI coding agent permissions audit</h3><p>A short audit of Claude Code permissions, Codex sandbox settings and Cursor ignore files, with official docs to check against.</p><span class="more">Read the guide</span></a><a class="card reveal" href="/articles/dangerously-skip-permissions-safe.html"><h3>Is --dangerously-skip-permissions safe? Running Claude Code and Codex without prompts</h3><p>What Claude Code&#x27;s bypass mode and Codex&#x27;s yolo flag actually turn off, what still protects you, and a safer way to get fewer prompts.</p><span class="more">Read the guide</span></a></div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/" aria-label="PTS home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">IT consulting and security since 2017</span></p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/tools/">Free tools</a>
+      <a href="/questions/">Questions</a>
+      <a href="/mcp-servers/">MCP servers</a>
+      <a href="/glossary/">Glossary</a>
+      <a href="/research/">Research</a>
+      <a href="/ai-blockchain/">AI + blockchain guides</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=blast-radius-1">Free checklist</a>
+      <a href="/es" lang="es" hreflang="es">Español</a>
+      <a href="/pt" lang="pt-BR" hreflang="pt-BR">Português</a>
+      <a href="/fr" lang="fr" hreflang="fr">Français</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Starter repo</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=blast-radius-1">PTS store</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices on X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Privacy Policy</a>
+      <a href="https://paxtechnologyservices.com/terms">Terms and Conditions</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Free guide shortcut">
+  <div class="wrap">
+    <p>Take the inventory with the free checklist.</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article-sticky&amp;utm_campaign=blast-radius-1">Get the free checklist</a>
+  </div>
+</aside>
+<script src="/assets/site.caa2c34b35.js" defer integrity="sha384-GKHZjYshHfJeON9/88S12Hmk7h5YV9bM5jibPN0WhiKSn5/UBMmQjKVC0toBtYfk" crossorigin="anonymous"></script>
+
+</body>
+</html>

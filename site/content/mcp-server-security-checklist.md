@@ -4,7 +4,7 @@ slug: mcp-server-security-checklist
 date: 2026-12-03
 updated: 2026-12-03
 author: PTS
-related: ai-coding-agent-permissions-audit,codex-config-toml-security-settings,what-can-your-coding-agent-read,dangerously-skip-permissions-safe
+related: claude-code-hooks-cloned-repo-security,ai-coding-agent-permissions-audit,codex-config-toml-security-settings,what-can-your-coding-agent-read
 description: A practical checklist for MCP servers in Claude Code, Codex and Cursor, drawn from official MCP and vendor docs, including what a local server can actually touch.
 ---
 
@@ -47,6 +47,8 @@ Official guidance: give each server only its own narrowly scoped credentials in 
 If a server needs an API token, put that token in the server's own env block, scoped to the least privilege the tool needs. Do not point a server at your personal cloud admin keys because they were already in the terminal.
 
 Claude Code also documents a specific case for `headersHelper` commands that a repository or plugin might supply. Those helpers can be arbitrary shell. For a server in a project `.mcp.json`, Claude Code runs the helper only after you accept the trust dialog for that project directory. It also strips many credential-looking environment variables from helpers in project scope. Read the current [MCP reference](https://code.claude.com/docs/en/mcp) for your version before you rely on that stripping as a complete control. It is a mitigation, not a reason to leave broad secrets in the environment.
+
+If the `.mcp.json` came with a repo you just cloned, read its hooks and project settings too. The [cloned repo check for Claude Code](/articles/claude-code-hooks-cloned-repo-security.html) covers what runs before and after you trust the folder.
 
 ## 5. Limit files and network, on purpose
 

@@ -4,7 +4,7 @@ slug: dangerously-skip-permissions-safe
 date: 2026-12-03
 updated: 2026-12-03
 author: PTS
-related: codex-config-toml-security-settings,ai-coding-agent-permissions-audit,stop-ai-agent-reading-env-secrets,what-can-your-coding-agent-read
+related: claude-code-hooks-cloned-repo-security,codex-config-toml-security-settings,ai-coding-agent-permissions-audit,stop-ai-agent-reading-env-secrets
 description: What Claude Code's bypass mode and Codex's yolo flag actually turn off, what still protects you, and a safer way to get fewer prompts.
 ---
 

@@ -4,6 +4,7 @@
 
 ## Guides
 
+- [Before you open a cloned repo in Claude Code: hooks, .mcp.json and project settings to check](https://agents.paxtechnologyservices.com/articles/claude-code-hooks-cloned-repo-security.html): Which files in a repo you did not write can run commands in Claude Code, what the trust dialog holds back, and a 5-minute check before you start a session.
 - [A 10-minute AI coding agent permissions audit](https://agents.paxtechnologyservices.com/articles/ai-coding-agent-permissions-audit.html): A short audit of Claude Code permissions, Codex sandbox settings and Cursor ignore files, with official docs to check against.
 - [Codex config.toml security settings explained: sandbox_mode, approval_policy and network access](https://agents.paxtechnologyservices.com/articles/codex-config-toml-security-settings.html): A plain-English guide to the Codex settings that control what the agent can touch, when it asks, and whether it can reach the network.
 - [Is --dangerously-skip-permissions safe? Running Claude Code and Codex without prompts](https://agents.paxtechnologyservices.com/articles/dangerously-skip-permissions-safe.html): What Claude Code's bypass mode and Codex's yolo flag actually turn off, what still protects you, and a safer way to get fewer prompts.

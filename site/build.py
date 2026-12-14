@@ -989,7 +989,7 @@ def article_page(post: dict, posts: list[dict]) -> str:
   <div class="wrap-narrow article-hero">
     <p class="crumb"><a href="{u('/')}">PTS security notes</a> / <a href="{u('guides')}/">Guides</a></p>
     <h1>{html.escape(post['title'])}</h1>
-    <p class="meta">By {html.escape(post['author'])} · Published {html.escape(post['date'])} · Updated {html.escape(post['updated'])} · Docs checked {CHECKED}</p>
+    <p class="meta">By {html.escape(post['author'])} · Published {html.escape(post['date'])} · Updated {html.escape(post['updated'])} · Docs checked {html.escape(post.get('checked', CHECKED))}</p>
     {toc_html}
   </div>
   </section>
