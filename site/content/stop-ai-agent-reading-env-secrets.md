@@ -2,7 +2,7 @@
 title: How to stop your AI coding agent reading .env and secrets
 slug: stop-ai-agent-reading-env-secrets
 date: 2026-12-03
-updated: 2026-12-05
+updated: 2026-12-16
 author: PTS
 related: what-can-your-coding-agent-read,ai-coding-agent-permissions-audit,dangerously-skip-permissions-safe,mcp-server-security-checklist
 description: Deny lists, ignore files and sandboxes for Claude Code, Codex and Cursor, including what each control does not block.
@@ -136,3 +136,5 @@ Skip-all-prompts modes, including bypass-permissions or a full-access sandbox wi
 ## Want the checklist and starter files?
 
 The free [Agent Blast Radius Checklist](https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&utm_medium=article&utm_campaign=blast-radius-1) is a 9-page worksheet plus these starter files. It lives on Gumroad. This site does not collect email.
+
+If your team also pastes logs or tickets into a chat tool, the [AI Prompt Pack for IT and Security Tasks](https://paxtechservices.gumroad.com/l/ai-prompt-pack-it-security?utm_source=site&utm_medium=article&utm_campaign=prompt-pack) ($19) has a 12-question Safe to Paste? check that flags secrets before they go in, plus 40 prompts for jobs like log triage, phishing analysis and access reviews.
