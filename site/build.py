@@ -224,6 +224,11 @@ def dgd(medium: str) -> str:
     return f"{DGD}?utm_source=site&utm_medium={medium}&utm_campaign=blast-radius-1"
 
 
+def ship_it_safe(medium: str, team: bool = False) -> str:
+    slug = "ship-it-safe-team" if team else "ship-it-safe"
+    return f"{STORE}/l/{slug}?utm_source=site&utm_medium={medium}&utm_campaign=ship-it-safe"
+
+
 def store(medium: str) -> str:
     return f"{STORE}?utm_source=site&utm_medium={medium}&utm_campaign=blast-radius-1"
 
@@ -663,10 +668,36 @@ FAQS = [
     ("Is this affiliated with Anthropic, OpenAI or Cursor?",
      "No. PTS publishes independent security notes. We link official docs so you can check setting names yourself."),
     ("What is Ship It Safe?",
-     "A course from PTS that launches December 15. The free checklist is the first step, and the place to start if you want to hear when the course is live."),
+     "A course from PTS on securing AI coding agents, now live on Gumroad: [Solo edition](https://paxtechservices.gumroad.com/l/ship-it-safe?utm_source=site&utm_medium=faq&utm_campaign=ship-it-safe) and [Team edition](https://paxtechservices.gumroad.com/l/ship-it-safe-team?utm_source=site&utm_medium=faq&utm_campaign=ship-it-safe). The free checklist is Module 1 of the course."),
     ("Will the starter files work on my machine?",
      "They are small templates and a bash inventory script. Read them first, then test on a non-production project. Check the vendor docs for your tool version."),
 ]
+
+
+_FAQ_LINK = re.compile(
+    r"\[(?P<label>[^\]\n]+)\]\((?P<href>https://paxtechservices\.gumroad\.com/l/[A-Za-z0-9\-?=&;_.]+)\)"
+    r"|(?P<url>https://paxtechservices\.gumroad\.com/l/[A-Za-z0-9\-]+(?:\?[^\s]*[^\s.,)])?)"
+)
+
+
+def faq_answer_text(answer: str) -> str:
+    """FAQ answer as plain text for structured data: [label](url) becomes 'label (url)'."""
+    return _FAQ_LINK.sub(lambda m: f"{m.group('label')} ({m.group('href')})" if m.group("href") else m.group("url"), answer)
+
+
+def faq_answer_html(answer: str) -> str:
+    """Escape a FAQ answer, then turn [label](url) links and plain Gumroad product URLs into links."""
+    out, pos = [], 0
+    for m in _FAQ_LINK.finditer(answer):
+        out.append(html.escape(answer[pos:m.start()]))
+        if m.group("href"):
+            out.append(f'<a href="{html.escape(m.group("href"), True)}">{html.escape(m.group("label"))}</a>')
+        else:
+            url = html.escape(m.group("url"), True)
+            out.append(f'<a href="{url}">{url}</a>')
+        pos = m.end()
+    out.append(html.escape(answer[pos:]))
+    return "".join(out)
 
 
 def home(posts: list[dict]) -> str:
@@ -680,14 +711,14 @@ def home(posts: list[dict]) -> str:
             </a>"""
         )
     faqs = "".join(
-        f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>"
+        f"<details><summary>{html.escape(q)}</summary><p>{faq_answer_html(a)}</p></details>"
         for q, a in FAQS
     )
     faq_ld = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
-            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": faq_answer_text(a)}}
             for q, a in FAQS
         ],
     }
@@ -858,9 +889,9 @@ def home(posts: list[dict]) -> str:
       <p>These notes come from that same practice: plain language, official docs, and no invented stats or testimonials. On X the handle is <a href="{X_URL}">@paxtechservices</a>. The store is on <a href="{html.escape(store('about'), True)}">Gumroad</a>.</p>
     </div>
     <div class="panel reveal">
-      <h3>Coming December 15: Ship It Safe</h3>
+      <h3>Ship It Safe, a course from PTS</h3>
       {picture_eager('ship-it-safe-cover', 'Cover for Ship It Safe, a course from PTS on security for AI coding agents.')}
-      <p>The full course launches December 15. Get the free checklist now. That is the best way to hear when it is live. No waitlist form on this site.</p>
+      <p>The full course is live on Gumroad in two editions: <a href="{html.escape(ship_it_safe('course-teaser'), True)}">Solo</a> and <a href="{html.escape(ship_it_safe('course-teaser', team=True), True)}">Team</a>. Start with the free checklist, which is Module 1.</p>
       <p><a class="btn" href="{html.escape(checklist('course-teaser'), True)}">Get the free checklist</a></p>
     </div>
   </div>

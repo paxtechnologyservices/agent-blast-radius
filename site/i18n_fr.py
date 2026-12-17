@@ -166,7 +166,7 @@ FAQS = [
     ("PTS est-elle affiliée à Anthropic, à OpenAI ou à Cursor ?",
      "Non. PTS publie des notes de sécurité indépendantes. Nous faisons des liens vers la documentation officielle pour que vous puissiez vérifier vous-même les noms des paramètres."),
     ("Qu’est-ce que Ship It Safe ?",
-     "Un cours de PTS qui sort le 15 décembre, en anglais. La liste de contrôle gratuite est la première étape et le meilleur endroit pour commencer si vous voulez savoir quand il sera disponible."),
+     "Un cours de PTS sur la sécurité des agents de programmation IA, maintenant disponible sur Gumroad (en anglais) : [édition Solo](https://paxtechservices.gumroad.com/l/ship-it-safe?utm_source=site&utm_medium=faq&utm_campaign=ship-it-safe) et [édition Team](https://paxtechservices.gumroad.com/l/ship-it-safe-team?utm_source=site&utm_medium=faq&utm_campaign=ship-it-safe). La liste de contrôle gratuite est le module 1 du cours."),
     ("Les fichiers de départ fonctionneront-ils sur ma machine ?",
      "Ce sont de petits modèles et un script d’inventaire en bash. Lisez-les d’abord et essayez-les sur un projet qui n’est pas en production. Consultez la documentation de chaque outil pour votre version."),
 ]

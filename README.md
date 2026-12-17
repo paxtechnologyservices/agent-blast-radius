@@ -112,4 +112,4 @@ Longer guides on these topics are on Gumroad. Overview: [agents.paxtechnologyser
 - [Decentralized AI Marketplaces](https://paxtechservices.gumroad.com/l/decentralized-ai-marketplaces?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
 - [Agent Security When Agents Hold Keys](https://paxtechservices.gumroad.com/l/agent-security-keys-signing?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
 - [All 10 guides (bundle)](https://paxtechservices.gumroad.com/l/ai-blockchain-guides-bundle?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
-- Full course, Ship It Safe, launches Dec 15 (affiliation: made by PTS).
+- Full course: [Ship It Safe, Solo](https://paxtechservices.gumroad.com/l/ship-it-safe?utm_source=github&utm_medium=readme&utm_campaign=ship-it-safe) and [Team](https://paxtechservices.gumroad.com/l/ship-it-safe-team?utm_source=github&utm_medium=readme&utm_campaign=ship-it-safe) (affiliation: made by PTS).

@@ -403,13 +403,13 @@ def home_page(B, L, posts) -> str:
             f'<a class="card reveal" href="{B.u(guide_path(L, en))}"><h3>{e(g["title"])}</h3>'
             f'<p>{e(g["description"])}</p><span class="more">{e(U["read_guide"])}</span></a>'
         )
-    faqs = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in L.FAQS)
+    faqs = "".join(f"<details><summary>{e(q)}</summary><p>{B.faq_answer_html(a)}</p></details>" for q, a in L.FAQS)
     faq_ld = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
         "inLanguage": L.HREFLANG,
         "mainEntity": [
-            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in L.FAQS
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": B.faq_answer_text(a)}} for q, a in L.FAQS
         ],
     }
     site_ld = {
