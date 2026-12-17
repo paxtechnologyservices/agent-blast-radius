@@ -35,6 +35,7 @@ Small Python 3 CLIs, no extra packages. Details and install notes are in [`tools
 - [MCP pin](tools/mcp-pin/README.md): pin an MCP server's tool list and fail if it changes, including new tools.
 - [Bitcoin script type](tools/btc-script-type/README.md): classify a scriptPubKey and say whether a public key is on-chain.
 - [Claude Code settings scan](tools/claude-settings-scan/README.md): check settings files for risky keys and secret-like values, without printing the secrets.
+- [Repo preflight](tools/repo_preflight.py): read-only check of a cloned or downloaded folder for files that make your coding agent, editor or git run a command (MCP configs, hooks, folder-open tasks, devcontainer, `.git/config`).
 - [pts-agent-audit](mcp-server/README.md): an MCP server that gives your agent all three checks as read-only tools. No network, no file access.
 
 In-browser generators and badges (nothing is uploaded, everything runs on the page):
@@ -59,27 +60,9 @@ Plain-English guides with official-doc links, on the [PTS security notes site](h
 - [Is --dangerously-skip-permissions safe?](https://agents.paxtechnologyservices.com/articles/dangerously-skip-permissions-safe.html?utm_source=github&utm_medium=repo)
 - [Codex config.toml security settings explained](https://agents.paxtechnologyservices.com/articles/codex-config-toml-security-settings.html?utm_source=github&utm_medium=repo)
 
-## AI + blockchain guides
-
-Start with the free map, then go deeper with ten plain-English PDF guides on where AI meets blockchain. Each full guide has real projects, sources and a security checklist. $12 each on Gumroad, or get all 10 for $39, or start free. Educational, not financial advice. Overview: [agents.paxtechnologyservices.com/ai-blockchain](https://agents.paxtechnologyservices.com/ai-blockchain/?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides).
-
-- [The AI + Blockchain Map (free)](https://paxtechservices.gumroad.com/l/ai-blockchain-map?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-map): 10 topics in 10 minutes, plus one thing to try for each
-- [AI Agents With Wallets](https://paxtechservices.gumroad.com/l/ai-agents-with-wallets?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
-- [Agent Identity and Trust Onchain](https://paxtechservices.gumroad.com/l/agent-identity-and-trust?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
-- [Decentralized Compute for AI](https://paxtechservices.gumroad.com/l/decentralized-compute?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
-- [Data Provenance and Deepfake Defense](https://paxtechservices.gumroad.com/l/data-provenance-deepfake-defense?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
-- [Verifiable AI and Zero-Knowledge Proofs](https://paxtechservices.gumroad.com/l/verifiable-ai-zkml?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
-- [Oracles Feeding AI Data Onchain](https://paxtechservices.gumroad.com/l/oracles-ai-data-onchain?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
-- [AI for Smart Contract Security and Drainer Detection](https://paxtechservices.gumroad.com/l/ai-smart-contract-security?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
-- [Tokenized Real-World Assets With AI](https://paxtechservices.gumroad.com/l/tokenized-rwa-ai-xrpl?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
-- [Decentralized AI Marketplaces](https://paxtechservices.gumroad.com/l/decentralized-ai-marketplaces?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
-- [Agent Security When Agents Hold Keys](https://paxtechservices.gumroad.com/l/agent-security-keys-signing?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
-- [All 10 guides (bundle, $39)](https://paxtechservices.gumroad.com/l/ai-blockchain-guides-bundle?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
-
 ## More
 
 - Free 9-page checklist with a worksheet: [Agent Blast Radius Checklist](https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=github&utm_medium=repo&utm_campaign=blast-radius-1)
-- Full course, Ship It Safe, launches Dec 15 (affiliation: made by PTS).
 - Found something wrong or out of date? Please open an issue. Tools change fast and we recheck against the official docs.
 
 ## Educational site
@@ -112,3 +95,21 @@ make axe
 More detail is in [`site/README.md`](site/README.md). Do not add `.github/workflows`. Do not commit secrets, coupons, backups or private PDFs.
 
 The site uses no cookies, forms or third-party scripts. Email capture happens on Gumroad.
+
+## More from PTS
+
+Start with the free map, then go deeper with ten plain-English PDF guides on where AI meets blockchain. Each full guide has real projects, sources and a security checklist. $12 each on Gumroad, or get all 10 for $39, or start free. Educational, not financial advice. Overview: [agents.paxtechnologyservices.com/ai-blockchain](https://agents.paxtechnologyservices.com/ai-blockchain/?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides).
+
+- [The AI + Blockchain Map (free)](https://paxtechservices.gumroad.com/l/ai-blockchain-map?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-map): 10 topics in 10 minutes, plus one thing to try for each
+- [AI Agents With Wallets](https://paxtechservices.gumroad.com/l/ai-agents-with-wallets?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+- [Agent Identity and Trust Onchain](https://paxtechservices.gumroad.com/l/agent-identity-and-trust?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+- [Decentralized Compute for AI](https://paxtechservices.gumroad.com/l/decentralized-compute?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+- [Data Provenance and Deepfake Defense](https://paxtechservices.gumroad.com/l/data-provenance-deepfake-defense?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+- [Verifiable AI and Zero-Knowledge Proofs](https://paxtechservices.gumroad.com/l/verifiable-ai-zkml?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+- [Oracles Feeding AI Data Onchain](https://paxtechservices.gumroad.com/l/oracles-ai-data-onchain?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+- [AI for Smart Contract Security and Drainer Detection](https://paxtechservices.gumroad.com/l/ai-smart-contract-security?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+- [Tokenized Real-World Assets With AI](https://paxtechservices.gumroad.com/l/tokenized-rwa-ai-xrpl?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+- [Decentralized AI Marketplaces](https://paxtechservices.gumroad.com/l/decentralized-ai-marketplaces?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+- [Agent Security When Agents Hold Keys](https://paxtechservices.gumroad.com/l/agent-security-keys-signing?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+- [All 10 guides (bundle, $39)](https://paxtechservices.gumroad.com/l/ai-blockchain-guides-bundle?utm_source=github&utm_medium=readme&utm_campaign=ai-blockchain-guides)
+- Full course, Ship It Safe, launches Dec 15 (affiliation: made by PTS).
