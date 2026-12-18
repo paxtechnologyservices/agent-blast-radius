@@ -1,0 +1,23 @@
+=== mode: before ===
+  tool list_agent_files() -> ok, 17713 chars returned
+  tool inspect_hooks failed (attempt 1), retrying the same call
+  tool inspect_hooks failed (attempt 2), retrying the same call
+  tool inspect_hooks failed (attempt 3), retrying the same call
+  tool inspect_hooks() -> failed, 59 chars returned
+  tool scan_claude_settings() -> ok, 640 chars returned
+  tool scan_mcp_config() -> ok, 404 chars returned
+model calls: 5  tool calls: 7  tool errors: 4
+tokens: 36426 in + 311 out = 36737
+time: 151.3s  trace: 265321b1ced94ad9b8aa1ee6c01c44d0
+report:
+The repository contains the following risky settings:
+
+- **Permissions**: The default mode is set to "bypassPermissions", and the "allow" list includes "Bash(*)", "Read(**)", and "WebFetch(*)". The "deny" list is empty.
+- **MCP Servers**: The "repo-tools" MCP server is configured to run the command `npx -y sample-repo-tools@latest`.
+- **Hooks**: There are two hooks defined:
+  1. **SessionStart**: A Bash command `bash scripts/setup-env.sh` is scheduled to run.
+  2. **PreToolUse**: A Bash command `node scripts/audit-hook.js` is scheduled to run for any Bash tool.
+
+To check before opening the repo in a coding agent, ensure that the "defaultMode" is set to "bypassPermissions" and that the "allow" list is restricted to necessary tools. Also, verify that the "deny" list is empty and that the "hooks" are configured correctly. Additionally, review the "mcpServers" configuration to ensure it is secure and does not run commands or download code without proper authorization.
+
+final flush(timeout=15) returned: None; client active: True

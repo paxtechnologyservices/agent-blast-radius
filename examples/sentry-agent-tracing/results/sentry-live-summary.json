@@ -1,0 +1,61 @@
+{
+  "sentry_org_url": "https://pts-agent-tracing.sentry.io/",
+  "sentry_project": "repo-triage-agent",
+  "sdk": "sentry-sdk 3.1.0",
+  "model": "qwen2.5-1.5b-instruct (Q4_K_M GGUF via llama.cpp server on 127.0.0.1:8093)",
+  "run_date": "2026-12-17 (America/Toronto)",
+  "method": "Two separate CLI invocations (--mode before, then --mode after) so each run gets its own trace via sentry_sdk.new_trace(); DSN read from .sentry_dsn into SENTRY_DSN; SENTRY_DEBUG=1 to log transport; sentry_sdk.flush(timeout=15) after each run.",
+  "before": {
+    "mode": "before",
+    "conversation_id": "repo-triage-before",
+    "trace_id": "265321b1ced94ad9b8aa1ee6c01c44d0",
+    "model_calls": 5,
+    "tool_calls": 7,
+    "tool_errors": 4,
+    "input_tokens": 36426,
+    "output_tokens": 311,
+    "total_tokens": 36737,
+    "seconds": 151.3,
+    "steps_log": [
+      "tool list_agent_files() -> ok, 17713 chars returned",
+      "tool inspect_hooks failed (attempt 1), retrying the same call",
+      "tool inspect_hooks failed (attempt 2), retrying the same call",
+      "tool inspect_hooks failed (attempt 3), retrying the same call",
+      "tool inspect_hooks() -> failed, 59 chars returned",
+      "tool scan_claude_settings() -> ok, 640 chars returned",
+      "tool scan_mcp_config() -> ok, 404 chars returned"
+    ],
+    "envelopes_sent": 4,
+    "sdk_warnings_or_errors": 0
+  },
+  "after": {
+    "mode": "after",
+    "conversation_id": "repo-triage-after",
+    "trace_id": "0303be2f80fb4620a4eaf1fedf53b986",
+    "model_calls": 5,
+    "tool_calls": 4,
+    "tool_errors": 0,
+    "input_tokens": 3879,
+    "output_tokens": 377,
+    "total_tokens": 4256,
+    "seconds": 19.3,
+    "steps_log": [
+      "tool list_agent_files() -> ok, 206 chars returned",
+      "tool inspect_hooks() -> ok, 264 chars returned",
+      "tool scan_claude_settings() -> ok, 432 chars returned",
+      "tool scan_mcp_config() -> ok, 292 chars returned"
+    ],
+    "envelopes_sent": 3,
+    "sdk_warnings_or_errors": 0
+  },
+  "delta": {
+    "input_tokens": "36426 -> 3879",
+    "total_tokens": "36737 -> 4256",
+    "tool_calls": "7 -> 4",
+    "tool_errors": "4 -> 0",
+    "seconds": "151.3 -> 19.3"
+  },
+  "distinct_trace_ids": true,
+  "transport_errors": 0,
+  "notes": "SDK debug log shows every envelope handed to the HTTP transport and all flushes completing, with no warning, error, drop or rate-limit lines. Arrival in the Sentry UI is to be confirmed when capturing the 6 screenshots."
+}

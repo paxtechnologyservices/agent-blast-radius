@@ -1686,6 +1686,21 @@ def write_meta(posts: list[dict]) -> None:
     (OUT / "site.webmanifest").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
 
+def copy_sentry_challenge_assets() -> None:
+    """Copy the Sentry Agent Tracing Challenge images to assets/sentry-challenge/ under stable names.
+
+    Source files live in assets/sentry-challenge/ at the repo root.
+    """
+    src = ROOT.parent / "assets" / "sentry-challenge"
+    if not src.is_dir():
+        return
+    dest = ASSETS / "sentry-challenge"
+    dest.mkdir(parents=True, exist_ok=True)
+    for f in sorted(src.iterdir()):
+        if f.is_file() and f.suffix.lower() in {".png", ".gif", ".webp", ".jpg"}:
+            shutil.copy2(f, dest / f.name)
+
+
 def main() -> None:
     write_static()
     posts = load_posts()
@@ -1709,6 +1724,7 @@ def main() -> None:
     research_pages.build(sys.modules[__name__])
     mcp_pages.build(sys.modules[__name__], posts)
     n8n_pages.build(sys.modules[__name__])
+    copy_sentry_challenge_assets()
     (OUT / "404.html").write_text(not_found(), encoding="utf-8")
     write_meta(posts)
     print("built", len(posts), "articles ->", OUT, "BASE=", BASE, "PREFIX=", PREFIX)
