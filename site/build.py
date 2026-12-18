@@ -558,14 +558,14 @@ def sticky(medium: str, blurb: str, offer=None) -> str:
 </aside>"""
 
 
-def page(title, desc, path, body, jsonld, *, cta_medium="nav", noindex=False, sticky_medium="sticky", sticky_blurb="Free 9-page checklist and starter files.", current="", offer=None, extra_js=(), lang="en", alternates=None, chrome=None, og_type=None):
+def page(title, desc, path, body, jsonld, *, cta_medium="nav", noindex=False, sticky_medium="sticky", sticky_blurb="Free 9-page checklist and starter files.", current="", offer=None, extra_js=(), lang="en", alternates=None, chrome=None, og_type=None, og_image=None, og_size=(1200, 630)):
     canon = absurl(path if path != "/" else "/")
     B = sys.modules[__name__]
     if alternates is None and lang == "en":
         alternates = i18n_pages.alternates_for(B, path)
     hreflang_tags = i18n_pages.hreflang_tags(alternates)
     locale_meta = i18n_pages.locale_meta(lang)
-    og = absurl("/assets/" + bag.names["og.png"])
+    og = absurl(og_image) if og_image else absurl("/assets/" + bag.names["og.png"])
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     canon_tag = "" if noindex else f'<link rel="canonical" href="{html.escape(canon, True)}">'
     blocks = []
@@ -611,8 +611,8 @@ def page(title, desc, path, body, jsonld, *, cta_medium="nav", noindex=False, st
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{html.escape(canon, True)}">
 <meta property="og:image" content="{html.escape(og, True)}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="{og_size[0]}">
+<meta property="og:image:height" content="{og_size[1]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@paxtechservices">
 <meta name="twitter:title" content="{html.escape(title)}">
@@ -993,6 +993,8 @@ def article_page(post: dict, posts: list[dict]) -> str:
         f'<a class="card reveal" href="{u("articles", p["slug"] + ".html")}"><h3>{html.escape(p["title"])}</h3><p>{html.escape(p["description"])}</p><span class="more">Read the guide</span></a>'
         for p in others
     )
+    post_image = post.get("image")
+    article_img_url = absurl(post_image) if post_image else absurl("/assets/" + bag.names["og.png"])
     article_ld = {
         "@context": "https://schema.org",
         "@type": "Article",
@@ -1001,11 +1003,25 @@ def article_page(post: dict, posts: list[dict]) -> str:
         "datePublished": post["date"],
         "dateModified": post["updated"],
         "mainEntityOfPage": absurl(post["path"]),
-        "image": absurl("/assets/" + bag.names["og.png"]),
+        "image": article_img_url,
         "author": {"@type": "Organization", "name": "PTS", "@id": absurl("/#org")},
         "publisher": org_ld(),
         "inLanguage": "en",
     }
+    faq_entities = []
+    if "## Frequently asked questions" in post["body"]:
+        faq_sec = post["body"].split("## Frequently asked questions", 1)[1]
+        faq_sec = re.split(r"^## ", faq_sec, maxsplit=1, flags=re.M)[0]
+        for qblock in re.split(r"^### ", faq_sec, flags=re.M)[1:]:
+            qlines = [ln.strip() for ln in qblock.strip().splitlines() if ln.strip()]
+            if len(qlines) >= 2:
+                qtext = qlines[0]
+                atext = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", " ".join(qlines[1:])).replace("`", "")
+                faq_entities.append({
+                    "@type": "Question",
+                    "name": qtext,
+                    "acceptedAnswer": {"@type": "Answer", "text": atext},
+                })
     crumbs = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
@@ -1038,16 +1054,21 @@ def article_page(post: dict, posts: list[dict]) -> str:
     <div class="related">{rel}</div>
   </div>
 </main>"""
+    schemas = [article_ld, crumbs]
+    if faq_entities:
+        schemas.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_entities})
     return page(
         f"{post['title']} | PTS",
         post["description"],
         post["path"],
         body,
-        [article_ld, crumbs],
+        schemas,
         cta_medium="article-nav",
         sticky_medium="article-sticky",
         sticky_blurb="Take the inventory with the free checklist.",
         current="guides",
+        og_image=post_image,
+        og_size=(1280, 720) if post_image else (1200, 630),
     )
 
 
@@ -1686,6 +1707,22 @@ def write_meta(posts: list[dict]) -> None:
     (OUT / "site.webmanifest").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
 
+def copy_cover_assets(posts: list[dict]) -> None:
+    """Copy article cover images referenced in frontmatter from assets/devto/ to docs/assets/covers/."""
+    src = ROOT.parent / "assets" / "devto"
+    if not src.is_dir():
+        return
+    dest = ASSETS / "covers"
+    for p in posts:
+        img = p.get("image", "")
+        if img.startswith("/assets/covers/"):
+            fname = img.split("/")[-1]
+            f = src / fname
+            if f.is_file():
+                dest.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, dest / fname)
+
+
 def copy_sentry_challenge_assets() -> None:
     """Copy the Sentry Agent Tracing Challenge images to assets/sentry-challenge/ under stable names.
 
@@ -1725,6 +1762,7 @@ def main() -> None:
     mcp_pages.build(sys.modules[__name__], posts)
     n8n_pages.build(sys.modules[__name__])
     copy_sentry_challenge_assets()
+    copy_cover_assets(posts)
     (OUT / "404.html").write_text(not_found(), encoding="utf-8")
     write_meta(posts)
     print("built", len(posts), "articles ->", OUT, "BASE=", BASE, "PREFIX=", PREFIX)

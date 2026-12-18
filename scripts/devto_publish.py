@@ -32,6 +32,7 @@ TAGS_BY_SLUG = {
     "mcp-server-security-checklist": ["security", "mcp", "ai", "devops"],
     "codex-config-toml-security-settings": ["security", "openai", "ai", "devops"],
     "ai-coding-agent-permissions-audit": ["security", "ai", "claude", "devops"],
+    "audit-cursorrules-claude-md-agents-md-prompt-injection": ["security", "ai", "cursor", "devops"],
 }
 # Guide 5: keep the flag readable in the title without an em dash.
 TITLE_OVERRIDE = {
@@ -142,7 +143,7 @@ def article_payload(post: dict) -> dict:
             "canonical_url": f"{BASE}/articles/{slug}.html",
             "description": post.get("description", ""),
             "tags": TAGS_BY_SLUG.get(slug, DEFAULT_TAGS),
-            "main_image": COVER,
+            "main_image": (f"{BASE}{post['image']}" if post.get("image", "").startswith("/") else post.get("image") or COVER),
         }
     }
 
