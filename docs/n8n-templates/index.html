@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free n8n security workflows from PTS</title>
+<meta name="description" content="Three free n8n workflow templates: audit AI agent config files in a GitHub repo, watch EVM and XRPL wallets for address poisoning, and triage CVEs against your stack.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/n8n-templates/">
+
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-ns7Kp9poQ3qop/sKcOvyYhrijjSUWSo3Bi73rsu2uGc=' 'sha256-DLb/NZ2/BQyewckE1WKTbl6l6PHM40sIj0Qtv18rq6E='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Free n8n security workflows from PTS">
+<meta property="og:description" content="Three free n8n workflow templates: audit AI agent config files in a GitHub repo, watch EVM and XRPL wallets for address poisoning, and triage CVEs against your stack.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/n8n-templates/">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Free n8n security workflows from PTS">
+<meta name="twitter:description" content="Three free n8n workflow templates: audit AI agent config files in a GitHub repo, watch EVM and XRPL wallets for address poisoning, and triage CVEs against your stack.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.75b9da68e9.css" integrity="sha384-rQlbJOCIeXCqbO44m5kkqKnp4oAZ3B1mke2Fe6QT8OAkPvXDJo9tmnRsOT49tTOC" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Free n8n security workflows from PTS","url":"https://agents.paxtechnologyservices.com/n8n-templates/","isPartOf":{"@id":"https://agents.paxtechnologyservices.com/#website"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/"},{"@type":"ListItem","position":2,"name":"n8n templates","item":"https://agents.paxtechnologyservices.com/n8n-templates/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/" aria-label="PTS security notes home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Primary">
+    <a href="/guides/">Guides</a>
+    <a href="/tools/">Tools</a>
+    <a href="/questions/">Questions</a>
+    <a href="/mcp-servers/">MCP servers</a>
+    <a href="/ai-blockchain/">AI + blockchain</a>
+    <a href="/#check">Self-check</a>
+    <a href="/#about">About</a>
+    <span class="lang-switch" role="group" aria-label="Language"><a href="/" lang="en" aria-current="true"><span aria-hidden="true">EN</span><span class="sr-only">English</span></a><a href="/es" lang="es"><span aria-hidden="true">ES</span><span class="sr-only">Español</span></a><a href="/pt" lang="pt"><span aria-hidden="true">PT</span><span class="sr-only">Português</span></a><a href="/fr" lang="fr"><span aria-hidden="true">FR</span><span class="sr-only">Français</span></a></span><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=n8n-nav&amp;utm_campaign=blast-radius-1">Get the free checklist</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="page-hero has-watermark" aria-label="Free n8n security workflows">
+  <div class="brand-watermark brand-watermark-right brand-watermark-page" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap article-hero guides-hero">
+    <p class="crumb"><a href="/">PTS security notes</a> / n8n templates</p>
+    <h1>Free n8n workflows for security checks that repeat</h1>
+    <p class="lede">Import a JSON file, fill in one config node, and get a Slack or Discord alert when something needs a look. Built with n8n's standard nodes, no community nodes, no API keys needed for public data.</p>
+    <p class="fine">Disclosure: this page contains an affiliate link to n8n Cloud. If you sign up through it, PTS may earn a commission at no extra cost to you. The templates also work on self-hosted n8n.</p>
+    <p><a class="btn btn-ghost" href="https://n8n.partnerlinks.io/0nhrm3ujg31k" rel="sponsored noopener">Try n8n Cloud (affiliate link)</a> <a class="btn btn-ghost" href="#templates">See the templates</a></p>
+  </div>
+  </section>
+  <section class="block block-tight" id="templates"><div class="wrap">
+    <h2 class="sr-only">Templates</h2>
+    <div class="cards"><div class="card reveal">
+        <p class="kicker">AI coding agent security</p>
+        <h3>1. Repo agent config audit</h3>
+        <p>See which AI agent and editor config files a GitHub repo carries, and which ones can run commands or loosen limits: MCP server files, Claude Code settings, hooks, VS Code tasks that run on folder open, devcontainer commands and npm install scripts.</p>
+        <ul><li>Runs daily, manually, or from a webhook</li><li>Ranks findings high to info, and skips findings already reported</li><li>Secret values are never copied into the alert</li></ul>
+        <p><a class="btn" href="/templates/n8n/repo-agent-config-audit.json" download="repo-agent-config-audit.json">Download JSON</a></p>
+      </div><div class="card reveal">
+        <p class="kicker">Web3 and wallet security</p>
+        <h3>2. Wallet poisoning watch (EVM and XRPL)</h3>
+        <p>Watch public wallet addresses for zero-value and dust transfers, look-alike counterparties, and XRPL account setting changes. Read-only public endpoints, no keys, and every alert shows the full address.</p>
+        <ul><li>Runs every 30 minutes</li><li>First run records a baseline, later runs alert only on new activity</li><li>Works on Ethereum, Base and other EVM chains, plus the XRP Ledger</li></ul>
+        <p><a class="btn" href="/templates/n8n/xrpl-evm-wallet-poisoning-watch.json" download="xrpl-evm-wallet-poisoning-watch.json">Download JSON</a></p>
+      </div><div class="card reveal">
+        <p class="kicker">IT and security ops</p>
+        <h3>3. CVE advisory triage</h3>
+        <p>Check GitHub Security Advisories and the CISA Known Exploited Vulnerabilities catalog against your list of packages and products. New hits arrive in one message with affected versions, fix versions and a triage checklist.</p>
+        <ul><li>Runs daily</li><li>KEV items are always included</li><li>Each advisory is reported once</li></ul>
+        <p><a class="btn" href="/templates/n8n/github-cve-advisory-triage.json" download="github-cve-advisory-triage.json">Download JSON</a></p>
+      </div></div>
+  </div></section>
+  <section class="block"><div class="wrap-narrow"><article class="prose">
+    <h2>How to import</h2>
+    <ol>
+      <li>Download a JSON file.</li>
+      <li>In n8n, create a new workflow and choose <strong>Import JSON</strong> from the top right menu, or paste the JSON onto the canvas.</li>
+      <li>Open the config node, fill in your values, and replace the alert webhook placeholder.</li>
+      <li>Run it with the manual trigger, check the alert, then activate the workflow.</li>
+    </ol>
+    <p>Setup notes are on the canvas as sticky notes.</p>
+    <h2>Good to know</h2>
+    <ul>
+      <li>These are heads-ups, not full security reviews. Nothing found does not mean safe.</li>
+      <li>Public APIs and RPC endpoints have rate and range limits. The notes in each workflow explain them.</li>
+      <li>Tested by importing and running on n8n 2.50.15.</li>
+    </ul>
+    <h2>Related from PTS</h2>
+    <ul>
+      <li><a href="https://paxtechservices.gumroad.com/l/ship-it-safe?utm_source=site&amp;utm_medium=n8n-templates&amp;utm_campaign=n8n-security-templates">Ship It Safe</a>: checklists for hardening AI coding agent setups</li>
+      <li><a href="https://paxtechservices.gumroad.com/l/ai-prompt-pack-it-security?utm_source=site&amp;utm_medium=n8n-templates&amp;utm_campaign=n8n-security-templates">AI Prompt Pack for IT and security</a></li>
+      <li><a href="https://paxtechservices.gumroad.com/l/dont-get-drained?utm_source=site&amp;utm_medium=n8n-templates&amp;utm_campaign=n8n-security-templates">Don't Get Drained (free)</a>: common crypto scam patterns, address poisoning included</li>
+      <li><a href="https://github.com/paxtechnologyservices/agent-blast-radius">agent-blast-radius on GitHub</a>: free read-only tools for checking what a coding agent can reach</li>
+    </ul>
+  </article></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/" aria-label="PTS home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">IT consulting and security since 2017</span></p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/tools/">Free tools</a>
+      <a href="/questions/">Questions</a>
+      <a href="/mcp-servers/">MCP servers</a>
+      <a href="/glossary/">Glossary</a>
+      <a href="/research/">Research</a>
+      <a href="/ai-blockchain/">AI + blockchain guides</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=blast-radius-1">Free checklist</a>
+      <a href="/es" lang="es" hreflang="es">Español</a>
+      <a href="/pt" lang="pt-BR" hreflang="pt-BR">Português</a>
+      <a href="/fr" lang="fr" hreflang="fr">Français</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Starter repo</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=blast-radius-1">PTS store</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices on X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Privacy Policy</a>
+      <a href="https://paxtechnologyservices.com/terms">Terms and Conditions</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Free guide shortcut">
+  <div class="wrap">
+    <p>Free 9-page checklist and starter files.</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=n8n-sticky&amp;utm_campaign=blast-radius-1">Get the free checklist</a>
+  </div>
+</aside>
+<script src="/assets/site.caa2c34b35.js" defer integrity="sha384-GKHZjYshHfJeON9/88S12Hmk7h5YV9bM5jibPN0WhiKSn5/UBMmQjKVC0toBtYfk" crossorigin="anonymous"></script>
+
+</body>
+</html>

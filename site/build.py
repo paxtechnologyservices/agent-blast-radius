@@ -24,6 +24,7 @@ import i18n_pages
 import research_pages
 import seo_pages
 import mcp_pages
+import n8n_pages  # noqa: E402
 
 BASE = os.environ.get("BASE_URL", "https://agents.paxtechnologyservices.com").rstrip("/")
 PREFIX = urlparse(BASE).path.rstrip("/") if BASE else ""
@@ -1593,6 +1594,7 @@ def write_meta(posts: list[dict]) -> None:
         + i18n_pages.sitemap_urls(sys.modules[__name__])
         + research_pages.sitemap_urls()
         + mcp_pages.sitemap_urls()
+        + n8n_pages.sitemap_urls()
     )
     parts = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for path, pri, mod in urls:
@@ -1706,6 +1708,7 @@ def main() -> None:
     i18n_pages.build(sys.modules[__name__], posts)
     research_pages.build(sys.modules[__name__])
     mcp_pages.build(sys.modules[__name__], posts)
+    n8n_pages.build(sys.modules[__name__])
     (OUT / "404.html").write_text(not_found(), encoding="utf-8")
     write_meta(posts)
     print("built", len(posts), "articles ->", OUT, "BASE=", BASE, "PREFIX=", PREFIX)
