@@ -2,7 +2,7 @@
 title: A 10-minute AI coding agent permissions audit
 slug: ai-coding-agent-permissions-audit
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-18
 author: PTS
 related: codex-config-toml-security-settings,dangerously-skip-permissions-safe,stop-ai-agent-reading-env-secrets,what-can-your-coding-agent-read
 description: A short audit of Claude Code permissions, Codex sandbox settings and Cursor ignore files, with official docs to check against.
@@ -72,3 +72,5 @@ Rerun this audit when you add an agent, an MCP server or a cloud account, and on
 ## Get the worksheet
 
 PTS publishes a free [Agent Blast Radius Checklist](https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&utm_medium=article&utm_campaign=blast-radius-1) with a 9-page worksheet and the starter files. Download it on Gumroad. This site has no forms and does not collect email.
+
+For the full course that goes beyond the 10-minute audit, including secrets, untrusted repos, MCP servers and reviewing agent code, see Ship It Safe on Gumroad: [Solo edition](https://paxtechservices.gumroad.com/l/ship-it-safe?utm_source=site&utm_medium=article&utm_campaign=ship-it-safe) ($39) and [Team edition](https://paxtechservices.gumroad.com/l/ship-it-safe-team?utm_source=site&utm_medium=article&utm_campaign=ship-it-safe) ($79).

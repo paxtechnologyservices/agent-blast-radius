@@ -2,7 +2,7 @@
 title: Codex config.toml security settings explained: sandbox_mode, approval_policy and network access
 slug: codex-config-toml-security-settings
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-18
 author: PTS
 related: dangerously-skip-permissions-safe,ai-coding-agent-permissions-audit,mcp-server-security-checklist,what-can-your-coding-agent-read
 description: A plain-English guide to the Codex settings that control what the agent can touch, when it asks, and whether it can reach the network.
@@ -117,3 +117,5 @@ Setting names in this article were checked against OpenAI's official Codex docs 
 ## Want the checklist?
 
 PTS wrote a free 9-page checklist with a worksheet and starter files for Claude Code and Codex: [Agent Blast Radius Checklist on Gumroad](https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&utm_medium=article&utm_campaign=blast-radius-6).
+
+For a full walkthrough across Codex, Claude Code, Cursor and MCP servers, including secrets, untrusted repos and pre-merge checks, see Ship It Safe on Gumroad: [Solo edition](https://paxtechservices.gumroad.com/l/ship-it-safe?utm_source=site&utm_medium=article&utm_campaign=ship-it-safe) ($39) and [Team edition](https://paxtechservices.gumroad.com/l/ship-it-safe-team?utm_source=site&utm_medium=article&utm_campaign=ship-it-safe) ($79).
