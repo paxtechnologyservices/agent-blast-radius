@@ -2,9 +2,9 @@
 title: A 10-minute AI coding agent permissions audit
 slug: ai-coding-agent-permissions-audit
 date: 2026-12-03
-updated: 2026-12-18
+updated: 2026-12-19
 author: PTS
-related: codex-config-toml-security-settings,dangerously-skip-permissions-safe,stop-ai-agent-reading-env-secrets,what-can-your-coding-agent-read
+related: audit-cursorrules-claude-md-agents-md-prompt-injection,codex-config-toml-security-settings,stop-ai-agent-reading-env-secrets,what-can-your-coding-agent-read
 description: A short audit of Claude Code permissions, Codex sandbox settings and Cursor ignore files, with official docs to check against.
 ---
 
@@ -67,7 +67,7 @@ If any of those fail open, fix the settings before you go back to a project that
 
 ## 6. Put a reminder on the calendar
 
-Rerun this audit when you add an agent, an MCP server or a cloud account, and once a month otherwise. The blast radius changes when the logged-in accounts change, even if the settings file does not.
+Rerun this audit when you add an agent, an MCP server or a cloud account, and once a month otherwise. The blast radius changes when the logged-in accounts change, even if the settings file does not. When you pull in an unfamiliar repo, pair this with an [audit of .cursorrules, CLAUDE.md and AGENTS.md for hidden prompt injection](/articles/audit-cursorrules-claude-md-agents-md-prompt-injection.html).
 
 ## Get the worksheet
 

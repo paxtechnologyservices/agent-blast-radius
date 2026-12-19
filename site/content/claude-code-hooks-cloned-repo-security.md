@@ -2,10 +2,10 @@
 title: Before you open a cloned repo in Claude Code: hooks, .mcp.json and project settings to check
 slug: claude-code-hooks-cloned-repo-security
 date: 2026-12-14
-updated: 2026-12-18
+updated: 2026-12-19
 checked: December 14, 2026
 author: PTS
-related: mcp-server-security-checklist,stop-ai-agent-reading-env-secrets,ai-coding-agent-permissions-audit,dangerously-skip-permissions-safe
+related: audit-cursorrules-claude-md-agents-md-prompt-injection,mcp-server-security-checklist,stop-ai-agent-reading-env-secrets,ai-coding-agent-permissions-audit
 description: Which files in a repo you did not write can run commands in Claude Code, what the trust dialog holds back, and a 5-minute check before you start a session.
 ---
 You clone a repo to try it, `cd` in and type `claude`. Before you click through the trust prompt, it helps to know which files in that repo can run commands on your machine. Some of them run with your full user permissions, not inside a sandbox.
@@ -89,7 +89,7 @@ For real isolation, the [security docs](https://code.claude.com/docs/en/security
 
 ## Where this fits
 
-This check covers what a repo can run. For what the agent can reach once it is running, start with the [15-minute inventory](/articles/what-can-your-coding-agent-read.html), then the [10-minute permissions audit](/articles/ai-coding-agent-permissions-audit.html). For the servers a repo pulls in, use the [MCP server security checklist](/articles/mcp-server-security-checklist.html). And if you are tempted to skip prompts on a repo like this, read [what --dangerously-skip-permissions turns off](/articles/dangerously-skip-permissions-safe.html) first.
+This check covers what a repo can run. For hidden instructions inside the repo's rule files themselves, run the [audit for .cursorrules, CLAUDE.md and AGENTS.md](/articles/audit-cursorrules-claude-md-agents-md-prompt-injection.html). For what the agent can reach once it is running, start with the [15-minute inventory](/articles/what-can-your-coding-agent-read.html), then the [10-minute permissions audit](/articles/ai-coding-agent-permissions-audit.html). For the servers a repo pulls in, use the [MCP server security checklist](/articles/mcp-server-security-checklist.html). And if you are tempted to skip prompts on a repo like this, read [what --dangerously-skip-permissions turns off](/articles/dangerously-skip-permissions-safe.html) first.
 
 ## Want the checklist and starter files?
 

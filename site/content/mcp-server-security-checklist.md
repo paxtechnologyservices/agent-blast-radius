@@ -2,9 +2,9 @@
 title: An MCP server security checklist for Claude Code, Codex and Cursor
 slug: mcp-server-security-checklist
 date: 2026-12-03
-updated: 2026-12-16
+updated: 2026-12-19
 author: PTS
-related: claude-code-hooks-cloned-repo-security,ai-coding-agent-permissions-audit,codex-config-toml-security-settings,what-can-your-coding-agent-read
+related: audit-cursorrules-claude-md-agents-md-prompt-injection,claude-code-hooks-cloned-repo-security,ai-coding-agent-permissions-audit,what-can-your-coding-agent-read
 description: A practical checklist for MCP servers in Claude Code, Codex and Cursor, drawn from official MCP and vendor docs, including what a local server can actually touch.
 ---
 
@@ -103,7 +103,7 @@ Copy this into your notes, or use the worksheet in the free [Agent Blast Radius 
 9. I have skimmed the tool descriptions, and I will re-check them after a server updates.
 10. I know that ignore files and some sandboxes do not automatically contain MCP servers.
 
-Tool output and pasted text can carry instructions too. Every prompt in the [AI Prompt Pack for IT and Security Tasks](https://paxtechservices.gumroad.com/l/ai-prompt-pack-it-security?utm_source=site&utm_medium=article&utm_campaign=prompt-pack) ($19) that takes outside text wraps it in data markers, which OWASP lists as a mitigation for indirect prompt injection.
+Tool output and pasted text can carry instructions too. Every prompt in the [AI Prompt Pack for IT and Security Tasks](https://paxtechservices.gumroad.com/l/ai-prompt-pack-it-security?utm_source=site&utm_medium=article&utm_campaign=prompt-pack) ($19) that takes outside text wraps it in data markers, which OWASP lists as a mitigation for indirect prompt injection. For repo rule files that agents load automatically, see [how to audit .cursorrules, CLAUDE.md and AGENTS.md for hidden prompt injection](/articles/audit-cursorrules-claude-md-agents-md-prompt-injection.html).
 
 ## Official pages to re-check
 
