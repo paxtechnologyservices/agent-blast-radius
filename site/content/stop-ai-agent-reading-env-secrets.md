@@ -2,9 +2,9 @@
 title: How to stop your AI coding agent reading .env and secrets
 slug: stop-ai-agent-reading-env-secrets
 date: 2026-12-03
-updated: 2026-12-16
+updated: 2026-12-20
 author: PTS
-related: what-can-your-coding-agent-read,ai-coding-agent-permissions-audit,dangerously-skip-permissions-safe,mcp-server-security-checklist
+related: audit-cursorrules-claude-md-agents-md-prompt-injection,what-can-your-coding-agent-read,ai-coding-agent-permissions-audit,mcp-server-security-checklist
 description: Deny lists, ignore files and sandboxes for Claude Code, Codex and Cursor, including what each control does not block.
 ---
 
@@ -129,7 +129,7 @@ The same docs, and Cursor's [agent security](https://cursor.com/docs/agent/secur
 2. Put deny rules and a starter sandbox in your Claude Code settings, or the Codex config above, or a `.cursorignore` if that is your tool.
 3. Run the [15-minute inventory](/articles/what-can-your-coding-agent-read.html) in the same terminal you use for the agent. Confirm the accounts and env names you expect, and only those.
 4. Try a harmless prompt that asks the agent to read `.env`. You want a denial, a prompt, or a sandbox error, not the file contents.
-5. Rerun when you add an MCP server, a cloud login or a new agent. The [permissions audit](/articles/ai-coding-agent-permissions-audit.html) is a 10-minute companion. For the servers themselves, use the [MCP server security checklist](/articles/mcp-server-security-checklist.html).
+5. Rerun when you add an MCP server, a cloud login or a new agent. The [permissions audit](/articles/ai-coding-agent-permissions-audit.html) is a 10-minute companion. For the servers themselves, use the [MCP server security checklist](/articles/mcp-server-security-checklist.html). When you clone an unfamiliar repo, also check [how to audit .cursorrules, CLAUDE.md and AGENTS.md for hidden prompt injection](/articles/audit-cursorrules-claude-md-agents-md-prompt-injection.html) before opening it.
 
 Skip-all-prompts modes, including bypass-permissions or a full-access sandbox with approvals off, belong only inside a throwaway container or VM that holds no production credentials.
 
@@ -138,3 +138,5 @@ Skip-all-prompts modes, including bypass-permissions or a full-access sandbox wi
 The free [Agent Blast Radius Checklist](https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&utm_medium=article&utm_campaign=blast-radius-1) is a 9-page worksheet plus these starter files. It lives on Gumroad. This site does not collect email.
 
 If your team also pastes logs or tickets into a chat tool, the [AI Prompt Pack for IT and Security Tasks](https://paxtechservices.gumroad.com/l/ai-prompt-pack-it-security?utm_source=site&utm_medium=article&utm_campaign=prompt-pack) ($19) has a 12-question Safe to Paste? check that flags secrets before they go in, plus 40 prompts for jobs like log triage, phishing analysis and access reviews.
+
+For the full hands-on course covering secrets, sandboxes, untrusted repos, MCP servers and reviewing agent code, see Ship It Safe on Gumroad: [Solo edition](https://paxtechservices.gumroad.com/l/ship-it-safe?utm_source=site&utm_medium=article&utm_campaign=ship-it-safe) ($39) and [Team edition](https://paxtechservices.gumroad.com/l/ship-it-safe-team?utm_source=site&utm_medium=article&utm_campaign=ship-it-safe) ($79).

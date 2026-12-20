@@ -2,7 +2,7 @@
 title: What can your coding agent actually read? A 15-minute inventory for Claude Code and Codex
 slug: what-can-your-coding-agent-read
 date: 2026-12-03
-updated: 2026-12-16
+updated: 2026-12-20
 author: PTS
 related: stop-ai-agent-reading-env-secrets,ai-coding-agent-permissions-audit,dangerously-skip-permissions-safe,mcp-server-security-checklist
 description: Your coding agent inherits your terminal. Here is a 15-minute check of the keys, files and commands it can reach, and how to shrink them.
@@ -105,3 +105,5 @@ Setting names in this article were checked against official Claude Code, Codex a
 PTS wrote a free 9-page checklist with a worksheet and the starter files: [Agent Blast Radius Checklist on Gumroad](https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&utm_medium=article&utm_campaign=blast-radius-1).
 
 For the chat side of the same problem, the [AI Prompt Pack for IT and Security Tasks](https://paxtechservices.gumroad.com/l/ai-prompt-pack-it-security?utm_source=site&utm_medium=article&utm_campaign=prompt-pack) ($19) adds a Safe to Paste? check and 40 IT and security prompts that treat pasted text as data, each with a step to check the answer before you use it.
+
+If you want a step-by-step course that takes you from this inventory through secrets, untrusted repos, MCP servers and code review, see Ship It Safe on Gumroad: [Solo edition](https://paxtechservices.gumroad.com/l/ship-it-safe?utm_source=site&utm_medium=article&utm_campaign=ship-it-safe) ($39) and [Team edition](https://paxtechservices.gumroad.com/l/ship-it-safe-team?utm_source=site&utm_medium=article&utm_campaign=ship-it-safe) ($79).
