@@ -3,35 +3,114 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Repo agent config audit\n\n### How it works\nFor teams that let AI coding agents and editors open repositories. Once a day, on a manual run, or when CI calls the webhook, the workflow reads the full Git tree of one GitHub repository, so nested packages in a monorepo are covered. It keeps the agent and editor config files (.cursorrules, .cursor/rules, CLAUDE.md, AGENTS.md, MCP configs, VS Code settings, devcontainer and Copilot instructions), fetches each one and runs three checks:\n\n1. **Unicode and formatting hygiene**: invisible control, zero-width and bidirectional characters, and hidden HTML comments.\n2. **Configuration and MCP governance**: unpinned npx packages, broad path scopes, auto-approve flags, literal environment values and remote endpoints.\n3. **SHA-256 baseline and drift**: new, changed or removed config files since the last run.\n\nFindings are merged into one report with severity counts. New critical or high findings open a GitHub issue and post a Slack alert, plus Discord if configured. New medium or low findings post a Slack digest. Clean runs stay quiet unless alertWhenClean is on. Every run is logged to Google Sheets.\n\n### Setup\n1. In **Audit Config**, set owner, repo and optionally ref.\n2. Set slackChannel and add your Slack, GitHub and Google Sheets credentials to those nodes.\n3. Optional: minSeverity, onlyNewFindings, alertWhenClean, createGithubIssue, googleSheetId, discordWebhookUrl.\n4. For private repos, add a Header Auth credential (Authorization: Bearer token) to the two GitHub read nodes.\n5. In workflow settings, pick this workflow as its error workflow so failed runs alert Slack.\n6. Run **Run audit manually**.\n\nLimitations: structural checks only. No findings does not guarantee safety. Without a credential GitHub allows 60 requests per hour. Up to 60 config files per run.",
-        "height": 1500,
-        "width": 760,
-        "color": 1
+        "content": "## Repo agent config audit\n\n### How it works\n\n1. Runs daily at 08:00 UTC, manually, or from a CI webhook with optional owner, repo, and ref overrides.\n2. Reads the full Git tree and fetches AI agent and editor configs (.cursorrules, CLAUDE.md, AGENTS.md, MCP configs, VS Code settings, and Copilot instructions).\n3. Runs three parallel checks for hidden Unicode hygiene, MCP and config governance risks, and SHA-256 baseline drift.\n4. Routes critical or high findings to GitHub issues, Slack, and optional Discord, sends medium or low digests to Slack, and logs each run to Google Sheets.\n\n### Setup steps\n\n- [ ] Open **Audit Config** and set `owner`, `repo`, optional `ref`, and `slackChannel`.\n- [ ] Connect Slack, GitHub, and Google Sheets credentials to their nodes.\n- [ ] For private repos, add Header Auth (`Authorization: Bearer <token>`) to the two GitHub HTTP Request nodes.\n- [ ] In workflow settings, set this workflow as its own error workflow so failures alert Slack.\n- [ ] Click **Run audit manually** to record your first baseline.\n\n### Customization\n\nTune `minSeverity`, `onlyNewFindings`, `alertWhenClean`, `createGithubIssue`, `googleSheetId`, or `discordWebhookUrl` in **Audit Config**. Scans up to 60 config files per run.",
+        "height": 896,
+        "width": 624
       },
+      "id": "sticky-overview",
+      "name": "Sticky Note",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -860,
-        -260
-      ],
-      "id": "2c0787ed-ca00-54eb-8a36-63ec950dfe3c",
-      "name": "Overview"
+        -736,
+        -160
+      ]
     },
     {
       "parameters": {
-        "content": "## 1. Triggers and configuration\nDaily at 08:00 UTC, a manual run, or a POST webhook from CI. A webhook body can override owner, repo and ref.",
-        "height": 970,
-        "width": 620,
-        "color": 5
+        "content": "## Triggers and configuration\n\nStarts on a daily schedule, manual run, or CI webhook and loads repository settings from Audit Config.",
+        "height": 704,
+        "width": 496,
+        "color": 7
       },
+      "id": "sticky-section-1",
+      "name": "Sticky Note1",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -60,
-        -260
-      ],
-      "id": "707f64e7-624b-54a4-b7fd-21c19e43e67f",
-      "name": "Section 1: triggers and configuration"
+        -32,
+        -16
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Repository discovery and file retrieval\n\nReads the recursive Git tree, filters agent and editor config files, fetches each file, and decodes its contents.",
+        "height": 528,
+        "width": 1232,
+        "color": 7
+      },
+      "id": "sticky-section-2",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        640,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Governance and drift checks\n\nRuns Unicode hygiene, MCP governance, and SHA-256 drift checks in parallel, then merges them into one deduplicated report.",
+        "height": 784,
+        "width": 832,
+        "color": 7
+      },
+      "id": "sticky-section-3",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2000,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Severity routing and alerts\n\nRoutes findings by severity to GitHub issues, Slack alerts or digests, optional Discord webhooks, or clean status updates.",
+        "height": 1088,
+        "width": 1552,
+        "color": 7
+      },
+      "id": "sticky-section-4",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3120,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Compliance audit log\n\nAppends one summary row per run to Google Sheets when googleSheetId is configured.",
+        "height": 400,
+        "width": 656,
+        "color": 7
+      },
+      "id": "sticky-section-5",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4784,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Error handling\n\nCatches workflow failures and posts an alert to Slack when this workflow is selected as its own error workflow.",
+        "height": 304,
+        "width": 496,
+        "color": 7
+      },
+      "id": "sticky-section-6",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        912
+      ]
     },
     {
       "parameters": {
@@ -166,22 +245,6 @@
       ],
       "id": "a43fa40f-f990-53d0-a8cf-ac72bb275a59",
       "name": "Audit Config"
-    },
-    {
-      "parameters": {
-        "content": "## 2. Repository discovery and file retrieval\nReads the recursive Git tree, keeps agent and editor config files anywhere in the repo, splits them into items, fetches each file and decodes base64.",
-        "height": 970,
-        "width": 1300,
-        "color": 7
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        620,
-        -260
-      ],
-      "id": "8e307491-910d-5ed5-8945-2893a53b45e2",
-      "name": "Section 2: repository discovery"
     },
     {
       "parameters": {
@@ -354,22 +417,6 @@
     },
     {
       "parameters": {
-        "content": "## 3. Governance and drift analysis\nThree independent checks run side by side, then merge into one report with severity counts, drift summary and deduplication.",
-        "height": 1100,
-        "width": 1060,
-        "color": 6
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        1980,
-        -260
-      ],
-      "id": "e434d636-dd03-54e0-8a1d-d81f9ca5c991",
-      "name": "Section 3: governance and drift"
-    },
-    {
-      "parameters": {
         "mode": "runOnceForAllItems",
         "jsCode": "// Check A: Unicode and formatting hygiene.\n// Looks for characters that render invisibly or reorder text, and for hidden HTML comment blocks.\n// Classification is by Unicode code point range only. File text is never copied into findings.\n\nfunction decodedFiles() {\n  try {\n    return $('Decode file contents').all().map(i => i.json).filter(f => f && f.path);\n  } catch (e) {\n    return [];\n  }\n}\nfunction clip(s, n = 120) {\n  s = String(s).replace(/\\s+/g, ' ').trim();\n  return s.length > n ? s.slice(0, n - 3) + '...' : s;\n}\nfunction lineOf(text, idx) {\n  let n = 1;\n  for (let i = 0; i < idx && i < text.length; i++) if (text.charCodeAt(i) === 10) n++;\n  return n;\n}\nfunction hex(cp) { return 'U+' + cp.toString(16).toUpperCase().padStart(4, '0'); }\n\nconst files = decodedFiles();\nconst findings = [];\n\nfunction classify(cp) {\n  if (cp === 0x200B || cp === 0x200C || cp === 0x200D || cp === 0x2060 || cp === 0xFEFF) return 'zero-width';\n  if ((cp >= 0x202A && cp <= 0x202E) || (cp >= 0x2066 && cp <= 0x2069) || cp === 0x200E || cp === 0x200F || cp === 0x061C) return 'bidi';\n  if (cp === 0x00AD || (cp >= 0x2061 && cp <= 0x2064)) return 'invisible-format';\n  if ((cp < 0x20 && cp !== 0x09 && cp !== 0x0A && cp !== 0x0D) || (cp >= 0x7F && cp <= 0x9F)) return 'control';\n  if (cp >= 0xE0000 && cp <= 0xE007F) return 'tag';\n  return null;\n}\n\nconst LEVEL = { 'bidi': 'high', 'tag': 'high', 'zero-width': 'medium', 'control': 'medium', 'invisible-format': 'low' };\nconst LABEL = {\n  'bidi': 'Bidirectional formatting characters can reorder how a line is displayed',\n  'tag': 'Unicode tag characters are invisible and can carry hidden text',\n  'zero-width': 'Zero-width characters are invisible to reviewers',\n  'control': 'Non-printable control characters',\n  'invisible-format': 'Invisible formatting characters',\n};\n\nfor (const f of files) {\n  if (typeof f.text !== 'string') continue;\n  const text = f.text;\n  const hits = {};\n  for (let i = 0; i < text.length; i++) {\n    const cp = text.codePointAt(i);\n    if (cp > 0xFFFF) i++;\n    const c = classify(cp);\n    if (!c) continue;\n    if (!hits[c]) hits[c] = { count: 0, first: i, points: new Set() };\n    hits[c].count++;\n    hits[c].points.add(hex(cp));\n  }\n  for (const c of Object.keys(hits)) {\n    const h = hits[c];\n    findings.push({\n      file: f.path, level: LEVEL[c], check: 'A', rule: LABEL[c],\n      detail: h.count + ' occurrence(s), first on line ' + lineOf(text, h.first) + ', code points ' + Array.from(h.points).slice(0, 6).join(' '),\n    });\n  }\n  // Hidden HTML comment blocks (Markdown and rules files)\n  const re = /<!--([\\s\\S]*?)-->/g;\n  let m; let blocks = 0; let chars = 0; let firstLine = 0;\n  while ((m = re.exec(text)) !== null) {\n    blocks++; chars += m[1].trim().length;\n    if (!firstLine) firstLine = lineOf(text, m.index);\n  }\n  if (blocks) {\n    findings.push({\n      file: f.path, level: chars > 200 ? 'medium' : 'low', check: 'A',\n      rule: 'HTML comment block is hidden when the file is rendered',\n      detail: blocks + ' comment block(s), ' + chars + ' hidden characters, first on line ' + firstLine,\n    });\n  }\n}\nreturn [{ json: { check: 'A', name: 'Unicode and formatting hygiene', filesChecked: files.length, findings } }];\n"
       },
@@ -437,22 +484,6 @@
       ],
       "id": "5148c064-5bf8-5764-a0c8-abc2bd0005a0",
       "name": "Build audit report"
-    },
-    {
-      "parameters": {
-        "content": "## 4. Severity routing and remediation\nCritical or high: GitHub issue, Slack alert, optional Discord. Medium or low: Slack digest. Clean: short status only if alertWhenClean is on.",
-        "height": 1300,
-        "width": 1620,
-        "color": 4
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        3100,
-        -260
-      ],
-      "id": "b53f9bd0-b9d2-5766-bebe-1a343d9dcf22",
-      "name": "Section 4: severity routing"
     },
     {
       "parameters": {
@@ -767,22 +798,6 @@
     },
     {
       "parameters": {
-        "content": "## 5. Compliance audit log\nAppends one row per run to Google Sheets when googleSheetId is set: time, repo, ref, files scanned, drift and severity counts.",
-        "height": 900,
-        "width": 640,
-        "color": 7
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        4780,
-        -260
-      ],
-      "id": "26a3073a-efe8-5515-bb52-547b5a46474d",
-      "name": "Section 5: compliance log"
-    },
-    {
-      "parameters": {
         "conditions": {
           "options": {
             "caseSensitive": true,
@@ -861,22 +876,6 @@
       "id": "c6cf35dd-4749-5bfe-9e93-0ffa212d3d36",
       "name": "Log audit to Google Sheets",
       "onError": "continueRegularOutput"
-    },
-    {
-      "parameters": {
-        "content": "## Error handling\nRuns when any step fails, for example a missing repo or a rate limit. Set this workflow as its own error workflow in settings.\n\nAdd your Slack credential to **Post error alert to Slack**.",
-        "height": 520,
-        "width": 620,
-        "color": 3
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        -60,
-        800
-      ],
-      "id": "dbaff284-98a4-5057-a7b9-fa03b298d9ad",
-      "name": "Error handling"
     },
     {
       "parameters": {},

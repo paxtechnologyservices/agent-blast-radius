@@ -3,35 +3,130 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## XRPL and EVM wallet poisoning watch\n\n### How it works\nRead-only monitoring for public EVM and XRP Ledger addresses. Every 30 minutes, on a manual run, or on a webhook call, the workflow splits your watch list into parallel EVM and XRPL branches.\n\nOn **EVM**, it queries public JSON-RPC endpoints for recent ERC-20 Transfer, Approval and ApprovalForAll logs. On **XRPL**, it checks validated account_tx history and account_info (RegularKey, Flags, SignerLists).\n\nEvents are classified into risk tiers:\n- **Critical**: XRPL account-control changes (SetRegularKey, SignerListSet, AccountSet security flags, AccountDelete), account_info drift, or unlimited EVM Approval / ApprovalForAll.\n- **High**: Lookalike address spoofing (matching first N and last M characters of a known counterparty or your wallet), zero-value token transfers, and dust transfers.\n- **Medium / Info**: TrustSet changes, incoming memos, or finite token approvals.\n\nThe first run records a baseline without alerting unless alertOnFirstRun is true. Repeat runs skip seen transaction hashes. Alerts show full untruncated addresses and explorer links, route to Slack, optional escalation email and Discord, and log to Google Sheets.\n\n### Setup\n1. In **Watch Config**, replace the sample addresses in wallets with your own public addresses (evm:0x... or xrpl:r...). Never paste private keys or seed phrases.\n2. Set slackChannel and add your Slack, SMTP and Google Sheets credentials to those nodes.\n3. Optional: adjust RPC URLs, dustValueThreshold, lookalikePrefixChars, lookalikeSuffixChars, escalationEmail, googleSheetId, discordWebhookUrl.\n4. In workflow settings, pick this workflow as its error workflow.\n5. Run **Run watch manually**.\n\nLimitations: read-only public RPC checks only, subject to endpoint block-range limits. No private keys, no signing, and no financial advice.",
-        "height": 1560,
-        "width": 760,
-        "color": 1
+        "content": "## XRPL and EVM wallet poisoning watch\n\n### How it works\n\n1. Runs every 30 minutes, manually, or via webhook using read-only public addresses in **Watch Config**.\n2. Splits your watch list into parallel EVM and XRP Ledger branches using public JSON-RPC endpoints.\n3. Checks EVM ERC-20 Transfer and Approval logs alongside XRPL validated account_tx history and account_info.\n4. Classifies Critical (account-control changes or unlimited approvals), High (lookalike spoofing, zero-value or dust transfers), and Medium events while skipping seen hashes.\n5. Routes alerts with full untruncated addresses and explorer links to Slack, optional email and Discord, and logs runs to Google Sheets.\n\n### Setup steps\n\n- [ ] Open **Watch Config** and replace the sample `wallets` with your public `evm:0x...` or `xrpl:r...` addresses.\n- [ ] Set `slackChannel` and connect Slack, SMTP, and Google Sheets credentials.\n- [ ] In workflow settings, set this workflow as its own error workflow.\n- [ ] Click **Run watch manually** to record your baseline (first run stays quiet unless `alertOnFirstRun` is true).\n\n### Customization\n\nAdjust RPC URLs, `dustValueThreshold`, `lookalikePrefixChars`, `lookalikeSuffixChars`, `escalationEmail`, `googleSheetId`, or `discordWebhookUrl` in **Watch Config**. Read-only public RPC checks only.",
+        "height": 896,
+        "width": 624
       },
+      "id": "sticky-overview",
+      "name": "Sticky Note",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -860,
-        -260
-      ],
-      "id": "2c0787ed-ca00-54eb-8a36-63ec950dfe3c",
-      "name": "Overview"
+        -736,
+        -288
+      ]
     },
     {
       "parameters": {
-        "content": "## 1. Triggers and watch config\nEvery 30 minutes, manually, or via POST webhook. Public addresses only; never paste private keys or seed phrases.",
-        "height": 970,
-        "width": 620,
-        "color": 5
+        "content": "### Security reminder\n\nUse public wallet addresses only (`evm:0x...` or `xrpl:r...`). Never paste private keys, seed phrases, or signing secrets into Watch Config.",
+        "height": 144,
+        "width": 624,
+        "color": 3
       },
+      "id": "sticky-warning",
+      "name": "Sticky Note Warning",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -60,
-        -260
-      ],
-      "id": "ada99361-6d75-5bcb-851a-fe6d6352bd92",
-      "name": "Section 1: triggers and config"
+        -736,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Triggers and watch config\n\nStarts every 30 minutes, manually, or via webhook and loads public wallet addresses and thresholds from Watch Config.",
+        "height": 704,
+        "width": 496,
+        "color": 7
+      },
+      "id": "sticky-section-1",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        -16
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Dual-chain monitoring\n\nSplits EVM and XRPL addresses into parallel read-only JSON-RPC branches; either chain can be omitted without stalling the merge.",
+        "height": 976,
+        "width": 1728,
+        "color": 7
+      },
+      "id": "sticky-section-2",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        640,
+        -112
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Threat classification and baseline\n\nMerges EVM and XRPL results, classifies Critical, High, and Medium events, tracks known counterparties, and skips seen hashes.",
+        "height": 320,
+        "width": 496,
+        "color": 7
+      },
+      "id": "sticky-section-3",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2448,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Risk-tier routing and alerts\n\nRoutes Critical and High alerts to Slack, optional escalation email and Discord, sends Medium digests to Slack, and handles clean runs.",
+        "height": 1408,
+        "width": 1600,
+        "color": 7
+      },
+      "id": "sticky-section-4",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3344,
+        -288
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Incident ledger log\n\nAppends one summary row per run to Google Sheets when googleSheetId is configured.",
+        "height": 384,
+        "width": 720,
+        "color": 7
+      },
+      "id": "sticky-section-5",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5312,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Error handling\n\nCatches workflow failures and posts an alert to Slack when this workflow is selected as its own error workflow.",
+        "height": 304,
+        "width": 496,
+        "color": 7
+      },
+      "id": "sticky-section-6",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        912
+      ]
     },
     {
       "parameters": {
@@ -200,22 +295,6 @@
       ],
       "id": "38faac19-c0a7-55f9-b217-2314c16a5a4c",
       "name": "Watch Config"
-    },
-    {
-      "parameters": {
-        "content": "## 2. Parallel dual-chain monitoring\nSplits EVM and XRPL wallets cleanly. Either chain can be omitted without stalling the merge. Read-only public JSON-RPC calls only.",
-        "height": 1180,
-        "width": 1760,
-        "color": 7
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        620,
-        -260
-      ],
-      "id": "511b3f0d-bcbf-508e-9ad9-79b34bf57eb1",
-      "name": "Section 2: dual-chain monitoring"
     },
     {
       "parameters": {
@@ -552,22 +631,6 @@
     },
     {
       "parameters": {
-        "content": "## 3. Threat classification, baseline and dedupe\nMerges EVM and XRPL data, flags Critical account/approval changes, High lookalike spoofing and dust, tracks known counterparties and skips seen txs.",
-        "height": 970,
-        "width": 840,
-        "color": 6
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        2440,
-        -260
-      ],
-      "id": "aa9217d3-429f-5f0d-a1a8-04ba7d9d3f45",
-      "name": "Section 3: threat classification"
-    },
-    {
-      "parameters": {
         "mode": "append",
         "numberInputs": 2
       },
@@ -593,22 +656,6 @@
       ],
       "id": "d8fbfa01-11be-5ac0-8869-42f8e5767e3f",
       "name": "Classify threats and update baseline"
-    },
-    {
-      "parameters": {
-        "content": "## 4. Risk-tier routing and operator alerts\nCritical: Slack, optional email and Discord with revocation checklist. High: Slack and optional Discord with full side-by-side addresses. Medium: Slack digest.",
-        "height": 1460,
-        "width": 1900,
-        "color": 4
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        3340,
-        -260
-      ],
-      "id": "7d578317-2c0d-59ba-9c90-bf0d9b24f71a",
-      "name": "Section 4: risk-tier routing"
     },
     {
       "parameters": {
@@ -1014,22 +1061,6 @@
     },
     {
       "parameters": {
-        "content": "## 5. Incident ledger log\nAppends one flat row per run to Google Sheets when googleSheetId is configured: timestamp, wallets checked, counts by tier, top event and status.",
-        "height": 900,
-        "width": 860,
-        "color": 7
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        5300,
-        -260
-      ],
-      "id": "1b969f27-7b77-5703-b806-a2d2895365d8",
-      "name": "Section 5: incident ledger"
-    },
-    {
-      "parameters": {
         "conditions": {
           "options": {
             "caseSensitive": true,
@@ -1108,22 +1139,6 @@
       "id": "8b58aa67-b7ca-5ac1-b574-556df43d576b",
       "name": "Log to incident ledger",
       "onError": "continueRegularOutput"
-    },
-    {
-      "parameters": {
-        "content": "## Error handling\nRuns when any step fails, for example an unreachable RPC endpoint or bad wallet format. Set this workflow as its own error workflow in settings.\n\nAdd your Slack credential to **Post error alert to Slack**.",
-        "height": 520,
-        "width": 620,
-        "color": 3
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        -60,
-        800
-      ],
-      "id": "dbaff284-98a4-5057-a7b9-fa03b298d9ad",
-      "name": "Error handling"
     },
     {
       "parameters": {},
