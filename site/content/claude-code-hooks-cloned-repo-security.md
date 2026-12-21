@@ -2,7 +2,7 @@
 title: Before you open a cloned repo in Claude Code: hooks, .mcp.json and project settings to check
 slug: claude-code-hooks-cloned-repo-security
 date: 2026-12-14
-updated: 2026-12-19
+updated: 2026-12-21
 checked: December 14, 2026
 author: PTS
 related: audit-cursorrules-claude-md-agents-md-prompt-injection,mcp-server-security-checklist,stop-ai-agent-reading-env-secrets,ai-coding-agent-permissions-audit
@@ -94,5 +94,7 @@ This check covers what a repo can run. For hidden instructions inside the repo's
 ## Want the checklist and starter files?
 
 The free [Agent Blast Radius Checklist](https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&utm_medium=article&utm_campaign=blast-radius-1) is a 9-page worksheet plus starter files for Claude Code and Codex. It lives on Gumroad. This site does not collect email.
+
+For day-to-day IT and security review prompts that wrap untrusted input in data markers, see the [AI Prompt Pack for IT and Security Tasks](https://paxtechservices.gumroad.com/l/ai-prompt-pack-it-security?utm_source=site&utm_medium=article&utm_campaign=prompt-pack) ($19).
 
 If you want the full walkthrough for untrusted repos, hooks, MCP servers and pre-commit review, PTS put it together in Ship It Safe on Gumroad: [Solo edition](https://paxtechservices.gumroad.com/l/ship-it-safe?utm_source=site&utm_medium=article&utm_campaign=ship-it-safe) ($39) and [Team edition](https://paxtechservices.gumroad.com/l/ship-it-safe-team?utm_source=site&utm_medium=article&utm_campaign=ship-it-safe) ($79).
