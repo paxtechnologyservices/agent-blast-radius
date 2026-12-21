@@ -1,112 +1,37 @@
 {
-  "name": "Wallet poisoning watch: zero-value, dust and look-alike transfers on EVM chains and XRPL",
+  "name": "XRPL and EVM wallet poisoning watch: dual-chain threat detection and routing",
   "nodes": [
     {
       "parameters": {
-        "content": "## Wallet poisoning watch (EVM and XRPL)\n\n### How it works\nFor people and teams who hold or operate public wallet addresses on Ethereum, Base or another EVM chain, and on the XRP Ledger. Every 30 minutes, or on a manual run, this workflow reads recent public activity for each wallet you list, using read-only public endpoints. It never needs a key or seed phrase and never signs anything.\n\nIt flags zero-value and dust incoming token transfers, zero-value transfers that show up as outgoing in the wallet history, senders or recipients that copy the first and last characters of an address the wallet already dealt with (a look-alike), and, on XRPL, account setting changes such as SetRegularKey or SignerListSet. Alerts always show the full address, never a shortened one. Progress per wallet and alerts already sent are kept in workflow static data, so the same transfer is not reported twice.\n\n### Setup\n1. In **Watch config**, list wallets in the wallets field, one per line: evm:0x... or xrpl:r...\n2. Set alertWebhookUrl to a Slack or Discord incoming webhook URL. The payload has both text (Slack) and content (Discord).\n3. Check the RPC URLs. Defaults are public endpoints: Tenderly public gateway for EVM logs and xrplcluster.com for XRPL. Set the explorer URL to match your EVM chain.\n4. Run **Run watch manually** twice. The first run learns known counterparties, the second checks only new activity.\n\n### Customization\nToggle alertOnOutgoingTransfers to hear about every outgoing transfer. Adjust lookalikeChars, xrplDustMaxDrops and evmDustMaxRawUnits.\n\nLimitations: public RPC endpoints have rate and block-range limits. If a run is late, only the latest evmMaxBlockRange blocks are checked and the alert says so. EVM checks cover ERC-20 Transfer logs only. This is a heads-up, not a guarantee.\n",
-        "height": 1080,
-        "width": 660,
+        "content": "## XRPL and EVM wallet poisoning watch\n\n### How it works\nRead-only monitoring for public EVM and XRP Ledger addresses. Every 30 minutes, on a manual run, or on a webhook call, the workflow splits your watch list into parallel EVM and XRPL branches.\n\nOn **EVM**, it queries public JSON-RPC endpoints for recent ERC-20 Transfer, Approval and ApprovalForAll logs. On **XRPL**, it checks validated account_tx history and account_info (RegularKey, Flags, SignerLists).\n\nEvents are classified into risk tiers:\n- **Critical**: XRPL account-control changes (SetRegularKey, SignerListSet, AccountSet security flags, AccountDelete), account_info drift, or unlimited EVM Approval / ApprovalForAll.\n- **High**: Lookalike address spoofing (matching first N and last M characters of a known counterparty or your wallet), zero-value token transfers, and dust transfers.\n- **Medium / Info**: TrustSet changes, incoming memos, or finite token approvals.\n\nThe first run records a baseline without alerting unless alertOnFirstRun is true. Repeat runs skip seen transaction hashes. Alerts show full untruncated addresses and explorer links, route to Slack, optional escalation email and Discord, and log to Google Sheets.\n\n### Setup\n1. In **Watch Config**, replace the sample addresses in wallets with your own public addresses (evm:0x... or xrpl:r...). Never paste private keys or seed phrases.\n2. Set slackChannel and add your Slack, SMTP and Google Sheets credentials to those nodes.\n3. Optional: adjust RPC URLs, dustValueThreshold, lookalikePrefixChars, lookalikeSuffixChars, escalationEmail, googleSheetId, discordWebhookUrl.\n4. In workflow settings, pick this workflow as its error workflow.\n5. Run **Run watch manually**.\n\nLimitations: read-only public RPC checks only, subject to endpoint block-range limits. No private keys, no signing, and no financial advice.",
+        "height": 1560,
+        "width": 760,
         "color": 1
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -760,
-        -40
+        -860,
+        -260
       ],
       "id": "2c0787ed-ca00-54eb-8a36-63ec950dfe3c",
       "name": "Overview"
     },
     {
       "parameters": {
-        "content": "## 1. Start the watch\nEvery 30 minutes or a manual run.",
-        "height": 400,
-        "width": 240,
-        "color": 7
+        "content": "## 1. Triggers and watch config\nEvery 30 minutes, manually, or via POST webhook. Public addresses only; never paste private keys or seed phrases.",
+        "height": 970,
+        "width": 620,
+        "color": 5
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -40,
-        520
+        -60,
+        -260
       ],
-      "id": "13dee7dc-a848-59d7-a062-ba12feb8e37f",
-      "name": "Section: start the watch"
-    },
-    {
-      "parameters": {
-        "content": "## 2. Wallets and settings\nList public addresses only. Never paste a seed phrase or private key.",
-        "height": 260,
-        "width": 250,
-        "color": 7
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        240,
-        560
-      ],
-      "id": "8bcbddd5-aa74-5666-84bd-0a5300ab8038",
-      "name": "Section: wallets and settings"
-    },
-    {
-      "parameters": {
-        "content": "## 3. Read public chain data\nOne wallet at a time, read-only RPC calls. Keeps a cursor per wallet.",
-        "height": 500,
-        "width": 550,
-        "color": 7
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        530,
-        560
-      ],
-      "id": "952910fd-9ba9-5320-a874-697bf244357f",
-      "name": "Section: read public chain data"
-    },
-    {
-      "parameters": {
-        "content": "## 4. Classify and alert\nFlags zero-value, dust and look-alike activity, then posts one combined alert.",
-        "height": 480,
-        "width": 1040,
-        "color": 7
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        1090,
-        440
-      ],
-      "id": "f9acb80e-0b07-5282-ad23-f6a2c398598f",
-      "name": "Section: classify and alert"
-    },
-    {
-      "parameters": {
-        "content": "Replace the placeholder with your Slack or Discord incoming webhook URL before activating.",
-        "height": 160,
-        "width": 260,
-        "color": 3
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        1840,
-        260
-      ],
-      "id": "ee326848-a52a-5f00-bf6d-3f785af3d574",
-      "name": "Warning: webhook URL"
-    },
-    {
-      "parameters": {},
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        0,
-        600
-      ],
-      "id": "272e421f-bbf9-554e-abd2-939244ba30ad",
-      "name": "Run watch manually"
+      "id": "ada99361-6d75-5bcb-851a-fe6d6352bd92",
+      "name": "Section 1: triggers and config"
     },
     {
       "parameters": {
@@ -122,190 +47,189 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.3,
       "position": [
-        0,
-        760
+        20,
+        120
       ],
       "id": "3d725df9-e301-53f6-a763-ac127be0c9af",
       "name": "Run every 30 minutes"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        20,
+        320
+      ],
+      "id": "272e421f-bbf9-554e-abd2-939244ba30ad",
+      "name": "Run watch manually"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "xrpl-evm-wallet-poisoning-watch",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        20,
+        520
+      ],
+      "id": "40d7ca99-708c-5485-bdc6-8813412e3287",
+      "name": "Watch on webhook call",
+      "webhookId": "a45679ed-ace7-5fa4-911e-de0c6603f609"
     },
     {
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "ac259e25-2f84-5e86-bbd4-b1fa2ba59189",
+              "id": "96d2dddf-60e2-5ced-827e-ba18eb01af83",
               "name": "wallets",
-              "value": "evm:0xYOUR_PUBLIC_EVM_ADDRESS_HERE\nxrpl:rYOUR_PUBLIC_XRPL_ADDRESS_HERE",
+              "value": "={{ ($json.body && $json.body.wallets) || 'evm:0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045\\nxrpl:rPT1Sjq2YGrBMTttX4GZHjKu9dyfzbpAYe' }}",
               "type": "string"
             },
             {
-              "id": "df5ffdc3-06de-52dd-8642-7988b96a55f6",
-              "name": "alertWebhookUrl",
-              "value": "https://hooks.slack.com/services/REPLACE/WITH/YOUR_WEBHOOK",
-              "type": "string"
-            },
-            {
-              "id": "6469ec53-2c25-5d8f-a81b-baf0381daa6e",
+              "id": "cea52c50-e829-5bea-b3ad-b6893d65434f",
               "name": "evmRpcUrl",
               "value": "https://mainnet.gateway.tenderly.co",
               "type": "string"
             },
             {
-              "id": "f4fb9d5c-0bee-507a-8e28-70e9666ce84d",
-              "name": "evmExplorerTxUrl",
+              "id": "fded6587-93d4-5d5b-8e85-9dc67fefaf9a",
+              "name": "evmExplorerTxBase",
               "value": "https://etherscan.io/tx/",
               "type": "string"
             },
             {
-              "id": "da85e708-f5f8-5319-8de1-312089ccf139",
+              "id": "6468624f-49ee-58d6-b7dd-e529aff32fa3",
               "name": "xrplRpcUrl",
               "value": "https://xrplcluster.com",
               "type": "string"
             },
             {
-              "id": "fd4e71cd-2ae4-5e0f-af77-c86a363f3a5a",
-              "name": "xrplExplorerTxUrl",
+              "id": "f58fab23-45d5-5948-8243-6a8ffe119b74",
+              "name": "xrplExplorerTxBase",
               "value": "https://livenet.xrpl.org/transactions/",
               "type": "string"
             },
             {
-              "id": "3994ec9e-54c0-5eef-b684-43b14f53bd2f",
-              "name": "lookalikeChars",
+              "id": "01f1383c-da39-530b-8f2b-2796279a1529",
+              "name": "evmFirstRunLookbackBlocks",
+              "value": 200,
+              "type": "number"
+            },
+            {
+              "id": "c6bc003d-b6cd-5f39-b646-5359fd934a2c",
+              "name": "evmMaxBlockRange",
+              "value": 500,
+              "type": "number"
+            },
+            {
+              "id": "985f5234-fa0a-56cb-9616-c6fa0b9504ea",
+              "name": "dustValueThreshold",
+              "value": 0.01,
+              "type": "number"
+            },
+            {
+              "id": "ee530739-9bf0-5125-89c3-5cbb13a20be7",
+              "name": "lookalikePrefixChars",
               "value": 4,
               "type": "number"
             },
             {
-              "id": "c8ba464d-58f8-5225-9fa8-b063d9945ee9",
-              "name": "evmFirstRunLookbackBlocks",
-              "value": 300,
+              "id": "8c4beff8-d4ab-525d-a0de-42655415da88",
+              "name": "lookalikeSuffixChars",
+              "value": 4,
               "type": "number"
             },
             {
-              "id": "9778d9d9-f8de-5810-aa08-1f25f163e7cf",
-              "name": "evmMaxBlockRange",
-              "value": 700,
-              "type": "number"
-            },
-            {
-              "id": "69a3775f-600c-5aab-98b0-bdf9751d417e",
-              "name": "evmDustMaxRawUnits",
-              "value": 0,
-              "type": "number"
-            },
-            {
-              "id": "a83ed042-3344-582f-9a46-e65a6a394cf1",
-              "name": "xrplDustMaxDrops",
-              "value": 10,
-              "type": "number"
-            },
-            {
-              "id": "2904651b-0946-59d1-9769-165454f348cf",
-              "name": "alertOnZeroValueIncoming",
-              "value": true,
-              "type": "boolean"
-            },
-            {
-              "id": "807526f9-82d1-55e9-8fa7-445db7fcc963",
-              "name": "alertOnOutgoingTransfers",
-              "value": false,
-              "type": "boolean"
-            },
-            {
-              "id": "6c39eda4-f97d-5020-aea2-c62e8dfd1bc8",
-              "name": "alertWhenQuiet",
-              "value": false,
-              "type": "boolean"
-            },
-            {
-              "id": "bd11775b-a99a-51f1-af01-42a21835122d",
+              "id": "4a8d4624-aaa7-580e-8038-42e312000fee",
               "name": "alertOnFirstRun",
               "value": false,
               "type": "boolean"
             },
             {
-              "id": "59f9595d-dcfd-5b92-9eab-e3e76d36c988",
-              "name": "baselineNotice",
-              "value": true,
+              "id": "f2a2dda0-e7ca-5c5b-b125-3d543fcef7ea",
+              "name": "alertWhenClean",
+              "value": false,
               "type": "boolean"
+            },
+            {
+              "id": "3a505b9c-7ea5-53da-bf04-541204b14de9",
+              "name": "slackChannel",
+              "value": "#security-alerts",
+              "type": "string"
+            },
+            {
+              "id": "c207fc2c-8b7c-515d-9eef-24424dc59d9e",
+              "name": "escalationEmail",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "48b5ebe8-8403-514b-8ef8-40fa06d8dac7",
+              "name": "googleSheetId",
+              "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "ed0ec12c-87a1-5fcd-8ab2-43369ec9953c",
+              "name": "googleSheetName",
+              "value": "Wallet incidents",
+              "type": "string"
+            },
+            {
+              "id": "febd91ab-d9cd-5e78-b55d-becf911f80a6",
+              "name": "discordWebhookUrl",
+              "value": "",
+              "type": "string"
             }
           ]
         },
-        "includeOtherFields": true,
+        "includeOtherFields": false,
         "options": {}
       },
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        260,
-        680
+        320,
+        320
       ],
-      "id": "fb6fb9b0-82a0-5787-afee-7443a0bb3711",
-      "name": "Watch config"
+      "id": "38faac19-c0a7-55f9-b217-2314c16a5a4c",
+      "name": "Watch Config"
     },
     {
       "parameters": {
-        "jsCode": "// Turns the wallets text into one item per wallet and validates each address.\nconst cfg = $('Watch config').first().json;\nconst lines = String(cfg.wallets || '').split(/[\\n,]+/).map(s => s.trim()).filter(Boolean);\nif (!lines.length) throw new Error('Add at least one wallet in \"Watch config\", one per line, like evm:0x... or xrpl:r...');\nconst out = [];\nfor (const line of lines) {\n  const m = line.match(/^(evm|xrpl)\\s*:\\s*(\\S+)$/i);\n  if (!m) throw new Error('Cannot read wallet line \"' + line + '\". Use evm:0x... or xrpl:r...');\n  const chain = m[1].toLowerCase();\n  const address = m[2];\n  if (chain === 'evm' && !/^0x[0-9a-fA-F]{40}$/.test(address)) throw new Error('Not a valid EVM address: ' + address);\n  if (chain === 'xrpl' && !/^r[1-9A-HJ-NP-Za-km-z]{24,34}$/.test(address)) throw new Error('Not a valid XRPL classic address: ' + address);\n  out.push({ json: { chain, address } });\n}\nreturn out;\n"
+        "content": "## 2. Parallel dual-chain monitoring\nSplits EVM and XRPL wallets cleanly. Either chain can be omitted without stalling the merge. Read-only public JSON-RPC calls only.",
+        "height": 1180,
+        "width": 1760,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        620,
+        -260
+      ],
+      "id": "511b3f0d-bcbf-508e-9ad9-79b34bf57eb1",
+      "name": "Section 2: dual-chain monitoring"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Parses and validates public wallet addresses from \"Watch Config\".\n// Read-only: never paste private keys, seed phrases, or secrets.\nconst cfg = $('Watch Config').first().json;\nconst lines = String(cfg.wallets || '').split(/[\\n,]+/).map(s => s.trim()).filter(Boolean);\nif (!lines.length) {\n  throw new Error('Add at least one public wallet address in \"Watch Config\", one per line as evm:0x... or xrpl:r...');\n}\nconst evmSeen = new Set();\nconst xrplSeen = new Set();\nconst evmWallets = [];\nconst xrplWallets = [];\n\nfor (const line of lines) {\n  const m = line.match(/^(evm|xrpl)\\s*:\\s*(\\S+)$/i);\n  if (!m) throw new Error('Cannot read wallet line \"' + line + '\". Use evm:0x... or xrpl:r...');\n  const chain = m[1].toLowerCase();\n  const address = m[2];\n  if (chain === 'evm') {\n    if (!/^0x[0-9a-fA-F]{40}$/.test(address)) throw new Error('Not a valid EVM address: ' + address);\n    const key = address.toLowerCase();\n    if (evmSeen.has(key)) continue;\n    evmSeen.add(key);\n    evmWallets.push({ chain: 'evm', address, key: 'evm:' + key });\n  } else {\n    if (!/^r[1-9A-HJ-NP-Za-km-z]{24,34}$/.test(address)) throw new Error('Not a valid XRPL classic address: ' + address);\n    if (xrplSeen.has(address)) continue;\n    xrplSeen.add(address);\n    xrplWallets.push({ chain: 'xrpl', address, key: 'xrpl:' + address });\n  }\n}\n\nreturn [{ json: {\n  evmWallets,\n  xrplWallets,\n  hasEvm: evmWallets.length > 0,\n  hasXrpl: xrplWallets.length > 0,\n  totalWallets: evmWallets.length + xrplWallets.length,\n} }];\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        560,
-        680
+        680,
+        320
       ],
-      "id": "2a4e8a44-76f3-54c0-8cc1-d8cb2fffbca6",
-      "name": "List wallets to watch"
-    },
-    {
-      "parameters": {
-        "options": {}
-      },
-      "type": "n8n-nodes-base.splitInBatches",
-      "typeVersion": 3,
-      "position": [
-        800,
-        680
-      ],
-      "id": "ba2975fb-a861-5a38-bfa1-8b3a10c32e77",
-      "name": "One wallet at a time"
-    },
-    {
-      "parameters": {
-        "jsCode": "// Reads public, read-only chain data for one wallet. Nothing is signed or sent to the chain.\nconst w = $input.first().json;\nconst cfg = $('Watch config').first().json;\nconst state = $getWorkflowStaticData('global');\nstate.cursors = state.cursors || {};\nconst key = w.chain + ':' + (w.chain === 'evm' ? w.address.toLowerCase() : w.address);\n\nasync function rpc(url, method, params) {\n  const r = await this.helpers.httpRequest({\n    method: 'POST', url, body: { jsonrpc: '2.0', id: 1, method, params }, json: true, timeout: 30000,\n  });\n  if (r && r.error) throw new Error(method + ': ' + (r.error.message || JSON.stringify(r.error)) + (r.error.data ? ' ' + r.error.data : ''));\n  return r.result;\n}\n\nconst result = { chain: w.chain, address: w.address, key, fetchError: null, gap: null };\n\ntry {\n  if (w.chain === 'evm') {\n    const url = String(cfg.evmRpcUrl || '').trim();\n    if (!/^https:\\/\\//.test(url)) throw new Error('Set evmRpcUrl in \"Watch config\" to an https JSON-RPC endpoint.');\n    const latest = parseInt(await rpc.call(this, url, 'eth_blockNumber', []), 16);\n    const maxRange = Math.max(10, Math.min(Number(cfg.evmMaxBlockRange) || 700, 1400));\n    const lookback = Math.max(1, Number(cfg.evmFirstRunLookbackBlocks) || 300);\n    const prev = state.cursors[key];\n    let from = prev ? prev + 1 : Math.max(0, latest - lookback);\n    const to = latest;\n    if (from > to) {\n      Object.assign(result, { fromBlock: from, toBlock: to, incoming: [], outgoing: [], cursor: prev });\n      return [{ json: result }];\n    }\n    if (to - from + 1 > maxRange) {\n      result.gap = 'Only the last ' + maxRange + ' blocks were checked' + (prev ? '. Older blocks since the last run were skipped.' : ' on this first run.');\n      from = to - maxRange + 1;\n    }\n    const topicAddr = '0x' + '0'.repeat(24) + w.address.slice(2).toLowerCase();\n    const TRANSFER = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';\n    const range = { fromBlock: '0x' + from.toString(16), toBlock: '0x' + to.toString(16) };\n    const incoming = await rpc.call(this, url, 'eth_getLogs', [Object.assign({}, range, { topics: [TRANSFER, null, topicAddr] })]);\n    const outgoing = await rpc.call(this, url, 'eth_getLogs', [Object.assign({}, range, { topics: [TRANSFER, topicAddr] })]);\n    Object.assign(result, { fromBlock: from, toBlock: to, incoming, outgoing, cursor: to });\n  } else {\n    const url = String(cfg.xrplRpcUrl || '').trim();\n    if (!/^https:\\/\\//.test(url)) throw new Error('Set xrplRpcUrl in \"Watch config\" to an https XRPL JSON-RPC endpoint.');\n    const r = await this.helpers.httpRequest({\n      method: 'POST', url, json: true, timeout: 30000,\n      body: { method: 'account_tx', params: [{ account: w.address, limit: 200, ledger_index_min: -1, ledger_index_max: -1 }] },\n    });\n    const res = r && r.result;\n    if (!res || res.status === 'error') throw new Error('account_tx: ' + ((res && (res.error_message || res.error)) || 'unexpected response'));\n    const txs = res.transactions || [];\n    const newest = txs.length ? Math.max(...txs.map(t => Number((t.tx || t.tx_json || t).ledger_index || 0))) : (state.cursors[key] || 0);\n    Object.assign(result, { transactions: txs, cursor: newest, previousCursor: state.cursors[key] || null });\n  }\n} catch (e) {\n  result.fetchError = String(e.message || e);\n}\nreturn [{ json: result }];\n"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        800,
-        900
-      ],
-      "id": "6e4dc05b-ad12-5ab6-ba82-845b33e48e7e",
-      "name": "Read recent wallet activity"
-    },
-    {
-      "parameters": {
-        "jsCode": "// Classifies new wallet activity and builds the alert text. Full addresses are always shown.\nconst cfg = $('Watch config').first().json;\nconst data = $input.first().json;\nconst state = $getWorkflowStaticData('global');\nstate.cursors = state.cursors || {};\nstate.known = state.known || {};\nstate.alerted = state.alerted || {};\n\nconst key = data.key;\nconst known = new Set(state.known[key] || []);\nconst established = new Set(known); // counterparties learned on earlier runs\nconst alerted = new Set(state.alerted[key] || []);\nconst lookN = Math.max(2, Math.min(Number(cfg.lookalikeChars) || 4, 10));\nconst alerts = [];\nconst notes = [];\nconst firstRunWallet = state.cursors[key] === undefined;\nconst baseline = firstRunWallet && cfg.alertOnFirstRun !== true;\n\nfunction lookalike(a, b, evm) {\n  if (!a || !b) return false;\n  const x = evm ? a.toLowerCase() : a;\n  const y = evm ? b.toLowerCase() : b;\n  if (x === y) return false;\n  return x.slice(0, evm ? lookN + 2 : lookN) === y.slice(0, evm ? lookN + 2 : lookN) && x.slice(-lookN) === y.slice(-lookN);\n}\n// Returns the established counterparty that addr looks like, or null.\n// Only established counterparties (seen on an earlier run) count as the \"real\" address,\n// so a payment to the real address is not flagged just because a look-alike exists.\nfunction matchKnown(addr, evm) {\n  for (const k of established) if (lookalike(addr, k, evm)) return k;\n  return null;\n}\n// First run only: no established counterparties yet. Returns another counterparty from this\n// window that addr looks like, so look-alike pairs are still surfaced once.\nfunction matchWindow(addr, evm) {\n  if (established.size) return null;\n  for (const k of known) if (lookalike(addr, k, evm)) return k;\n  return null;\n}\nfunction push(a) {\n  if (alerted.has(a.id)) return;\n  alerts.push(a);\n}\n\nif (data.fetchError) {\n  notes.push('Could not read ' + data.chain + ' data: ' + data.fetchError);\n} else if (data.chain === 'evm') {\n  const me = data.address.toLowerCase();\n  const explorer = String(cfg.evmExplorerTxUrl || 'https://etherscan.io/tx/').trim();\n  const dustMax = BigInt(Math.max(0, Number(cfg.evmDustMaxRawUnits) || 0));\n  const zeroIn = cfg.alertOnZeroValueIncoming !== false;\n  const outOn = cfg.alertOnOutgoingTransfers === true;\n  const incoming = (data.incoming || []).filter(l => l.topics && l.topics.length === 3 && !l.removed);\n  const outgoing = (data.outgoing || []).filter(l => l.topics && l.topics.length === 3 && !l.removed);\n  const topicToAddr = t => '0x' + t.slice(-40);\n  const value = l => { try { return BigInt(l.data && l.data !== '0x' ? l.data : '0x0'); } catch (e) { return 0n; } };\n  const newKnown = new Set();\n  // learn counterparties from nonzero transfers in this window first\n  for (const l of incoming) { const f = topicToAddr(l.topics[1]).toLowerCase(); if (value(l) > 0n && f !== me) known.add(f); }\n  for (const l of outgoing) { const t = topicToAddr(l.topics[2]).toLowerCase(); if (value(l) > 0n && t !== me) known.add(t); }\n\n  for (const l of incoming) {\n    const from = topicToAddr(l.topics[1]);\n    const v = value(l);\n    const id = l.transactionHash + ':' + l.logIndex;\n    const base = { id, token: l.address, tx: l.transactionHash, block: parseInt(l.blockNumber, 16), link: explorer + l.transactionHash, counterparty: from };\n    if (from.toLowerCase() === me) continue; // self transfers\n    if (v === 0n) {\n      const m = matchKnown(from, true);\n      const w = m ? null : matchWindow(from, true);\n      if (zeroIn) push(Object.assign({ kind: m ? 'zero-value transfer from a look-alike' : 'zero-value incoming transfer', level: m ? 'high' : 'medium',\n        detail: 'Received 0 tokens from ' + from + (m ? ', which copies the start and end of known counterparty ' + m : '') + (w ? '. It copies the start and end of ' + w + ', another counterparty in this window' : '') }, base));\n      continue;\n    }\n    if (dustMax > 0n && v <= dustMax) {\n      push(Object.assign({ kind: 'dust incoming transfer', level: 'low', detail: 'Received ' + v.toString() + ' raw units from ' + from }, base));\n    }\n    const m = matchKnown(from, true);\n    const w = m ? null : matchWindow(from, true);\n    if (m) push(Object.assign({ kind: 'incoming transfer from a look-alike', level: 'high', detail: 'Sender ' + from + ' copies the start and end of known counterparty ' + m + ' but is a different address' }, base));\n    else if (w) push(Object.assign({ kind: 'look-alike pair among counterparties', level: 'medium', detail: 'Sender ' + from + ' copies the start and end of ' + w + ', another counterparty in this first window. Check which one is real.' }, base));\n    newKnown.add(from.toLowerCase());\n  }\n  for (const l of outgoing) {\n    const to = topicToAddr(l.topics[2]);\n    const v = value(l);\n    const id = l.transactionHash + ':' + l.logIndex;\n    const base = { id, token: l.address, tx: l.transactionHash, block: parseInt(l.blockNumber, 16), link: explorer + l.transactionHash, counterparty: to };\n    if (to.toLowerCase() === me) continue;\n    if (v === 0n) {\n      const m = matchKnown(to, true);\n      const w = m ? null : matchWindow(to, true);\n      push(Object.assign({ kind: m ? 'fake-looking zero-value outgoing transfer to a look-alike' : 'zero-value outgoing transfer', level: m ? 'high' : 'medium',\n        detail: 'History shows 0 tokens sent to ' + to + (m ? ', which copies the start and end of known counterparty ' + m : '') + (w ? '. It copies the start and end of ' + w + ', another counterparty in this window' : '') + '. Zero-value transfers can be created by someone else.' }, base));\n      continue;\n    }\n    const m = matchKnown(to, true);\n    const w = m ? null : matchWindow(to, true);\n    if (m) push(Object.assign({ kind: 'outgoing transfer to a look-alike', level: 'high', detail: 'Sent to ' + to + ', which copies the start and end of known counterparty ' + m + ' but is a different address. Check this payment.' }, base));\n    else if (w) push(Object.assign({ kind: 'look-alike pair among counterparties', level: 'medium', detail: 'Paid ' + to + ', which copies the start and end of ' + w + ', another counterparty in this first window. Check which one is real.' }, base));\n    if (outOn) push(Object.assign({ kind: 'outgoing transfer', level: 'info', detail: 'Sent ' + v.toString() + ' raw units to ' + to }, base));\n    newKnown.add(to.toLowerCase());\n  }\n  for (const k of newKnown) known.add(k);\n  if (data.gap) notes.push(data.gap);\n  notes.push('Checked blocks ' + data.fromBlock + ' to ' + data.toBlock + ': ' + incoming.length + ' incoming and ' + outgoing.length + ' outgoing ERC-20 transfer log(s).');\n} else {\n  const me = data.address;\n  const explorer = String(cfg.xrplExplorerTxUrl || 'https://livenet.xrpl.org/transactions/').trim();\n  const dustDrops = Math.max(0, Number(cfg.xrplDustMaxDrops) || 0);\n  const outOn = cfg.alertOnOutgoingTransfers === true;\n  const firstRun = !data.previousCursor;\n  const newKnown = new Set();\n  let seen = 0;\n  const deliveredOf = t => { const m = t.meta || t.metaData || {}; return m.delivered_amount !== undefined ? m.delivered_amount : m.DeliveredAmount; };\n  const recent = [];\n  for (const t of data.transactions || []) {\n    const tx = t.tx || t.tx_json || t;\n    const meta = t.meta || t.metaData || {};\n    const ledger = Number(tx.ledger_index || 0);\n    if (!firstRun && ledger <= Number(data.previousCursor)) continue;\n    if (meta.TransactionResult && meta.TransactionResult !== 'tesSUCCESS') continue;\n    recent.push(t);\n    if (tx.TransactionType !== 'Payment') continue;\n    const d = deliveredOf(t);\n    const zero = d === '0' || (d && typeof d === 'object' && Number(d.value) === 0);\n    if (zero) continue;\n    if (tx.Destination === me && tx.Account !== me) known.add(tx.Account);\n    if (tx.Account === me && tx.Destination && tx.Destination !== me) known.add(tx.Destination);\n  }\n  for (const t of recent) {\n    const tx = t.tx || t.tx_json || t;\n    const meta = t.meta || t.metaData || {};\n    const ledger = Number(tx.ledger_index || 0);\n    seen++;\n    const type = tx.TransactionType;\n    const hash = tx.hash || t.hash;\n    const id = hash;\n    if (type === 'Payment') {\n      const delivered = meta.delivered_amount !== undefined ? meta.delivered_amount : meta.DeliveredAmount;\n      const base = { id, tx: hash, ledger, link: explorer + hash };\n      if (tx.Destination === me && tx.Account !== me) {\n        const from = tx.Account;\n        const isZeroXrp = delivered === '0';\n        const isDustXrp = typeof delivered === 'string' && dustDrops > 0 && Number(delivered) > 0 && Number(delivered) <= dustDrops;\n        const isZeroIou = delivered && typeof delivered === 'object' && Number(delivered.value) === 0;\n        const m = matchKnown(from, false) || matchWindow(from, false);\n        if (isZeroXrp || isZeroIou) push(Object.assign({ kind: 'zero-amount incoming payment', level: m ? 'high' : 'medium', counterparty: from,\n          detail: 'Received 0 from ' + from + (m ? ', which copies the start and end of known counterparty ' + m : '') }, base));\n        else if (isDustXrp) push(Object.assign({ kind: 'dust incoming payment', level: m ? 'high' : 'low', counterparty: from,\n          detail: 'Received ' + delivered + ' drops from ' + from + (m ? ', which copies the start and end of known counterparty ' + m : '') }, base));\n        else if (m) push(Object.assign({ kind: 'incoming payment from a look-alike', level: 'high', counterparty: from,\n          detail: 'Sender ' + from + ' copies the start and end of known counterparty ' + m + ' but is a different address' }, base));\n        if (!isZeroXrp && !isZeroIou) newKnown.add(from);\n      } else if (tx.Account === me && tx.Destination && tx.Destination !== me) {\n        const to = tx.Destination;\n        const m = matchKnown(to, false);\n        const w = m ? null : matchWindow(to, false);\n        if (m) push(Object.assign({ kind: 'outgoing payment to a look-alike', level: 'high', counterparty: to,\n          detail: 'Paid ' + to + ', which copies the start and end of known counterparty ' + m + ' but is a different address. Check this payment.' }, base));\n        else if (w) push(Object.assign({ kind: 'look-alike pair among counterparties', level: 'medium', counterparty: to,\n          detail: 'Paid ' + to + ', which copies the start and end of ' + w + ', another counterparty in this first window. Check which one is real.' }, base));\n        if (outOn) push(Object.assign({ kind: 'outgoing payment', level: 'info', counterparty: to, detail: 'Payment sent to ' + to }, base));\n        newKnown.add(to);\n      }\n    } else if (['AccountSet', 'SetRegularKey', 'SignerListSet', 'AccountDelete'].includes(type) && tx.Account === me) {\n      push({ id, tx: hash, ledger, link: explorer + hash, kind: 'account setting changed: ' + type, level: 'high', counterparty: '',\n        detail: type + ' was submitted by this account. If nobody on your side did this, investigate now.' });\n    }\n  }\n  for (const k of newKnown) known.add(k);\n  notes.push('Checked ' + seen + ' new validated transaction(s) for this account' + (firstRun ? ' (first run: latest history)' : '') + '.');\n}\n\n// persist state only when the read worked\nif (!data.fetchError && data.cursor !== undefined && data.cursor !== null) state.cursors[key] = data.cursor;\nstate.known[key] = Array.from(known).slice(-300);\nfor (const a of alerts) alerted.add(a.id);\nstate.alerted[key] = Array.from(alerted).slice(-1000);\n\nconst order = { high: 0, medium: 1, low: 2, info: 3 };\nalerts.sort((a, b) => order[a.level] - order[b.level]);\nconst label = data.chain === 'evm' ? 'EVM wallet' : 'XRPL account';\nconst groups = [];\nconst gidx = new Map();\nfor (const a of alerts) {\n  const gk = a.kind + '|' + (a.counterparty || '') + '|' + (a.token || '');\n  if (gidx.has(gk)) { groups[gidx.get(gk)].count++; continue; }\n  gidx.set(gk, groups.length);\n  groups.push(Object.assign({ count: 1 }, a));\n}\nconst MAX_LINES = 25;\nconst lines = groups.slice(0, MAX_LINES).map(a => '- [' + a.level.toUpperCase() + '] ' + a.kind + (a.count > 1 ? ' (x' + a.count + ')' : '') + ': ' + a.detail + (a.token ? ' | token contract ' + a.token : '') + ' | ' + a.link);\nif (groups.length > MAX_LINES) lines.push('- ... and ' + (groups.length - MAX_LINES) + ' more. Open the execution in n8n to see the full alerts list.');\nconst summary = ['Wallet watch: ' + label + ' ' + data.address]\n  .concat(baseline ? ['Baseline recorded: ' + alerts.length + ' finding(s) in recent history, not alerted'] : (alerts.length ? [alerts.length + ' new alert(s)'] : ['No new alerts']))\n  .concat(lines)\n  .concat(notes.map(n => 'Note: ' + n))\n  .concat(alerts.length ? ['Reminder: never copy a recipient from wallet history. Compare the full address, and treat zero-value or dust transfers as noise planted by others.'] : [])\n  .join('\\n');\n\nreturn [{ json: {\n  chain: data.chain,\n  address: data.address,\n  baseline,\n  alertCount: baseline ? 0 : alerts.length,\n  baselineFindings: baseline ? alerts.length : 0,\n  alerts: baseline ? [] : alerts,\n  notes: baseline ? notes.concat(['First run: recorded ' + alerts.length + ' finding(s) from recent history as a baseline without alerting.']) : notes,\n  fetchError: data.fetchError,\n  summary,\n} }];\n"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        950,
-        900
-      ],
-      "id": "9a11b9d6-6da8-5701-ae54-fe00402401ee",
-      "name": "Classify poisoning and unusual activity"
-    },
-    {
-      "parameters": {
-        "jsCode": "// Combines per-wallet results into one alert message.\nconst cfg = $('Watch config').first().json;\nconst rows = $input.all().map(i => i.json);\nconst withAlerts = rows.filter(r => r.alertCount > 0);\nconst withErrors = rows.filter(r => r.fetchError);\nconst alertWhenQuiet = cfg.alertWhenQuiet === true;\nconst baseline = rows.some(r => r.baseline);\nconst sendAlert = withAlerts.length > 0 || withErrors.length > 0 || alertWhenQuiet || (baseline && cfg.baselineNotice !== false);\nconst parts = (withAlerts.length || withErrors.length || alertWhenQuiet) ? rows.filter(r => r.alertCount > 0 || r.fetchError || alertWhenQuiet) : rows;\nconst summary = (baseline ? 'Wallet poisoning watch: first run recorded a baseline for ' + rows.filter(r => r.baseline).length + ' wallet(s). No alerts are sent for activity that happened before the watch started. Future runs alert on new activity.\\n\\n' : '') + 'Wallet poisoning watch: ' + rows.length + ' wallet(s) checked, ' + withAlerts.length + ' with new alerts\\n\\n' + parts.map(r => r.summary).join('\\n\\n');\nreturn [{ json: { sendAlert, walletsChecked: rows.length, walletsWithAlerts: withAlerts.length, results: rows, summary, alertPayload: { text: summary, content: summary.slice(0, 1900) }, alertWebhookUrl: cfg.alertWebhookUrl } }];\n"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1100,
-        680
-      ],
-      "id": "bca4856f-3e66-5717-9cf8-c358114c05bd",
-      "name": "Combine wallet results"
+      "id": "7b742e26-70fe-500c-9923-474d7e2b7400",
+      "name": "Parse and split wallets"
     },
     {
       "parameters": {
@@ -318,8 +242,8 @@
           },
           "conditions": [
             {
-              "id": "21b00203-a0db-561b-aee4-7f51c9f57588",
-              "leftValue": "={{ $json.sendAlert }}",
+              "id": "927f3a3c-9302-5d40-b3c7-9bdcf42f8135",
+              "leftValue": "={{ $json.hasEvm }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -335,19 +259,569 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1360,
-        680
+        940,
+        120
       ],
-      "id": "38fbfe18-8969-52c8-a9cc-b849c8b4891a",
-      "name": "Anything to report?"
+      "id": "6286d252-a585-5b04-8a8d-9312885e4d33",
+      "name": "Any EVM wallets?"
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $json.alertWebhookUrl }}",
+        "url": "={{ $('Watch Config').first().json.evmRpcUrl }}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify($json.alertPayload) }}",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_blockNumber', params: [] }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 30000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 250
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        20
+      ],
+      "id": "df9785b5-83c0-58ab-8125-a8e235cd6716",
+      "name": "Fetch EVM latest block",
+      "onError": "continueRegularOutput",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Builds eth_getLogs JSON-RPC payloads per EVM wallet using the latest block and saved cursor.\nconst cfg = $('Watch Config').first().json;\nconst parsed = $('Parse and split wallets').first().json;\nconst blkResp = $input.first().json || {};\nconst blkBody = blkResp.body !== undefined ? blkResp.body : blkResp;\n\nif (blkResp.error && blkResp.statusCode === undefined) {\n  throw new Error('Could not reach EVM RPC: ' + (blkResp.error.message || 'no response'));\n}\nif (!blkBody || !blkBody.result) {\n  const errMsg = blkBody && blkBody.error ? (blkBody.error.message || JSON.stringify(blkBody.error)) : ('HTTP ' + blkResp.statusCode);\n  throw new Error('EVM eth_blockNumber failed: ' + errMsg);\n}\n\nconst latest = parseInt(String(blkBody.result), 16);\nconst maxRange = Math.max(10, Math.min(Number(cfg.evmMaxBlockRange) || 500, 1400));\nconst lookback = Math.max(1, Number(cfg.evmFirstRunLookbackBlocks) || 200);\nconst state = $getWorkflowStaticData('global');\nstate.cursors = state.cursors || {};\n\nconst TRANSFER = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';\nconst APPROVAL = '0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925';\nconst APPROVAL_ALL = '0x17307eab39ab6107e8899845ad3d59bd9653f200f220920489ca2b5937696c31';\n\nconst out = [];\nfor (const w of parsed.evmWallets) {\n  const prev = state.cursors[w.key];\n  let from = prev ? prev + 1 : Math.max(0, latest - lookback);\n  const to = latest;\n  let gap = null;\n  let skipRange = false;\n  if (from > to) {\n    skipRange = true;\n    from = to;\n  } else if (to - from + 1 > maxRange) {\n    gap = 'Only the last ' + maxRange + ' blocks were checked' + (prev ? '. Older blocks since the last run were skipped.' : ' on this first run.');\n    from = to - maxRange + 1;\n  }\n  const topicAddr = '0x' + '0'.repeat(24) + w.address.slice(2).toLowerCase();\n  const range = { fromBlock: '0x' + from.toString(16), toBlock: '0x' + to.toString(16) };\n  out.push({ json: {\n    chain: 'evm',\n    address: w.address,\n    key: w.key,\n    fromBlock: from,\n    toBlock: to,\n    cursor: to,\n    gap,\n    skipRange,\n    inBody: { jsonrpc: '2.0', id: 1, method: 'eth_getLogs', params: [Object.assign({}, range, { topics: [TRANSFER, null, topicAddr] })] },\n    outBody: { jsonrpc: '2.0', id: 2, method: 'eth_getLogs', params: [Object.assign({}, range, { topics: [TRANSFER, topicAddr] })] },\n    approvalBody: { jsonrpc: '2.0', id: 3, method: 'eth_getLogs', params: [Object.assign({}, range, { topics: [[APPROVAL, APPROVAL_ALL], topicAddr] })] },\n  } });\n}\nreturn out;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1460,
+        20
+      ],
+      "id": "7a8712f8-d905-5e75-a93c-a4dd595b1eeb",
+      "name": "Build EVM log queries"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Watch Config').first().json.evmRpcUrl }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.inBody) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 30000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 250
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1720,
+        20
+      ],
+      "id": "9b219fa5-4ca5-5203-b44f-f7ed4595ee80",
+      "name": "Fetch EVM Transfer logs",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Watch Config').first().json.evmRpcUrl }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Build EVM log queries').item.json.approvalBody) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 30000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 250
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1980,
+        20
+      ],
+      "id": "1489f69b-ad9e-5cc2-bbb3-8fd2c030d1a1",
+      "name": "Fetch EVM Approval logs",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Pairs incoming Transfer logs, Approval/ApprovalForAll logs, and fetches outgoing Transfer logs per EVM wallet.\nconst cfg = $('Watch Config').first().json;\nconst queries = $('Build EVM log queries').all().map(i => i.json);\nconst inResps = $('Fetch EVM Transfer logs').all().map(i => i.json);\nconst appResps = $input.all().map(i => i.json);\nconst rpcUrl = String(cfg.evmRpcUrl || '').trim();\n\nfunction unwrap(r, label) {\n  if (!r) return { logs: [], err: label + ': no response' };\n  if (r.error && r.statusCode === undefined) return { logs: [], err: label + ': ' + (r.error.message || 'request failed') };\n  const b = r.body !== undefined ? r.body : r;\n  if (b && b.error) return { logs: [], err: label + ': ' + (b.error.message || JSON.stringify(b.error)) };\n  if (b && Array.isArray(b.result)) return { logs: b.result, err: null };\n  return { logs: [], err: label + ': unexpected response (HTTP ' + r.statusCode + ')' };\n}\n\nconst wallets = [];\nfor (let i = 0; i < queries.length; i++) {\n  const q = queries[i];\n  const errs = [];\n  let incoming = [];\n  let outgoing = [];\n  let approvals = [];\n  if (!q.skipRange) {\n    const uIn = unwrap(inResps[i], 'incoming Transfer');\n    if (uIn.err) errs.push(uIn.err); else incoming = uIn.logs;\n    const uApp = unwrap(appResps[i], 'Approval');\n    if (uApp.err) errs.push(uApp.err); else approvals = uApp.logs;\n    try {\n      const rOut = await this.helpers.httpRequest({ method: 'POST', url: rpcUrl, body: q.outBody, json: true, timeout: 30000 });\n      if (rOut && rOut.error) errs.push('outgoing Transfer: ' + (rOut.error.message || JSON.stringify(rOut.error)));\n      else if (rOut && Array.isArray(rOut.result)) outgoing = rOut.result;\n    } catch (e) {\n      errs.push('outgoing Transfer: ' + (e.message || 'request failed'));\n    }\n  }\n  wallets.push({\n    chain: 'evm',\n    address: q.address,\n    key: q.key,\n    fromBlock: q.fromBlock,\n    toBlock: q.toBlock,\n    cursor: q.cursor,\n    gap: q.gap,\n    incoming,\n    outgoing,\n    approvals,\n    fetchError: errs.length ? errs.join('; ') : null,\n  });\n}\nreturn [{ json: { chain: 'evm', skipped: false, wallets } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2220,
+        20
+      ],
+      "id": "32b59bb7-24c0-5e49-8511-a830fa74f2f3",
+      "name": "Collect EVM results"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: { chain: 'evm', skipped: true, wallets: [] } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1460,
+        240
+      ],
+      "id": "d8feddc3-e9c7-5fcd-abc0-8e84b9bfcb3e",
+      "name": "No EVM wallets"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d8012f26-d6e1-5678-9e88-ed18be995a02",
+              "leftValue": "={{ $json.hasXrpl }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        940,
+        560
+      ],
+      "id": "195b34de-8d28-5ef7-a4d7-038a8ce833ac",
+      "name": "Any XRPL wallets?"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "xrplWallets",
+        "include": "noOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        480
+      ],
+      "id": "decd9cbf-3371-5dbe-8076-5ad9070719b2",
+      "name": "Split XRPL wallets"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Watch Config').first().json.xrplRpcUrl }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ method: 'account_tx', params: [{ account: $json.address, limit: 100, ledger_index_min: -1, ledger_index_max: -1 }] }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 30000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 250
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1460,
+        480
+      ],
+      "id": "e25a1456-03d0-5669-870b-7fb9db08ca24",
+      "name": "Fetch XRPL account_tx",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Watch Config').first().json.xrplRpcUrl }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ method: 'account_info', params: [{ account: $('Split XRPL wallets').item.json.address, ledger_index: 'validated', signer_lists: true }] }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 30000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 250
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1720,
+        480
+      ],
+      "id": "50bbf175-72d6-5f50-b140-67b1afb615f9",
+      "name": "Fetch XRPL account_info",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Pairs account_tx and account_info responses per XRPL wallet.\nconst listed = $('Split XRPL wallets').all().map(i => i.json);\nconst txResps = $('Fetch XRPL account_tx').all().map(i => i.json);\nconst infoResps = $input.all().map(i => i.json);\n\nconst wallets = [];\nfor (let i = 0; i < listed.length; i++) {\n  const w = listed[i];\n  const errs = [];\n  let transactions = [];\n  let accountData = null;\n\n  const rTx = txResps[i] || {};\n  const bTx = rTx.body !== undefined ? rTx.body : rTx;\n  if (rTx.error && rTx.statusCode === undefined) errs.push('account_tx: ' + (rTx.error.message || 'request failed'));\n  else if (bTx && bTx.result && bTx.result.status === 'success') transactions = Array.isArray(bTx.result.transactions) ? bTx.result.transactions : [];\n  else if (bTx && bTx.result && bTx.result.error === 'actNotFound') errs.push('XRPL account not found or unfunded on this network');\n  else errs.push('account_tx: ' + ((bTx && bTx.result && (bTx.result.error_message || bTx.result.error)) || ('HTTP ' + rTx.statusCode)));\n\n  const rInfo = infoResps[i] || {};\n  const bInfo = rInfo.body !== undefined ? rInfo.body : rInfo;\n  if (rInfo.error && rInfo.statusCode === undefined) errs.push('account_info: ' + (rInfo.error.message || 'request failed'));\n  else if (bInfo && bInfo.result && bInfo.result.status === 'success' && bInfo.result.account_data) accountData = bInfo.result.account_data;\n  else if (bInfo && bInfo.result && bInfo.result.error !== 'actNotFound') errs.push('account_info: ' + ((bInfo.result.error_message || bInfo.result.error) || ('HTTP ' + rInfo.statusCode)));\n\n  const ledgers = transactions.map(t => Number((t.tx || t.tx_json || {}).ledger_index || t.ledger_index || 0)).filter(n => n > 0);\n  const cursor = ledgers.length ? Math.max(...ledgers) : null;\n\n  wallets.push({\n    chain: 'xrpl',\n    address: w.address,\n    key: w.key,\n    transactions,\n    accountData,\n    cursor,\n    fetchError: errs.length ? errs.join('; ') : null,\n  });\n}\nreturn [{ json: { chain: 'xrpl', skipped: false, wallets } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        480
+      ],
+      "id": "cc7b4e2e-f105-5ae5-ba58-fcc7c9b1142e",
+      "name": "Collect XRPL results"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: { chain: 'xrpl', skipped: true, wallets: [] } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1460,
+        700
+      ],
+      "id": "8650b03f-600f-58ae-a485-52662c060142",
+      "name": "No XRPL wallets"
+    },
+    {
+      "parameters": {
+        "content": "## 3. Threat classification, baseline and dedupe\nMerges EVM and XRPL data, flags Critical account/approval changes, High lookalike spoofing and dust, tracks known counterparties and skips seen txs.",
+        "height": 970,
+        "width": 840,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2440,
+        -260
+      ],
+      "id": "aa9217d3-429f-5f0d-a1a8-04ba7d9d3f45",
+      "name": "Section 3: threat classification"
+    },
+    {
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 2
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2500,
+        320
+      ],
+      "id": "f0d3f2ab-0ea5-5187-a5c9-f2357d74416f",
+      "name": "Merge chain results"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Classifies EVM and XRPL activity into Critical, High, and Medium/Info tiers.\n// Maintains per-wallet baseline (known counterparties, cursors, XRPL account_info snapshot, seen event IDs)\n// in workflow static data so the first run records a baseline cleanly and repeats never re-alert.\nconst cfg = $('Watch Config').first().json;\nconst batches = $input.all().map(i => i.json);\nconst allWallets = [];\nfor (const b of batches) if (Array.isArray(b.wallets)) for (const w of b.wallets) allWallets.push(w);\n\nconst BT = String.fromCharCode(96);\nconst truthy = v => v === true || String(v).toLowerCase() === 'true';\nconst prefixLen = Math.max(2, Math.min(Number(cfg.lookalikePrefixChars) || 4, 10));\nconst suffixLen = Math.max(2, Math.min(Number(cfg.lookalikeSuffixChars) || 4, 10));\nconst dustThreshold = Number(cfg.dustValueThreshold) >= 0 ? Number(cfg.dustValueThreshold) : 0.01;\nconst alertOnFirstRun = truthy(cfg.alertOnFirstRun);\nconst evmExplorer = String(cfg.evmExplorerTxBase || 'https://etherscan.io/tx/').trim();\nconst xrplExplorer = String(cfg.xrplExplorerTxBase || 'https://livenet.xrpl.org/transactions/').trim();\n\nconst state = $getWorkflowStaticData('global');\nstate.cursors = state.cursors || {};\nstate.known = state.known || {};\nstate.alerted = state.alerted || {};\nstate.accountInfo = state.accountInfo || {};\n\nconst APPROVAL_TOPIC = '0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925';\nconst APPROVAL_ALL_TOPIC = '0x17307eab39ab6107e8899845ad3d59bd9653f200f220920489ca2b5937696c31';\nconst HIGH_ALLOWANCE = (1n << 128n);\nconst ZERO_ADDR = '0x0000000000000000000000000000000000000000';\n\nfunction topicToAddr(t) {\n  return t && t.length >= 42 ? '0x' + t.slice(-40).toLowerCase() : '';\n}\nfunction parseBig(hex) {\n  try { return hex && hex !== '0x' ? BigInt(hex) : 0n; } catch (e) { return 0n; }\n}\nfunction hexToText(h) {\n  try {\n    const s = String(h || '').replace(/^0x/, '');\n    if (!s || s.length % 2 !== 0) return '';\n    return Buffer.from(s, 'hex').toString('utf8').replace(/[\\x00-\\x1f\\x7f]/g, ' ').trim();\n  } catch (e) { return ''; }\n}\nfunction lookalikeEvm(addr, pool) {\n  const a = addr.toLowerCase();\n  const body = a.slice(2);\n  for (const real of pool) {\n    const r = real.toLowerCase();\n    if (r === a) continue;\n    const rb = r.slice(2);\n    if (body.slice(0, prefixLen) === rb.slice(0, prefixLen) && body.slice(-suffixLen) === rb.slice(-suffixLen)) return real;\n  }\n  return null;\n}\nfunction lookalikeXrpl(addr, pool) {\n  for (const real of pool) {\n    if (real === addr) continue;\n    if (addr.slice(0, prefixLen + 1) === real.slice(0, prefixLen + 1) && addr.slice(-suffixLen) === real.slice(-suffixLen)) return real;\n  }\n  return null;\n}\n\nconst allEvents = [];\nconst fetchErrors = [];\nlet baselineWallets = 0;\n\nfor (const w of allWallets) {\n  const key = w.key;\n  const firstRun = state.cursors[key] === undefined;\n  const baseline = firstRun && !alertOnFirstRun;\n  if (baseline) baselineWallets++;\n  const known = new Set(state.known[key] || []);\n  const alerted = new Set(state.alerted[key] || []);\n  const newKnown = new Set();\n  const events = [];\n\n  if (w.fetchError) fetchErrors.push(w.address + ': ' + w.fetchError);\n\n  function addEvent(ev) {\n    if (alerted.has(ev.id)) return;\n    events.push(ev);\n  }\n\n  if (w.chain === 'evm') {\n    const me = w.address.toLowerCase();\n    for (const log of w.outgoing || []) {\n      const to = topicToAddr(log.topics && log.topics[2]);\n      if (to && to !== me && to !== ZERO_ADDR) newKnown.add(to);\n    }\n    const pool = new Set([me, ...known]);\n\n    for (const log of w.incoming || []) {\n      const from = topicToAddr(log.topics && log.topics[1]);\n      if (!from || from === me || from === ZERO_ADDR) continue;\n      const val = parseBig(log.data);\n      const tx = log.transactionHash || '';\n      const id = 'evm:' + tx + ':' + (log.logIndex || '0');\n      const link = evmExplorer + tx;\n      const spoof = lookalikeEvm(from, pool);\n\n      if (spoof) {\n        addEvent({\n          id, tier: 'high', chain: 'evm', wallet: w.address, kind: 'Lookalike address spoofing',\n          counterparty: from, realMatch: spoof, token: log.address || '', tx, link,\n          detail: 'Incoming token transfer from lookalike address ' + from + ' mimicking known address ' + spoof + ' (first ' + prefixLen + ' and last ' + suffixLen + ' hex chars match).',\n        });\n      } else if (val === 0n) {\n        addEvent({\n          id, tier: 'high', chain: 'evm', wallet: w.address, kind: 'Zero-value token transfer',\n          counterparty: from, realMatch: '', token: log.address || '', tx, link,\n          detail: 'Zero-value ERC-20 Transfer from ' + from + ' (common address poisoning bait).',\n        });\n      } else if (val <= 10000n) {\n        addEvent({\n          id, tier: 'high', chain: 'evm', wallet: w.address, kind: 'Dust token transfer',\n          counterparty: from, realMatch: '', token: log.address || '', tx, link,\n          detail: 'Tiny raw-unit ERC-20 transfer (' + val.toString() + ' base units) from ' + from + '.',\n        });\n      }\n    }\n\n    for (const log of w.outgoing || []) {\n      const to = topicToAddr(log.topics && log.topics[2]);\n      if (!to || to === me || to === ZERO_ADDR) continue;\n      const spoof = lookalikeEvm(to, pool);\n      if (spoof) {\n        const tx = log.transactionHash || '';\n        const id = 'evm:out:' + tx + ':' + (log.logIndex || '0');\n        addEvent({\n          id, tier: 'high', chain: 'evm', wallet: w.address, kind: 'Outgoing transfer to lookalike address',\n          counterparty: to, realMatch: spoof, token: log.address || '', tx, link: evmExplorer + tx,\n          detail: 'Outgoing ERC-20 transfer to ' + to + ', which mimics known address ' + spoof + '.',\n        });\n      }\n    }\n\n    for (const log of w.approvals || []) {\n      const t0 = (log.topics && log.topics[0] || '').toLowerCase();\n      const spender = topicToAddr(log.topics && log.topics[2]);\n      const tx = log.transactionHash || '';\n      const id = 'evm:app:' + tx + ':' + (log.logIndex || '0');\n      const link = evmExplorer + tx;\n      if (t0 === APPROVAL_ALL_TOPIC) {\n        const approved = parseBig(log.data) !== 0n;\n        if (approved) {\n          addEvent({\n            id, tier: 'critical', chain: 'evm', wallet: w.address, kind: 'ERC-721/1155 ApprovalForAll granted',\n            counterparty: spender, realMatch: '', token: log.address || '', tx, link,\n            detail: 'Operator ' + spender + ' was granted ApprovalForAll on contract ' + (log.address || '') + '.',\n          });\n        }\n      } else if (t0 === APPROVAL_TOPIC) {\n        const allowance = parseBig(log.data);\n        if (allowance >= HIGH_ALLOWANCE) {\n          addEvent({\n            id, tier: 'critical', chain: 'evm', wallet: w.address, kind: 'Unlimited or high-value ERC-20 Approval',\n            counterparty: spender, realMatch: '', token: log.address || '', tx, link,\n            detail: 'Spender ' + spender + ' received an unlimited/high allowance on token contract ' + (log.address || '') + '.',\n          });\n        } else if (allowance > 0n) {\n          addEvent({\n            id, tier: 'medium', chain: 'evm', wallet: w.address, kind: 'ERC-20 Approval granted',\n            counterparty: spender, realMatch: '', token: log.address || '', tx, link,\n            detail: 'Spender ' + spender + ' received a finite allowance on token contract ' + (log.address || '') + '.',\n          });\n        }\n      }\n    }\n\n    for (const k of newKnown) known.add(k);\n  } else {\n    const me = w.address;\n    const prevCursor = state.cursors[key] || 0;\n    const pool = new Set([me, ...known]);\n\n    if (w.accountData) {\n      const snap = {\n        regularKey: w.accountData.RegularKey || '',\n        flags: Number(w.accountData.Flags || 0),\n        signerCount: Array.isArray(w.accountData.signer_lists) ? w.accountData.signer_lists.length : 0,\n      };\n      const prevSnap = state.accountInfo[key];\n      if (prevSnap && !firstRun) {\n        if (prevSnap.regularKey !== snap.regularKey) {\n          addEvent({\n            id: 'xrpl:info:regkey:' + me + ':' + snap.regularKey, tier: 'critical', chain: 'xrpl', wallet: me,\n            kind: 'XRPL RegularKey changed', counterparty: snap.regularKey, realMatch: '', token: '', tx: '', link: xrplExplorer,\n            detail: 'RegularKey changed from \"' + (prevSnap.regularKey || 'none') + '\" to \"' + (snap.regularKey || 'none') + '\".',\n          });\n        }\n        if (prevSnap.flags !== snap.flags) {\n          addEvent({\n            id: 'xrpl:info:flags:' + me + ':' + snap.flags, tier: 'critical', chain: 'xrpl', wallet: me,\n            kind: 'XRPL account Flags changed', counterparty: '', realMatch: '', token: '', tx: '', link: xrplExplorer,\n            detail: 'Account Flags changed from ' + prevSnap.flags + ' to ' + snap.flags + ' (check Master Key disable / RequireAuth).',\n          });\n        }\n        if (prevSnap.signerCount !== snap.signerCount) {\n          addEvent({\n            id: 'xrpl:info:signers:' + me + ':' + snap.signerCount, tier: 'critical', chain: 'xrpl', wallet: me,\n            kind: 'XRPL SignerList changed', counterparty: '', realMatch: '', token: '', tx: '', link: xrplExplorer,\n            detail: 'SignerList count changed from ' + prevSnap.signerCount + ' to ' + snap.signerCount + '.',\n          });\n        }\n      }\n      state.accountInfo[key] = snap;\n    }\n\n    for (const entry of w.transactions || []) {\n      const tx = entry.tx || entry.tx_json || {};\n      const meta = entry.meta || {};\n      if (!entry.validated && entry.validated !== undefined) continue;\n      if (meta.TransactionResult && meta.TransactionResult !== 'tesSUCCESS') continue;\n      const ledger = Number(tx.ledger_index || entry.ledger_index || 0);\n      if (!firstRun && prevCursor && ledger <= prevCursor) continue;\n      const hash = tx.hash || entry.hash || '';\n      const type = tx.TransactionType || '';\n      const link = xrplExplorer + hash;\n\n      if (type === 'Payment') {\n        if (tx.Account === me && tx.Destination && tx.Destination !== me) {\n          newKnown.add(tx.Destination);\n          const spoof = lookalikeXrpl(tx.Destination, pool);\n          if (spoof) {\n            addEvent({\n              id: 'xrpl:out:' + hash, tier: 'high', chain: 'xrpl', wallet: me, kind: 'Outgoing XRPL payment to lookalike address',\n              counterparty: tx.Destination, realMatch: spoof, token: '', tx: hash, link,\n              detail: 'Outgoing payment to ' + tx.Destination + ', which mimics known address ' + spoof + '.',\n            });\n          }\n        } else if (tx.Destination === me && tx.Account && tx.Account !== me) {\n          const from = tx.Account;\n          const spoof = lookalikeXrpl(from, pool);\n          const amt = meta.delivered_amount !== undefined ? meta.delivered_amount : tx.Amount;\n          const xrp = typeof amt === 'string' ? Number(amt) / 1e6 : null;\n          if (spoof) {\n            addEvent({\n              id: 'xrpl:look:' + hash, tier: 'high', chain: 'xrpl', wallet: me, kind: 'Lookalike XRPL address spoofing',\n              counterparty: from, realMatch: spoof, token: '', tx: hash, link,\n              detail: 'Incoming payment from lookalike address ' + from + ' mimicking known address ' + spoof + '.',\n            });\n          } else if (xrp !== null && xrp <= dustThreshold) {\n            addEvent({\n              id: 'xrpl:dust:' + hash, tier: 'high', chain: 'xrpl', wallet: me, kind: 'XRPL dust payment',\n              counterparty: from, realMatch: '', token: '', tx: hash, link,\n              detail: 'Incoming dust payment of ' + xrp + ' XRP from ' + from + '.',\n            });\n          }\n          if (Array.isArray(tx.Memos) && tx.Memos.length) {\n            const memoTxt = tx.Memos.map(m => hexToText(m.Memo && m.Memo.MemoData)).filter(Boolean).join(' | ').slice(0, 120);\n            if (memoTxt) {\n              addEvent({\n                id: 'xrpl:memo:' + hash, tier: 'medium', chain: 'xrpl', wallet: me, kind: 'XRPL incoming payment with memo',\n                counterparty: from, realMatch: '', token: '', tx: hash, link,\n                detail: 'Memo from ' + from + ' (review carefully, do not open links): ' + memoTxt,\n              });\n            }\n          }\n        }\n      } else if (['SetRegularKey', 'SignerListSet', 'AccountDelete'].includes(type) && tx.Account === me) {\n        addEvent({\n          id: 'xrpl:ctrl:' + hash, tier: 'critical', chain: 'xrpl', wallet: me, kind: 'XRPL account control change: ' + type,\n          counterparty: tx.RegularKey || '', realMatch: '', token: '', tx: hash, link,\n          detail: type + ' submitted by ' + me + '. Verify immediately if unexpected.',\n        });\n      } else if (type === 'AccountSet' && tx.Account === me) {\n        const secFlag = [4, 5, 1, 2, 16].includes(Number(tx.SetFlag)) || [4, 5, 1, 2, 16].includes(Number(tx.ClearFlag));\n        addEvent({\n          id: 'xrpl:aset:' + hash, tier: secFlag ? 'critical' : 'medium', chain: 'xrpl', wallet: me, kind: 'XRPL AccountSet submitted',\n          counterparty: '', realMatch: '', token: '', tx: hash, link,\n          detail: 'AccountSet on ' + me + (tx.SetFlag ? ' SetFlag=' + tx.SetFlag : '') + (tx.ClearFlag ? ' ClearFlag=' + tx.ClearFlag : '') + '.',\n        });\n      } else if (type === 'TrustSet' && tx.Account === me) {\n        const la = tx.LimitAmount || {};\n        addEvent({\n          id: 'xrpl:trust:' + hash, tier: 'medium', chain: 'xrpl', wallet: me, kind: 'XRPL TrustSet modified',\n          counterparty: la.issuer || '', realMatch: '', token: la.currency || '', tx: hash, link,\n          detail: 'Trust line change for currency ' + (la.currency || '?') + ' issuer ' + (la.issuer || '?') + ' limit ' + (la.value || '?') + '.',\n        });\n      }\n    }\n    for (const k of newKnown) known.add(k);\n  }\n\n  if (!w.fetchError && w.cursor !== undefined && w.cursor !== null) state.cursors[key] = w.cursor;\n  state.known[key] = Array.from(known).slice(-300);\n  for (const ev of events) alerted.add(ev.id);\n  state.alerted[key] = Array.from(alerted).slice(-1000);\n\n  if (!baseline) {\n    for (const ev of events) allEvents.push(ev);\n  }\n}\n\nconst tierRank = { critical: 0, high: 1, medium: 2 };\nallEvents.sort((a, b) => tierRank[a.tier] - tierRank[b.tier]);\n\nconst counts = { critical: 0, high: 0, medium: 0 };\nfor (const ev of allEvents) counts[ev.tier]++;\n\nlet route = 'clean';\nif (counts.critical > 0) route = 'critical';\nelse if (counts.high > 0) route = 'high';\nelse if (counts.medium > 0) route = 'medium';\n\nconst checklist = [\n  'Never copy a recipient address from wallet transaction history.',\n  'Compare every character of the full address before signing anything.',\n  'For unexpected EVM Approval or ApprovalForAll events, revoke the spender allowance immediately from a trusted hardware wallet session.',\n  'For unexpected XRPL SetRegularKey, SignerListSet, or AccountSet changes, move funds to a new wallet and audit device security.',\n  'Treat zero-value transfers, dust, and unsolicited memos as noise planted by others.',\n];\n\nfunction formatLines(list, max) {\n  return list.slice(0, max).map(ev => {\n    let ln = '- *[' + ev.tier.toUpperCase() + ']* ' + ev.kind + ' on ' + BT + ev.wallet + BT;\n    if (ev.realMatch) ln += '\\n  Lookalike: ' + BT + ev.counterparty + BT + ' vs Real: ' + BT + ev.realMatch + BT;\n    else if (ev.counterparty) ln += '\\n  Counterparty: ' + BT + ev.counterparty + BT;\n    ln += '\\n  ' + ev.detail + (ev.link ? ' | ' + ev.link : '');\n    return ln;\n  });\n}\n\nconst summaryCounts = 'Critical ' + counts.critical + ' | High ' + counts.high + ' | Medium/Info ' + counts.medium;\nconst headerLine = 'Wallet poisoning watch: ' + allWallets.length + ' wallet(s) checked, ' + allEvents.length + ' new alert(s)';\nconst criticalEvents = allEvents.filter(e => e.tier === 'critical');\nconst highEvents = allEvents.filter(e => e.tier === 'high');\n\nconst criticalText = ':rotating_light: URGENT ' + headerLine + '\\n' + summaryCounts + '\\n' + formatLines(allEvents, 8).join('\\n');\nconst highText = ':warning: ' + headerLine + '\\n' + summaryCounts + '\\n' + formatLines(highEvents.concat(allEvents.filter(e => e.tier === 'medium')), 8).join('\\n');\nconst mediumText = ':memo: Wallet watch digest: ' + allEvents.length + ' medium/info event(s) across ' + allWallets.length + ' wallet(s)\\n' + summaryCounts + '\\n' + formatLines(allEvents, 10).join('\\n');\nconst cleanText = ':white_check_mark: Wallet poisoning watch: ' + (baselineWallets ? 'baseline recorded for ' + baselineWallets + ' wallet(s), ' : '') + 'no new alerts across ' + allWallets.length + ' wallet(s).';\n\nfunction makeBlocks(title, list) {\n  return JSON.stringify({ blocks: [\n    { type: 'header', text: { type: 'plain_text', text: title } },\n    { type: 'section', fields: [\n      { type: 'mrkdwn', text: '*Wallets checked*\\n' + allWallets.length },\n      { type: 'mrkdwn', text: '*Alerts*\\n' + summaryCounts },\n    ] },\n    { type: 'section', text: { type: 'mrkdwn', text: (formatLines(list, 6).join('\\n') || 'No new alerts.').slice(0, 2900) } },\n    { type: 'context', elements: [{ type: 'mrkdwn', text: 'Read-only check. Never copy addresses from wallet history. Compare the full address every time.' }] },\n  ] }, null, 2);\n}\n\nconst email = String(cfg.escalationEmail || '').trim();\nconst discord = String(cfg.discordWebhookUrl || '').trim();\nconst sheet = String(cfg.googleSheetId || '').trim();\n\nreturn [{ json: {\n  route,\n  walletsChecked: allWallets.length,\n  baselineWallets,\n  counts,\n  totalAlerts: allEvents.length,\n  events: allEvents,\n  fetchErrors,\n  alertWhenClean: truthy(cfg.alertWhenClean),\n  emailConfigured: /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email),\n  escalationEmail: email,\n  discordConfigured: /^https:\\/\\/\\S+$/i.test(discord) && !/REPLACE/i.test(discord),\n  discordWebhookUrl: discord,\n  logConfigured: sheet !== '' && !/REPLACE/i.test(sheet),\n  criticalText,\n  highText,\n  mediumText,\n  cleanText,\n  criticalBlocks: makeBlocks('Wallet watch: CRITICAL security alert', criticalEvents.concat(highEvents)),\n  highBlocks: makeBlocks('Wallet watch: High risk spoofing or dust', highEvents),\n  escalationSubject: '[CRITICAL] Wallet watch: ' + counts.critical + ' urgent event(s) detected',\n  escalationText: criticalText.replace(/:[a-z_]+:/g, '') + '\\n\\nVerification and revocation checklist:\\n' + checklist.map((s, i) => (i + 1) + '. ' + s).join('\\n'),\n  discordContent: (route === 'critical' ? criticalText : highText).replace(/:[a-z_]+:/g, '').slice(0, 1900),\n  logRow: {\n    timestamp: new Date().toISOString(),\n    walletsChecked: allWallets.length,\n    baselineWallets,\n    critical: counts.critical,\n    high: counts.high,\n    medium: counts.medium,\n    totalAlerts: allEvents.length,\n    topEvent: allEvents.length ? (allEvents[0].kind + ' (' + allEvents[0].wallet + ')') : 'none',\n    status: route,\n    errors: fetchErrors.length,\n  },\n} }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2800,
+        320
+      ],
+      "id": "d8fbfa01-11be-5ac0-8869-42f8e5767e3f",
+      "name": "Classify threats and update baseline"
+    },
+    {
+      "parameters": {
+        "content": "## 4. Risk-tier routing and operator alerts\nCritical: Slack, optional email and Discord with revocation checklist. High: Slack and optional Discord with full side-by-side addresses. Medium: Slack digest.",
+        "height": 1460,
+        "width": 1900,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3340,
+        -260
+      ],
+      "id": "7d578317-2c0d-59ba-9c90-bf0d9b24f71a",
+      "name": "Section 4: risk-tier routing"
+    },
+    {
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ce78f3f1-5bdd-5e61-aa8e-1f0c3498d1d1",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "critical",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Critical"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "8e85c7f0-c90e-52ef-aa38-67bc189d3b2e",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "high",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "High"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "dce244bf-3864-5d6d-b8b3-dee607ce82f8",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "medium",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Medium or info"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        3400,
+        320
+      ],
+      "id": "bfa46531-0a17-5d9d-849c-4f97494d3b66",
+      "name": "Route by risk tier"
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Watch Config').first().json.slackChannel }}"
+        },
+        "messageType": "block",
+        "text": "={{ $('Classify threats and update baseline').first().json.criticalText }}",
+        "otherOptions": {},
+        "blocksUi": "={{ $('Classify threats and update baseline').first().json.criticalBlocks }}"
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        3680,
+        -80
+      ],
+      "id": "639344ca-cd73-5636-aa84-45b0c8351145",
+      "name": "Post critical Slack alert",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5f65372c-a0cb-5f56-a510-63d39a6a96d3",
+              "leftValue": "={{ $('Classify threats and update baseline').first().json.emailConfigured }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3960,
+        -80
+      ],
+      "id": "75db379f-4ca0-546f-837d-ae88a1e44a82",
+      "name": "Escalation email configured?"
+    },
+    {
+      "parameters": {
+        "fromEmail": "REPLACE_WITH_SENDER_ADDRESS",
+        "toEmail": "={{ $('Classify threats and update baseline').first().json.escalationEmail }}",
+        "subject": "={{ $('Classify threats and update baseline').first().json.escalationSubject }}",
+        "emailFormat": "text",
+        "text": "={{ $('Classify threats and update baseline').first().json.escalationText }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4240,
+        -160
+      ],
+      "id": "0190379c-12ee-5b1e-a4fb-72d4eea74c72",
+      "name": "Send escalation email",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "23e2dd46-2320-5e6b-8fc2-860c79c3fee5",
+              "leftValue": "={{ $('Classify threats and update baseline').first().json.discordConfigured }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4520,
+        -80
+      ],
+      "id": "cf4f9a17-248d-5ddd-8b10-58ab8272072f",
+      "name": "Discord configured (critical)?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Classify threats and update baseline').first().json.discordWebhookUrl }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ content: $('Classify threats and update baseline').first().json.discordContent }) }}",
         "options": {
           "timeout": 15000
         }
@@ -355,11 +829,176 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1620,
-        580
+        4800,
+        -160
       ],
-      "id": "ff29b30a-d6a3-5242-b27b-ae48a21155bd",
-      "name": "Post wallet alert",
+      "id": "bd0764a4-d238-5f7b-b2fb-a723abdc1e87",
+      "name": "Post critical Discord alert",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Watch Config').first().json.slackChannel }}"
+        },
+        "messageType": "block",
+        "text": "={{ $('Classify threats and update baseline').first().json.highText }}",
+        "otherOptions": {},
+        "blocksUi": "={{ $('Classify threats and update baseline').first().json.highBlocks }}"
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        3680,
+        260
+      ],
+      "id": "43319398-744e-5f6c-9e09-d701fdf81100",
+      "name": "Post high risk Slack alert",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "25033040-2bb0-5a99-840c-383734fb5cef",
+              "leftValue": "={{ $('Classify threats and update baseline').first().json.discordConfigured }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3960,
+        260
+      ],
+      "id": "1c17b890-3133-58ad-99ef-ea0650f61b06",
+      "name": "Discord configured (high)?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Classify threats and update baseline').first().json.discordWebhookUrl }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ content: $('Classify threats and update baseline').first().json.discordContent }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4240,
+        260
+      ],
+      "id": "636c0151-263e-5fb4-9d30-7f46b7292b19",
+      "name": "Post high risk Discord alert",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Watch Config').first().json.slackChannel }}"
+        },
+        "messageType": "text",
+        "text": "={{ $('Classify threats and update baseline').first().json.mediumText }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        3680,
+        560
+      ],
+      "id": "6a89620e-0007-539f-b080-bb8749a95432",
+      "name": "Post medium digest to Slack",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e920e1da-2fcd-5d4b-841b-1dca3c67fcf3",
+              "leftValue": "={{ $json.alertWhenClean }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3680,
+        840
+      ],
+      "id": "75413403-adb5-5e5f-baf4-c5dfbb8e9f79",
+      "name": "Alert when clean?"
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Watch Config').first().json.slackChannel }}"
+        },
+        "messageType": "text",
+        "text": "={{ $('Classify threats and update baseline').first().json.cleanText }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        3960,
+        760
+      ],
+      "id": "51a74d5d-3d56-5b3c-942a-343878e84a2f",
+      "name": "Post clean status",
       "onError": "continueRegularOutput"
     },
     {
@@ -367,121 +1006,622 @@
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        1620,
+        3960,
+        960
+      ],
+      "id": "8a908aec-d259-5286-8318-7238d4165e56",
+      "name": "Stay quiet"
+    },
+    {
+      "parameters": {
+        "content": "## 5. Incident ledger log\nAppends one flat row per run to Google Sheets when googleSheetId is configured: timestamp, wallets checked, counts by tier, top event and status.",
+        "height": 900,
+        "width": 860,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5300,
+        -260
+      ],
+      "id": "1b969f27-7b77-5703-b806-a2d2895365d8",
+      "name": "Section 5: incident ledger"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c3d32abb-1140-51db-95a3-97acadee2b03",
+              "leftValue": "={{ $('Classify threats and update baseline').first().json.logConfigured }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        5360,
+        320
+      ],
+      "id": "b422eecc-4acf-53ed-bb59-b08299edda16",
+      "name": "Incident ledger configured?"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Builds the flat incident ledger row for Google Sheets.\nconst r = $('Classify threats and update baseline').first().json;\nreturn [{ json: r.logRow }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5620,
+        220
+      ],
+      "id": "b9229135-db85-59af-be56-3cdcfb1ea8d4",
+      "name": "Prepare incident ledger row"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "sheet",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Watch Config').first().json.googleSheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Watch Config').first().json.googleSheetName }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        5880,
+        220
+      ],
+      "id": "8b58aa67-b7ca-5ac1-b574-556df43d576b",
+      "name": "Log to incident ledger",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "content": "## Error handling\nRuns when any step fails, for example an unreachable RPC endpoint or bad wallet format. Set this workflow as its own error workflow in settings.\n\nAdd your Slack credential to **Post error alert to Slack**.",
+        "height": 520,
+        "width": 620,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
         800
       ],
-      "id": "61c67cf1-618e-5a9e-b1e5-32aa6326ed00",
-      "name": "Nothing new, stay quiet"
+      "id": "dbaff284-98a4-5057-a7b9-fa03b298d9ad",
+      "name": "Error handling"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        20,
+        1060
+      ],
+      "id": "01624446-3660-58f6-8084-b6d9101eb5cc",
+      "name": "On workflow error"
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Watch Config').first().json.slackChannel }}"
+        },
+        "messageType": "text",
+        "text": "=:warning: Wallet poisoning watch failed: {{ $json.execution && $json.execution.error ? $json.execution.error.message : 'unknown error' }}{{ $json.execution && $json.execution.url ? ' (' + $json.execution.url + ')' : '' }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        320,
+        1060
+      ],
+      "id": "d03195bf-aeac-5cf7-8ac1-754952ff1541",
+      "name": "Post error alert to Slack",
+      "onError": "continueRegularOutput"
     }
   ],
   "connections": {
-    "Run watch manually": {
-      "main": [
-        [
-          {
-            "node": "Watch config",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Run every 30 minutes": {
       "main": [
         [
           {
-            "node": "Watch config",
+            "node": "Watch Config",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Watch config": {
+    "Run watch manually": {
       "main": [
         [
           {
-            "node": "List wallets to watch",
+            "node": "Watch Config",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "List wallets to watch": {
+    "Watch on webhook call": {
       "main": [
         [
           {
-            "node": "One wallet at a time",
+            "node": "Watch Config",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "One wallet at a time": {
+    "Watch Config": {
       "main": [
         [
           {
-            "node": "Combine wallet results",
+            "node": "Parse and split wallets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse and split wallets": {
+      "main": [
+        [
+          {
+            "node": "Any EVM wallets?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Any XRPL wallets?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any EVM wallets?": {
+      "main": [
+        [
+          {
+            "node": "Fetch EVM latest block",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Read recent wallet activity",
+            "node": "No EVM wallets",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Read recent wallet activity": {
+    "Fetch EVM latest block": {
       "main": [
         [
           {
-            "node": "Classify poisoning and unusual activity",
+            "node": "Build EVM log queries",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Classify poisoning and unusual activity": {
+    "Build EVM log queries": {
       "main": [
         [
           {
-            "node": "One wallet at a time",
+            "node": "Fetch EVM Transfer logs",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Combine wallet results": {
+    "Fetch EVM Transfer logs": {
       "main": [
         [
           {
-            "node": "Anything to report?",
+            "node": "Fetch EVM Approval logs",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Anything to report?": {
+    "Fetch EVM Approval logs": {
       "main": [
         [
           {
-            "node": "Post wallet alert",
+            "node": "Collect EVM results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect EVM results": {
+      "main": [
+        [
+          {
+            "node": "Merge chain results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No EVM wallets": {
+      "main": [
+        [
+          {
+            "node": "Merge chain results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any XRPL wallets?": {
+      "main": [
+        [
+          {
+            "node": "Split XRPL wallets",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Nothing new, stay quiet",
+            "node": "No XRPL wallets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split XRPL wallets": {
+      "main": [
+        [
+          {
+            "node": "Fetch XRPL account_tx",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch XRPL account_tx": {
+      "main": [
+        [
+          {
+            "node": "Fetch XRPL account_info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch XRPL account_info": {
+      "main": [
+        [
+          {
+            "node": "Collect XRPL results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect XRPL results": {
+      "main": [
+        [
+          {
+            "node": "Merge chain results",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "No XRPL wallets": {
+      "main": [
+        [
+          {
+            "node": "Merge chain results",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge chain results": {
+      "main": [
+        [
+          {
+            "node": "Classify threats and update baseline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify threats and update baseline": {
+      "main": [
+        [
+          {
+            "node": "Route by risk tier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by risk tier": {
+      "main": [
+        [
+          {
+            "node": "Post critical Slack alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Post high risk Slack alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Post medium digest to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert when clean?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post critical Slack alert": {
+      "main": [
+        [
+          {
+            "node": "Escalation email configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Escalation email configured?": {
+      "main": [
+        [
+          {
+            "node": "Send escalation email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Discord configured (critical)?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send escalation email": {
+      "main": [
+        [
+          {
+            "node": "Discord configured (critical)?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Discord configured (critical)?": {
+      "main": [
+        [
+          {
+            "node": "Post critical Discord alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Incident ledger configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post critical Discord alert": {
+      "main": [
+        [
+          {
+            "node": "Incident ledger configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post high risk Slack alert": {
+      "main": [
+        [
+          {
+            "node": "Discord configured (high)?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Discord configured (high)?": {
+      "main": [
+        [
+          {
+            "node": "Post high risk Discord alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Incident ledger configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post high risk Discord alert": {
+      "main": [
+        [
+          {
+            "node": "Incident ledger configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post medium digest to Slack": {
+      "main": [
+        [
+          {
+            "node": "Incident ledger configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert when clean?": {
+      "main": [
+        [
+          {
+            "node": "Post clean status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stay quiet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post clean status": {
+      "main": [
+        [
+          {
+            "node": "Incident ledger configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stay quiet": {
+      "main": [
+        [
+          {
+            "node": "Incident ledger configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Incident ledger configured?": {
+      "main": [
+        [
+          {
+            "node": "Prepare incident ledger row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Prepare incident ledger row": {
+      "main": [
+        [
+          {
+            "node": "Log to incident ledger",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On workflow error": {
+      "main": [
+        [
+          {
+            "node": "Post error alert to Slack",
             "type": "main",
             "index": 0
           }
@@ -493,9 +1633,10 @@
   "settings": {
     "executionOrder": "v1",
     "timezone": "UTC",
-    "saveManualExecutions": true
+    "saveManualExecutions": true,
+    "saveDataErrorExecution": "all"
   },
   "meta": {
-    "templateCredsSetupCompleted": true
+    "templateCredsSetupCompleted": false
   }
 }

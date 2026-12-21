@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free n8n security workflows from PTS</title>
-<meta name="description" content="Three free n8n workflow templates: audit AI agent config files in a GitHub repo, watch EVM and XRPL wallets for address poisoning, and triage CVEs against your stack.">
+<meta name="description" content="Three free multi-branch n8n security workflows from PTS: audit repo coding agent configs, triage CVEs across GitHub/OSV/KEV/EPSS, and watch EVM and XRPL wallets for address poisoning.">
 
 
 <link rel="canonical" href="https://agents.paxtechnologyservices.com/n8n-templates/">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PTS security notes">
 <meta property="og:title" content="Free n8n security workflows from PTS">
-<meta property="og:description" content="Three free n8n workflow templates: audit AI agent config files in a GitHub repo, watch EVM and XRPL wallets for address poisoning, and triage CVEs against your stack.">
+<meta property="og:description" content="Three free multi-branch n8n security workflows from PTS: audit repo coding agent configs, triage CVEs across GitHub/OSV/KEV/EPSS, and watch EVM and XRPL wallets for address poisoning.">
 <meta property="og:url" content="https://agents.paxtechnologyservices.com/n8n-templates/">
 <meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@paxtechservices">
 <meta name="twitter:title" content="Free n8n security workflows from PTS">
-<meta name="twitter:description" content="Three free n8n workflow templates: audit AI agent config files in a GitHub repo, watch EVM and XRPL wallets for address poisoning, and triage CVEs against your stack.">
+<meta name="twitter:description" content="Three free multi-branch n8n security workflows from PTS: audit repo coding agent configs, triage CVEs across GitHub/OSV/KEV/EPSS, and watch EVM and XRPL wallets for address poisoning.">
 <meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -58,7 +58,7 @@
   <div class="wrap article-hero guides-hero">
     <p class="crumb"><a href="/">PTS security notes</a> / n8n templates</p>
     <h1>Free n8n workflows for security checks that repeat</h1>
-    <p class="lede">Import a JSON file, fill in one config node, and get a Slack or Discord alert when something needs a look. Built with n8n's standard nodes, no community nodes, no API keys needed for public data.</p>
+    <p class="lede">Three production-grade, multi-branch n8n workflows built with native GitHub, Slack, Email, Google Sheets, Switch, Merge, and Error Trigger nodes. No community nodes required; public reads work without API keys.</p>
     <p class="fine">Disclosure: this page contains an affiliate link to n8n Cloud. If you sign up through it, PTS may earn a commission at no extra cost to you. The templates also work on self-hosted n8n.</p>
     <p><a class="btn btn-ghost" href="https://n8n.partnerlinks.io/0nhrm3ujg31k" rel="sponsored noopener">Try n8n Cloud (affiliate link)</a> <a class="btn btn-ghost" href="#templates">See the templates</a></p>
   </div>
@@ -66,23 +66,23 @@
   <section class="block block-tight" id="templates"><div class="wrap">
     <h2 class="sr-only">Templates</h2>
     <div class="cards"><div class="card reveal">
-        <p class="kicker">AI coding agent security</p>
-        <h3>1. Repo agent config audit</h3>
-        <p>See which AI agent and editor config files a GitHub repo carries, and which ones can run commands or loosen limits: MCP server files, Claude Code settings, hooks, VS Code tasks that run on folder open, devcontainer commands and npm install scripts.</p>
-        <ul><li>Runs daily, manually, or from a webhook</li><li>Ranks findings high to info, and skips findings already reported</li><li>Secret values are never copied into the alert</li></ul>
+        <p class="kicker">Coding agent governance</p>
+        <h3>1. Repo agent config audit (37 nodes)</h3>
+        <p>Scans the full recursive Git tree of a GitHub repo (including monorepo subdirectories) for editor and coding agent config files, then runs three parallel checks: Unicode and formatting hygiene, MCP and config governance, and SHA-256 baseline drift detection.</p>
+        <ul><li>30 functional nodes + 7 sticky notes; daily schedule, manual, POST webhook, and Error Trigger</li><li>Routes Critical/High findings to native GitHub Issues, Slack Block Kit alerts, and optional Discord</li><li>Appends a compliance audit log row to Google Sheets and deduplicates across runs</li></ul>
         <p><a class="btn" href="/templates/n8n/repo-agent-config-audit.json" download="repo-agent-config-audit.json">Download JSON</a></p>
       </div><div class="card reveal">
-        <p class="kicker">Web3 and wallet security</p>
-        <h3>2. Wallet poisoning watch (EVM and XRPL)</h3>
-        <p>Watch public wallet addresses for zero-value and dust transfers, look-alike counterparties, and XRPL account setting changes. Read-only public endpoints, no keys, and every alert shows the full address.</p>
-        <ul><li>Runs every 30 minutes</li><li>First run records a baseline, later runs alert only on new activity</li><li>Works on Ethereum, Base and other EVM chains, plus the XRP Ledger</li></ul>
-        <p><a class="btn" href="/templates/n8n/xrpl-evm-wallet-poisoning-watch.json" download="xrpl-evm-wallet-poisoning-watch.json">Download JSON</a></p>
-      </div><div class="card reveal">
         <p class="kicker">IT and security ops</p>
-        <h3>3. CVE advisory triage</h3>
-        <p>Check GitHub Security Advisories and the CISA Known Exploited Vulnerabilities catalog against your list of packages and products. New hits arrive in one message with affected versions, fix versions and a triage checklist.</p>
-        <ul><li>Runs daily</li><li>KEV items are always included</li><li>Each advisory is reported once</li></ul>
+        <h3>2. CVE advisory triage (50 nodes)</h3>
+        <p>Builds your stack from config and optional GitHub repository manifest discovery (package.json, requirements.txt, go.mod, Cargo.toml, pyproject.toml), then enriches across four feeds: GitHub Security Advisories, OSV.dev batch, CISA KEV, and FIRST EPSS.</p>
+        <ul><li>42 functional nodes + 8 sticky notes; daily schedule, manual, POST webhook, and Error Trigger</li><li>Scores advisories into P0 (KEV or Critical + high EPSS), P1, and P2 with SLA due dates</li><li>Routes to native GitHub Issues, Slack, optional escalation email, Discord, and a Google Sheets register</li></ul>
         <p><a class="btn" href="/templates/n8n/github-cve-advisory-triage.json" download="github-cve-advisory-triage.json">Download JSON</a></p>
+      </div><div class="card reveal">
+        <p class="kicker">Web3 and wallet security</p>
+        <h3>3. Wallet poisoning watch: EVM and XRPL (45 nodes)</h3>
+        <p>Read-only dual-chain monitoring over public EVM and XRP Ledger JSON-RPC endpoints. Tracks ERC-20 Transfer, Approval, and ApprovalForAll logs on EVM alongside XRPL account_tx and account_info (RegularKey, Flags, SignerLists).</p>
+        <ul><li>38 functional nodes + 7 sticky notes; every-30-minutes schedule, manual, POST webhook, and Error Trigger</li><li>Classifies Critical account/approval changes, High lookalike spoofing and dust, and Medium/Info memos</li><li>First run records a clean baseline; routes full untruncated addresses to Slack, Email, Discord, and Google Sheets</li></ul>
+        <p><a class="btn" href="/templates/n8n/xrpl-evm-wallet-poisoning-watch.json" download="xrpl-evm-wallet-poisoning-watch.json">Download JSON</a></p>
       </div></div>
   </div></section>
   <section class="block"><div class="wrap-narrow"><article class="prose">
@@ -90,20 +90,22 @@
     <ol>
       <li>Download a JSON file.</li>
       <li>In n8n, create a new workflow and choose <strong>Import JSON</strong> from the top right menu, or paste the JSON onto the canvas.</li>
-      <li>Open the config node, fill in your values, and replace the alert webhook placeholder.</li>
-      <li>Run it with the manual trigger, check the alert, then activate the workflow.</li>
+      <li>Open the config node at the start of the workflow, fill in your targets, and attach your Slack, GitHub, SMTP, or Google Sheets credentials to the integration nodes you want to use.</li>
+      <li>In workflow settings, pick the workflow as its own Error Workflow so failed runs alert Slack.</li>
+      <li>Run it with the manual trigger, verify the output, then activate the workflow.</li>
     </ol>
-    <p>Setup notes are on the canvas as sticky notes.</p>
+    <p>Detailed setup notes and color-coded stage guides are included directly on each canvas as sticky notes.</p>
     <h2>Good to know</h2>
     <ul>
-      <li>These are heads-ups, not full security reviews. Nothing found does not mean safe.</li>
-      <li>Public APIs and RPC endpoints have rate and range limits. The notes in each workflow explain them.</li>
-      <li>Tested by importing and running on n8n 2.50.15.</li>
+      <li>These are automated heads-ups and governance checks, not full security audits. No findings does not guarantee safety.</li>
+      <li>Public APIs and RPC endpoints have rate and block-range limits. The overview sticky note in each workflow explains them.</li>
+      <li>Wallet poisoning watch is strictly read-only, handles zero private keys, and gives no financial advice.</li>
+      <li>All three templates are statically validated and live-tested on n8n 2.50.15.</li>
     </ul>
     <h2>Related from PTS</h2>
     <ul>
-      <li><a href="https://paxtechservices.gumroad.com/l/ship-it-safe?utm_source=site&amp;utm_medium=n8n-templates&amp;utm_campaign=n8n-security-templates">Ship It Safe</a>: checklists for hardening AI coding agent setups</li>
-      <li><a href="https://paxtechservices.gumroad.com/l/ai-prompt-pack-it-security?utm_source=site&amp;utm_medium=n8n-templates&amp;utm_campaign=n8n-security-templates">AI Prompt Pack for IT and security</a></li>
+      <li><a href="https://paxtechservices.gumroad.com/l/ship-it-safe?utm_source=site&amp;utm_medium=n8n-templates&amp;utm_campaign=n8n-security-templates">Ship It Safe</a>: checklists for hardening coding agent setups</li>
+      <li><a href="https://paxtechservices.gumroad.com/l/ai-prompt-pack-it-security?utm_source=site&amp;utm_medium=n8n-templates&amp;utm_campaign=n8n-security-templates">Security Prompt Pack for IT and security</a></li>
       <li><a href="https://paxtechservices.gumroad.com/l/dont-get-drained?utm_source=site&amp;utm_medium=n8n-templates&amp;utm_campaign=n8n-security-templates">Don't Get Drained (free)</a>: common crypto scam patterns, address poisoning included</li>
       <li><a href="https://github.com/paxtechnologyservices/agent-blast-radius">agent-blast-radius on GitHub</a>: free read-only tools for checking what a coding agent can reach</li>
     </ul>

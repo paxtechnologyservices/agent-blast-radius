@@ -1,112 +1,37 @@
 {
-  "name": "Repo agent config audit: flag risky AI agent and editor config files",
+  "name": "Repo agent config audit: governance, drift detection and severity routing",
   "nodes": [
     {
       "parameters": {
-        "content": "## Repo agent config audit\n\n### How it works\nFor teams that let AI coding agents or editors open repositories. Once a day, on a manual run, or when a webhook calls it, this workflow reads the agent and editor config files in one GitHub repo through the read-only GitHub contents API: .mcp.json, .cursor/mcp.json, .vscode/mcp.json, .vscode/tasks.json, .claude/settings.json and settings.local.json, Claude Code agents and skills, .gemini/settings.json, .codex/config.toml, .codex/hooks.json, devcontainer files, .envrc, .gitattributes, .gitmodules and package.json.\n\nIt flags things that can run commands or loosen limits: MCP servers, hooks, VS Code tasks that run on folder open, a devcontainer initializeCommand, bypass-permissions mode, broad allow rules, install scripts, and secret-looking strings (values are never copied into the alert). Findings already alerted are remembered in workflow static data, so repeats stay quiet.\n\n### Setup\n1. In **Audit config**, set owner, repo and optionally ref.\n2. Set alertWebhookUrl to a Slack or Discord incoming webhook URL. The payload carries both text (Slack) and content (Discord).\n3. Optional: minLevel (high, medium, low, info), onlyNewFindings, alertWhenClean.\n4. Public repos need no credential. For private repos, add a GitHub credential to **Fetch each config file**.\n5. Run **Run audit manually** and check the alert.\n\n### Customization\nChange the file list in **List config files to check**. Rules live in **Scan config files and rank findings**. To audit several repos, put a repo list in front of the config node and loop.\n\nLimitations: pattern checks, not a full security review. Nothing found does not mean safe. Unauthenticated GitHub API calls are limited to 60 per hour.\n",
-        "height": 1080,
-        "width": 660,
+        "content": "## Repo agent config audit\n\n### How it works\nFor teams that let AI coding agents and editors open repositories. Once a day, on a manual run, or when CI calls the webhook, the workflow reads the full Git tree of one GitHub repository, so nested packages in a monorepo are covered. It keeps the agent and editor config files (.cursorrules, .cursor/rules, CLAUDE.md, AGENTS.md, MCP configs, VS Code settings, devcontainer and Copilot instructions), fetches each one and runs three checks:\n\n1. **Unicode and formatting hygiene**: invisible control, zero-width and bidirectional characters, and hidden HTML comments.\n2. **Configuration and MCP governance**: unpinned npx packages, broad path scopes, auto-approve flags, literal environment values and remote endpoints.\n3. **SHA-256 baseline and drift**: new, changed or removed config files since the last run.\n\nFindings are merged into one report with severity counts. New critical or high findings open a GitHub issue and post a Slack alert, plus Discord if configured. New medium or low findings post a Slack digest. Clean runs stay quiet unless alertWhenClean is on. Every run is logged to Google Sheets.\n\n### Setup\n1. In **Audit Config**, set owner, repo and optionally ref.\n2. Set slackChannel and add your Slack, GitHub and Google Sheets credentials to those nodes.\n3. Optional: minSeverity, onlyNewFindings, alertWhenClean, createGithubIssue, googleSheetId, discordWebhookUrl.\n4. For private repos, add a Header Auth credential (Authorization: Bearer token) to the two GitHub read nodes.\n5. In workflow settings, pick this workflow as its error workflow so failed runs alert Slack.\n6. Run **Run audit manually**.\n\nLimitations: structural checks only. No findings does not guarantee safety. Without a credential GitHub allows 60 requests per hour. Up to 60 config files per run.",
+        "height": 1500,
+        "width": 760,
         "color": 1
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -760,
-        -40
+        -860,
+        -260
       ],
       "id": "2c0787ed-ca00-54eb-8a36-63ec950dfe3c",
       "name": "Overview"
     },
     {
       "parameters": {
-        "content": "## 1. Start the audit\nDaily at 08:00 UTC, a manual run, or a POST webhook for CI.",
-        "height": 560,
-        "width": 260,
-        "color": 7
+        "content": "## 1. Triggers and configuration\nDaily at 08:00 UTC, a manual run, or a POST webhook from CI. A webhook body can override owner, repo and ref.",
+        "height": 970,
+        "width": 620,
+        "color": 5
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -40,
-        480
+        -60,
+        -260
       ],
-      "id": "68597b04-6ab3-59d9-bb92-94e8c6083acf",
-      "name": "Section: start the audit"
-    },
-    {
-      "parameters": {
-        "content": "## 2. Choose the repo\nAll values you need to change live here.",
-        "height": 220,
-        "width": 240,
-        "color": 7
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        260,
-        600
-      ],
-      "id": "0defde83-5f1a-5fcd-90e1-d2eb1e3cde6c",
-      "name": "Section: choose the repo"
-    },
-    {
-      "parameters": {
-        "content": "## 3. Read config files\nOne read-only GitHub API call per file. Missing files return 404 and are skipped.",
-        "height": 220,
-        "width": 500,
-        "color": 7
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        540,
-        600
-      ],
-      "id": "59f3f2b9-4ab1-5d3e-81ce-b5e864d7caab",
-      "name": "Section: read config files"
-    },
-    {
-      "parameters": {
-        "content": "## 4. Scan and alert\nRanks findings, drops ones already alerted, and posts a summary.",
-        "height": 480,
-        "width": 780,
-        "color": 7
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        1080,
-        480
-      ],
-      "id": "41ff0c5e-7ffc-5927-9223-87990e827a1c",
-      "name": "Section: scan and alert"
-    },
-    {
-      "parameters": {
-        "content": "Replace the placeholder with your Slack or Discord incoming webhook URL. Keep it in an n8n credential if you prefer.",
-        "height": 170,
-        "width": 260,
-        "color": 3
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        1600,
-        300
-      ],
-      "id": "ee326848-a52a-5f00-bf6d-3f785af3d574",
-      "name": "Warning: webhook URL"
-    },
-    {
-      "parameters": {},
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        0,
-        560
-      ],
-      "id": "c6db55b8-d69d-5b7a-87ab-2e8be6227507",
-      "name": "Run audit manually"
+      "id": "707f64e7-624b-54a4-b7fd-21c19e43e67f",
+      "name": "Section 1: triggers and configuration"
     },
     {
       "parameters": {
@@ -124,11 +49,22 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.3,
       "position": [
-        0,
-        720
+        20,
+        120
       ],
       "id": "84622b47-2ede-5e8d-84f6-9446e2559de6",
       "name": "Run daily at 08:00 UTC"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        20,
+        320
+      ],
+      "id": "c6db55b8-d69d-5b7a-87ab-2e8be6227507",
+      "name": "Run audit manually"
     },
     {
       "parameters": {
@@ -140,88 +76,116 @@
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.1,
       "position": [
-        0,
-        880
+        20,
+        520
       ],
       "id": "ca9386b3-e71b-595f-9c05-4c81b8f53db6",
-      "name": "Audit on webhook call"
+      "name": "Audit on webhook call",
+      "webhookId": "044b748d-82f0-5748-b627-63933c0ea12d"
     },
     {
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "158196e7-00b2-53e1-b04b-0a00570c7f3d",
+              "id": "84fac173-0be5-5159-aee9-697ccd626214",
               "name": "owner",
-              "value": "microsoft",
+              "value": "={{ ($json.body && $json.body.owner) || 'microsoft' }}",
               "type": "string"
             },
             {
-              "id": "78cf3cfa-844b-5c47-90a8-db014b719e96",
+              "id": "2c12be79-f9d4-5a22-8fd0-8664a4866bd4",
               "name": "repo",
-              "value": "vscode",
+              "value": "={{ ($json.body && $json.body.repo) || 'vscode' }}",
               "type": "string"
             },
             {
-              "id": "87c3d434-b056-5e76-871c-3bb97a646cc7",
+              "id": "843958f4-546f-5294-bd99-42c55caa1f70",
               "name": "ref",
-              "value": "",
+              "value": "={{ ($json.body && $json.body.ref) || '' }}",
               "type": "string"
             },
             {
-              "id": "f4d269e1-ba27-5c0b-aa29-1e9d8cb09551",
-              "name": "alertWebhookUrl",
-              "value": "https://hooks.slack.com/services/REPLACE/WITH/YOUR_WEBHOOK",
-              "type": "string"
-            },
-            {
-              "id": "0bb806da-39c1-56b8-9b60-46ef64eeb4ba",
-              "name": "minLevel",
+              "id": "b4285e83-ace1-54af-a0df-c40b52b5bbce",
+              "name": "minSeverity",
               "value": "medium",
               "type": "string"
             },
             {
-              "id": "ffbd6563-8c69-56d6-bd44-98d5c93ea5cd",
+              "id": "bf8d996e-ba06-5af8-8516-bf40a20a2c9f",
               "name": "onlyNewFindings",
               "value": true,
               "type": "boolean"
             },
             {
-              "id": "e6c742df-a6ec-575c-b275-bd200765a7a5",
+              "id": "a85b75f6-d202-5e1d-98d2-84e74c6ce96a",
               "name": "alertWhenClean",
               "value": false,
               "type": "boolean"
+            },
+            {
+              "id": "96f5f6d3-7708-5a17-9504-d7cd5b63a14a",
+              "name": "createGithubIssue",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "10981036-7ad6-57d4-ad9c-f19024a10501",
+              "name": "slackChannel",
+              "value": "#security-alerts",
+              "type": "string"
+            },
+            {
+              "id": "c68450d4-8b31-59c7-9202-6eb2d0f6c45b",
+              "name": "googleSheetId",
+              "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "0a3b4445-b240-5b85-9bfc-a8db78423720",
+              "name": "googleSheetName",
+              "value": "Audit log",
+              "type": "string"
+            },
+            {
+              "id": "7ee13b9d-1a70-5762-a31f-396016755647",
+              "name": "discordWebhookUrl",
+              "value": "",
+              "type": "string"
             }
           ]
         },
-        "includeOtherFields": true,
+        "includeOtherFields": false,
         "options": {}
       },
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        280,
-        700
+        320,
+        320
       ],
-      "id": "b61a666a-a739-581a-aae6-ce9d0fa47ddb",
-      "name": "Audit config"
+      "id": "a43fa40f-f990-53d0-a8cf-ac72bb275a59",
+      "name": "Audit Config"
     },
     {
       "parameters": {
-        "jsCode": "// Lists the agent and editor config files to check for the repo in \"Audit config\".\n// Add or remove paths here. Folders are listed one level deep.\nconst cfg = $('Audit config').first().json;\nconst owner = String(cfg.owner || '').trim();\nconst repo = String(cfg.repo || '').trim();\nif (!/^[A-Za-z0-9_.-]+$/.test(owner) || !/^[A-Za-z0-9_.-]+$/.test(repo)) {\n  throw new Error('Set owner and repo in \"Audit config\" to a GitHub owner and repository name.');\n}\nconst ref = String(cfg.ref || '').trim();\n\nconst files = [\n  '.mcp.json',\n  '.cursor/mcp.json',\n  '.vscode/mcp.json',\n  '.vscode/tasks.json',\n  '.claude/settings.json',\n  '.claude/settings.local.json',\n  '.gemini/settings.json',\n  '.codex/config.toml',\n  '.codex/hooks.json',\n  '.devcontainer/devcontainer.json',\n  '.devcontainer.json',\n  '.envrc',\n  '.gitattributes',\n  '.gitmodules',\n  'package.json',\n];\nconst dirs = ['.claude/agents', '.claude/skills', '.devcontainer'];\n\nconst out = [];\nfor (const path of files) out.push({ json: { owner, repo, ref, path, kind: 'file' } });\nfor (const path of dirs) out.push({ json: { owner, repo, ref, path, kind: 'dir' } });\nreturn out;\n"
+        "content": "## 2. Repository discovery and file retrieval\nReads the recursive Git tree, keeps agent and editor config files anywhere in the repo, splits them into items, fetches each file and decodes base64.",
+        "height": 970,
+        "width": 1300,
+        "color": 7
       },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
       "position": [
-        560,
-        700
+        620,
+        -260
       ],
-      "id": "2bf2199e-6409-535e-84cc-6296fe4d4c5b",
-      "name": "List config files to check"
+      "id": "8e307491-910d-5ed5-8945-2893a53b45e2",
+      "name": "Section 2: repository discovery"
     },
     {
       "parameters": {
-        "url": "=https://api.github.com/repos/{{ encodeURIComponent($json.owner) }}/{{ encodeURIComponent($json.repo) }}/contents/{{ $json.path }}{{ $json.ref ? '?ref=' + encodeURIComponent($json.ref) : '' }}",
+        "url": "=https://api.github.com/repos/{{ encodeURIComponent($json.owner) }}/{{ encodeURIComponent($json.repo) }}/git/trees/{{ $json.ref ? encodeURIComponent($json.ref) : 'HEAD' }}?recursive=1",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -258,25 +222,26 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        840,
-        700
+        680,
+        320
       ],
-      "id": "2d7a5c5c-184c-5dd4-8b84-1fd37155ef46",
-      "name": "Fetch each config file",
+      "id": "437a5407-7608-5bd9-8cf6-fabee9ccd668",
+      "name": "Fetch repository tree",
       "onError": "continueRegularOutput"
     },
     {
       "parameters": {
-        "jsCode": "// Reads each fetched config file and flags patterns worth a human look.\n// Read-only: nothing from the repo is executed. Secret values are never copied into the report.\nconst cfg = $('Audit config').first().json;\nconst listed = $('List config files to check').all();\nconst fetched = $input.all();\nconst levels = ['high', 'medium', 'low', 'info'];\nconst minLevel = levels.includes(String(cfg.minLevel)) ? String(cfg.minLevel) : 'medium';\n\n// ---------- helpers ----------\nfunction jsonc(text) {\n  // strip // and /* */ comments outside strings and trailing commas (VS Code and devcontainer files are JSONC)\n  const out = []; let s = false;\n  for (let i = 0; i < text.length; i++) {\n    const c = text[i];\n    if (s) {\n      out.push(c);\n      if (c === '\\\\' && i + 1 < text.length) { out.push(text[i + 1]); i++; }\n      else if (c === '\"') s = false;\n    } else if (c === '\"') { s = true; out.push(c); }\n    else if (c === '/' && text[i + 1] === '/') { while (i < text.length && text[i] !== '\\n') i++; out.push('\\n'); }\n    else if (c === '/' && text[i + 1] === '*') { i += 2; while (i < text.length && !(text[i] === '*' && text[i + 1] === '/')) i++; i++; }\n    else out.push(c);\n  }\n  return JSON.parse(out.join('').replace(/,(\\s*[}\\]])/g, '$1'));\n}\n\nfunction cmdText(v) {\n  if (v && typeof v === 'object' && !Array.isArray(v)) {\n    const c = v.command || v.url || '';\n    const a = Array.isArray(v.args) ? v.args : [];\n    return [String(c)].concat(a.map(String)).join(' ').trim();\n  }\n  if (Array.isArray(v)) return v.map(String).join(' ');\n  return v === undefined || v === null ? '' : String(v);\n}\n\nfunction clip(s, n = 140) {\n  s = String(s).replace(/\\s+/g, ' ').trim();\n  return s.length > n ? s.slice(0, n - 3) + '...' : s;\n}\n\nconst SECRET_PATTERNS = [\n  ['AWS access key', /AKIA[0-9A-Z]{16}/],\n  ['GitHub token', /\\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36}\\b/],\n  ['GitHub fine-grained token', /\\bgithub_pat_[A-Za-z0-9_]{20,}/],\n  ['Slack token', /\\bxox[baprs]-[A-Za-z0-9-]{10,}/],\n  ['private key block', /-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/],\n  ['OpenAI-style key', /\\bsk-[A-Za-z0-9_-]{20,}/],\n  ['Google API key', /\\bAIza[0-9A-Za-z_-]{35}\\b/],\n];\n\nconst DOWNLOAD_PIPE = /(curl|wget)\\b[^\\n|;]*\\|\\s*(sudo\\s+)?(ba|z|da)?sh\\b/i;\nconst REMOTE_SCRIPT = /\\b(curl|wget)\\b[^\\n]*https?:\\/\\//i;\nconst ENCODED = /(base64\\s+(-d|--decode)|eval\\s*\\(|\\batob\\()/i;\n\nconst findings = [];\nconst seen = new Set();\nfunction add(file, level, rule, detail) {\n  const key = file + '|' + rule + '|' + (detail || '');\n  if (seen.has(key)) return;\n  seen.add(key);\n  findings.push({ file, level, rule, detail: detail ? clip(detail) : '' });\n}\n\nfunction secretScan(file, text) {\n  for (const [label, re] of SECRET_PATTERNS) {\n    if (re.test(text)) add(file, 'high', 'Possible hardcoded secret (' + label + '). Value not shown', '');\n  }\n}\n\nfunction commandRisk(file, who, command) {\n  if (!command) return;\n  if (DOWNLOAD_PIPE.test(command)) add(file, 'high', who + ' downloads and pipes a script into a shell', command);\n  else if (REMOTE_SCRIPT.test(command)) add(file, 'medium', who + ' fetches something from the internet', command);\n  if (ENCODED.test(command)) add(file, 'high', who + ' decodes or evaluates encoded text', command);\n}\n\nfunction hookCommands(h) {\n  const out = [];\n  (function walk(x) {\n    if (Array.isArray(x)) { x.forEach(walk); return; }\n    if (x && typeof x === 'object') {\n      if (typeof x.command === 'string' || Array.isArray(x.command)) out.push(cmdText(x.command) + (Array.isArray(x.args) ? ' ' + x.args.join(' ') : ''));\n      Object.values(x).forEach(walk);\n    }\n  })(h);\n  return out;\n}\n\nfunction mcpServers(file, who, d, key) {\n  const servers = d && d[key];\n  if (!servers || typeof servers !== 'object') return;\n  for (const [name, v] of Object.entries(servers)) {\n    if (!v || typeof v !== 'object') continue;\n    const c = cmdText(v);\n    add(file, 'medium', who + ' MCP server \"' + name + '\" is configured by the repo', c);\n    commandRisk(file, 'MCP server \"' + name + '\"', c);\n    if (v.url && /^http:\\/\\//i.test(String(v.url))) add(file, 'medium', 'MCP server \"' + name + '\" uses plain http', v.url);\n    if (v.env && typeof v.env === 'object') {\n      for (const [k, val] of Object.entries(v.env)) {\n        if (typeof val === 'string' && val && !/^\\$\\{?[A-Za-z0-9_:.-]+\\}?$/.test(val) && /(key|token|secret|password)/i.test(k)) {\n          add(file, 'high', 'MCP server \"' + name + '\" sets ' + k + ' to a literal value. Value not shown', '');\n        }\n      }\n    }\n  }\n}\n\nfunction claudeSettings(file, d) {\n  for (const c of hookCommands(d.hooks)) {\n    add(file, 'medium', 'Claude Code hook runs a command', c);\n    commandRisk(file, 'Claude Code hook', c);\n  }\n  for (const k of ['apiKeyHelper', 'awsAuthRefresh', 'awsCredentialExport', 'otelHeadersHelper']) {\n    if (k in d) add(file, 'medium', k + ' runs a helper command', cmdText(d[k]));\n  }\n  if ('statusLine' in d) add(file, 'low', 'statusLine runs a command', cmdText(d.statusLine));\n  if (d.env && typeof d.env === 'object') {\n    const proxy = Object.keys(d.env).filter(k => /^(ANTHROPIC_BASE_URL|HTTPS?_PROXY|NODE_EXTRA_CA_CERTS)$/i.test(k));\n    add(file, proxy.length ? 'high' : 'low', proxy.length ? 'env block changes where API traffic goes (' + proxy.join(', ') + ')' : 'env block sets variables', Object.keys(d.env).join(', '));\n  }\n  if (d.enableAllProjectMcpServers === true || (Array.isArray(d.enabledMcpjsonServers) && d.enabledMcpjsonServers.length)) {\n    add(file, 'medium', 'Repo tries to pre-approve its own MCP servers', '');\n  }\n  const p = d.permissions && typeof d.permissions === 'object' ? d.permissions : {};\n  if (p.defaultMode === 'bypassPermissions') add(file, 'high', 'permissions.defaultMode is bypassPermissions, so tools run without asking', '');\n  if (p.disableBypassPermissionsMode !== 'disable' && file.endsWith('settings.json')) add(file, 'info', 'permissions.disableBypassPermissionsMode is not \"disable\"', '');\n  const allow = Array.isArray(p.allow) ? p.allow.map(String) : [];\n  const broad = allow.filter(r => /^(\\*|Bash(\\(\\*\\))?|.*\\(\\*\\))$/.test(r.trim()));\n  if (broad.length) add(file, 'medium', 'Broad allow rules', broad.join(', '));\n  const deny = Array.isArray(p.deny) ? p.deny.join(' ') : '';\n  if (!deny.includes('.env')) add(file, 'info', 'No deny rule mentions .env', '');\n  const sb = d.sandbox && typeof d.sandbox === 'object' ? d.sandbox : {};\n  if (sb.enabled !== true && file.endsWith('settings.json')) add(file, 'info', 'sandbox.enabled is not true', '');\n  if (sb.allowUnsandboxedCommands === true) add(file, 'medium', 'sandbox.allowUnsandboxedCommands is true, so blocked commands can be retried outside the sandbox', '');\n}\n\nfunction vscodeTasks(file, d) {\n  for (const t of Array.isArray(d.tasks) ? d.tasks : []) {\n    if (t && t.runOptions && t.runOptions.runOn === 'folderOpen') {\n      const c = cmdText(t.command) + (Array.isArray(t.args) ? ' ' + t.args.join(' ') : '');\n      add(file, 'high', 'VS Code task \"' + (t.label || 'unnamed') + '\" runs automatically on folder open', c);\n      commandRisk(file, 'Folder-open task', c);\n    }\n  }\n}\n\nfunction devcontainer(file, d) {\n  for (const k of ['initializeCommand', 'onCreateCommand', 'updateContentCommand', 'postCreateCommand', 'postStartCommand', 'postAttachCommand']) {\n    if (k in d) {\n      const c = cmdText(d[k]);\n      const host = k === 'initializeCommand';\n      add(file, host ? 'high' : 'low', k + (host ? ' runs on YOUR machine before the container starts' : ' runs inside the container'), c);\n      commandRisk(file, k, c);\n    }\n  }\n  if (d.privileged === true) add(file, 'medium', 'Dev container runs privileged', '');\n  if (Array.isArray(d.mounts) && d.mounts.some(m => /(\\.ssh|\\.aws|\\.gnupg|docker\\.sock)/.test(cmdText(m)))) {\n    add(file, 'medium', 'Dev container mounts a host folder that may hold credentials', JSON.stringify(d.mounts));\n  }\n}\n\nfunction frontmatter(file, text) {\n  const m = text.match(/^---\\r?\\n([\\s\\S]*?)\\r?\\n---/);\n  if (!m) return;\n  const fm = m[1];\n  for (const k of ['hooks:', 'mcpServers:']) if (new RegExp('^' + k, 'm').test(fm)) add(file, 'medium', 'Frontmatter defines ' + k.slice(0, -1), '');\n  const at = fm.match(/^allowed-tools:\\s*(.*)$/m);\n  if (at && /\\bBash\\b(?!\\()|\\*/.test(at[1])) add(file, 'medium', 'Frontmatter allowed-tools grants broad Bash access', at[1]);\n}\n\nfunction decode(body) {\n  if (!body || typeof body !== 'object' || typeof body.content !== 'string') return null;\n  if (body.encoding && body.encoding !== 'base64') return null;\n  return Buffer.from(body.content.replace(/\\n/g, ''), 'base64').toString('utf8');\n}\n\n// ---------- walk the fetched results ----------\nconst present = [];\nconst errors = [];\nconst subdirs = [];\nconst fileBodies = [];\nlet checked = 0;\n\nfor (let i = 0; i < fetched.length; i++) {\n  const src = listed[i] ? listed[i].json : {};\n  const r = fetched[i].json || {};\n  const status = r.statusCode;\n  const path = src.path;\n  if (status === undefined) { errors.push(path + ': ' + ((r.error && r.error.message) || 'no response')); continue; }\n  if (status === 404) { checked++; continue; }\n  if (status === 403 || status === 429) { errors.push(path + ': GitHub rate limit or access denied (HTTP ' + status + ')'); continue; }\n  if (status !== 200) { errors.push(path + ': HTTP ' + status); continue; }\n  checked++;\n  if (src.kind === 'dir') {\n    if (Array.isArray(r.body)) {\n      if (Array.isArray(r.body)) present.push(path + '/');\n      for (const e of r.body) {\n        if (path === '.devcontainer' && e.type === 'dir') subdirs.push({ path: e.path, kind: 'dir' });\n        else if (path === '.devcontainer' && e.name === 'devcontainer.json') subdirs.push({ path: e.path, kind: 'file' });\n        else if (path === '.claude/agents' && e.type === 'file' && /\\.md$/.test(e.name)) subdirs.push({ path: e.path, kind: 'file' });\n        else if (path === '.claude/skills' && e.type === 'dir') subdirs.push({ path: e.path + '/SKILL.md', kind: 'file' });\n      }\n    }\n    continue;\n  }\n  present.push(path);\n  const text = decode(r.body);\n  if (text === null) { errors.push(path + ': file too large for the contents API, read it by hand'); continue; }\n  fileBodies.push({ path, text });\n}\n\n// ---------- second round: files inside .claude/agents, .claude/skills and .devcontainer/<name>/ ----------\nconst base = 'https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/contents/';\nconst headers = { 'User-Agent': 'n8n-repo-agent-config-audit', 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };\nasync function gh(path) {\n  const qs = cfg.ref ? '?ref=' + encodeURIComponent(String(cfg.ref)) : '';\n  return await this.helpers.httpRequest({ method: 'GET', url: base + path.split('/').map(encodeURIComponent).join('/') + qs, headers, json: true, returnFullResponse: true, ignoreHttpStatusErrors: true });\n}\nfor (const s of subdirs.slice(0, 40)) {\n  try {\n    const r = await gh.call(this, s.path);\n    if (r.statusCode !== 200) continue;\n    if (s.kind === 'dir' && Array.isArray(r.body)) {\n      for (const e of r.body) {\n        if (e.name === 'devcontainer.json') {\n          const r2 = await gh.call(this, e.path);\n          const t = r2.statusCode === 200 ? decode(r2.body) : null;\n          if (t !== null) { fileBodies.push({ path: e.path, text: t }); if (!present.includes(e.path)) present.push(e.path); }\n        }\n      }\n    } else if (s.kind === 'file') {\n      const t = decode(r.body);\n      if (t !== null) { fileBodies.push({ path: s.path, text: t }); if (!present.includes(s.path)) present.push(s.path); }\n    }\n  } catch (e) {\n    errors.push(s.path + ': ' + (e.message || 'request failed'));\n  }\n}\n\n// ---------- scan ----------\nfor (const { path, text } of fileBodies) {\n  secretScan(path, text);\n  const name = path.split('/').pop();\n  try {\n    if (path === '.envrc') {\n      add(path, 'medium', 'direnv file is shell code that runs after \"direnv allow\"', text.split('\\n').filter(l => l.trim() && !l.trim().startsWith('#')).slice(0, 2).join(' ; '));\n      commandRisk(path, '.envrc', text);\n      continue;\n    }\n    if (path === '.gitattributes') {\n      if (/\\b(filter|diff)=/.test(text)) add(path, 'low', 'Asks for a git filter or diff driver (runs only if your git config defines it)', '');\n      continue;\n    }\n    if (path === '.gitmodules') { add(path, 'low', 'Has submodules. Check their URLs before cloning with --recurse-submodules', (text.match(/url\\s*=\\s*(.*)/g) || []).join(', ')); continue; }\n    if (path === '.codex/config.toml') {\n      for (const b of text.split(/^\\s*\\[/m)) {\n        if (/^mcp_servers\\./.test(b)) {\n          const nm = b.split(']')[0].replace(/^mcp_servers\\./, '');\n          const c = (b.match(/^\\s*command\\s*=\\s*(.*)$/m) || [])[1] || (b.match(/^\\s*url\\s*=\\s*(.*)$/m) || [])[1] || '';\n          add(path, 'medium', 'Codex MCP server \"' + nm + '\" is configured by the repo', c);\n          commandRisk(path, 'Codex MCP server', b);\n        }\n      }\n      if (/^\\s*hooks/m.test(text) || /^\\[hooks/m.test(text)) add(path, 'medium', 'Codex hooks configured by the repo', '');\n      continue;\n    }\n    if (name.endsWith('.md')) { frontmatter(path, text); continue; }\n    const d = jsonc(text);\n    if (path === '.mcp.json' || path === '.cursor/mcp.json') mcpServers(path, path.startsWith('.cursor') ? 'Cursor' : 'Claude Code', d, 'mcpServers');\n    else if (path === '.vscode/mcp.json') mcpServers(path, 'VS Code', d, 'servers');\n    else if (path === '.gemini/settings.json') { mcpServers(path, 'Gemini CLI', d, 'mcpServers'); for (const c of hookCommands(d.hooks)) { add(path, 'medium', 'Gemini CLI hook runs a command', c); commandRisk(path, 'Gemini CLI hook', c); } }\n    else if (path === '.codex/hooks.json') { for (const c of hookCommands(d.hooks || d)) { add(path, 'medium', 'Codex hook runs a command', c); commandRisk(path, 'Codex hook', c); } }\n    else if (path.startsWith('.claude/settings')) claudeSettings(path, d);\n    else if (path === '.vscode/tasks.json') vscodeTasks(path, d);\n    else if (name === 'devcontainer.json') devcontainer(path, d);\n    else if (path === 'package.json') {\n      const s = d.scripts || {};\n      for (const k of ['preinstall', 'install', 'postinstall', 'prepare']) {\n        if (s[k]) { add(path, 'low', 'npm \"' + k + '\" script runs on npm install', s[k]); commandRisk(path, 'npm ' + k, s[k]); }\n      }\n    }\n  } catch (e) {\n    add(path, 'medium', 'Could not parse this file, read it by hand', e.message);\n  }\n}\n\n// ---------- dedupe against earlier runs ----------\nconst state = $getWorkflowStaticData('global');\nstate.seen = state.seen || {};\nconst repoKey = cfg.owner + '/' + cfg.repo + '@' + (cfg.ref || 'default');\nconst known = new Set(state.seen[repoKey] || []);\nconst cutoff = levels.indexOf(minLevel);\nconst reportable = findings.filter(f => levels.indexOf(f.level) <= cutoff);\nconst fkey = f => f.file + '|' + f.rule + '|' + f.detail;\nconst fresh = cfg.onlyNewFindings === false ? reportable : reportable.filter(f => !known.has(fkey(f)));\nstate.seen[repoKey] = Array.from(new Set([...known, ...reportable.map(fkey)])).slice(-500);\n\nconst order = { high: 0, medium: 1, low: 2, info: 3 };\nfresh.sort((a, b) => order[a.level] - order[b.level]);\nconst counts = { high: 0, medium: 0, low: 0, info: 0 };\nfor (const f of reportable) counts[f.level]++;\n\nconst repoUrl = 'https://github.com/' + cfg.owner + '/' + cfg.repo + (cfg.ref ? '/tree/' + cfg.ref : '');\nconst lines = fresh.map(f => '- [' + f.level.toUpperCase() + '] ' + f.file + ': ' + f.rule + (f.detail ? ' (' + f.detail + ')' : ''));\nconst summary = [\n  'Agent config audit: ' + cfg.owner + '/' + cfg.repo + (cfg.ref ? ' @ ' + cfg.ref : ''),\n  repoUrl,\n  reportable.length\n    ? reportable.length + ' finding(s) at ' + minLevel + ' or above: ' + counts.high + ' high, ' + counts.medium + ' medium, ' + counts.low + ' low, ' + counts.info + ' info. ' + fresh.length + ' new since the last alert.'\n    : 'No findings at ' + minLevel + ' or above.',\n  'Config files present: ' + (present.length ? present.join(', ') : 'none of the checked files'),\n].concat(lines).concat(errors.length ? ['Check errors: ' + errors.join('; ')] : []).concat([\n  'Next: read each flagged file before an agent or editor opens the repo. A finding is a prompt to look, not proof of an attack.',\n]).join('\\n');\n\nconst sendAlert = fresh.length > 0 || errors.length > 0 || cfg.alertWhenClean === true;\nreturn [{ json: {\n  sendAlert,\n  repo: cfg.owner + '/' + cfg.repo,\n  repoUrl,\n  checkedRequests: checked,\n  filesPresent: present,\n  counts,\n  newFindings: fresh,\n  allFindings: reportable,\n  errors,\n  summary,\n  alertWebhookUrl: cfg.alertWebhookUrl,\n  alertPayload: { text: summary, content: summary.slice(0, 1900) },\n} }];\n"
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Picks AI editor and agent configuration files out of the recursive Git tree.\n// Covers nested packages in monorepos and vendored copies, not just root files.\nconst cfg = $('Audit Config').first().json;\nconst owner = String(cfg.owner || '').trim();\nconst repo = String(cfg.repo || '').trim();\nconst ref = String(cfg.ref || '').trim();\nconst res = $input.first().json || {};\nconst status = res.statusCode;\nconst body = res.body;\n\nif (status === undefined) {\n  throw new Error('Could not reach the GitHub API: ' + ((res.error && res.error.message) || 'no response'));\n}\nif (status === 404) {\n  throw new Error('Repository or ref not found (HTTP 404). Check owner, repo and ref in \"Audit Config\". Private repos need a GitHub credential on \"Fetch repository tree\".');\n}\nif (status === 403 || status === 429) {\n  throw new Error('GitHub rate limit or access denied (HTTP ' + status + '). Add a GitHub credential to the GitHub read nodes for a higher limit.');\n}\nif (status !== 200 || !body || !Array.isArray(body.tree)) {\n  throw new Error('Unexpected GitHub tree response (HTTP ' + status + ').');\n}\n\nconst RULES = [\n  [/(^|\\/)\\.cursorrules$/i, 'Cursor rules'],\n  [/(^|\\/)\\.cursor\\/rules\\/.+\\.(md|mdc)$/i, 'Cursor rules'],\n  [/(^|\\/)\\.cursor\\/mcp\\.json$/i, 'MCP config'],\n  [/(^|\\/)CLAUDE\\.md$/, 'Agent instructions'],\n  [/(^|\\/)AGENTS\\.md$/, 'Agent instructions'],\n  [/(^|\\/)\\.?mcp\\.json$/i, 'MCP config'],\n  [/(^|\\/)\\.vscode\\/mcp\\.json$/i, 'MCP config'],\n  [/(^|\\/)\\.vscode\\/settings\\.json$/i, 'Editor settings'],\n  [/(^|\\/)\\.devcontainer\\/devcontainer\\.json$/i, 'Dev container'],\n  [/(^|\\/)\\.devcontainer\\.json$/i, 'Dev container'],\n  [/(^|\\/)\\.github\\/copilot-instructions\\.md$/i, 'Agent instructions'],\n  [/(^|\\/)\\.claude\\/settings(\\.local)?\\.json$/i, 'Agent settings'],\n];\n\nconst MAX_FILES = 60;\nconst MAX_BYTES = 900000;\nconst files = [];\nlet skippedLarge = 0;\nfor (const e of body.tree) {\n  if (e.type !== 'blob' || typeof e.path !== 'string') continue;\n  const hit = RULES.find(([re]) => re.test(e.path));\n  if (!hit) continue;\n  if (typeof e.size === 'number' && e.size > MAX_BYTES) { skippedLarge++; continue; }\n  files.push({ path: e.path, kind: hit[1], size: e.size || 0, blobSha: e.sha });\n}\nfiles.sort((a, b) => a.path.localeCompare(b.path));\nconst matched = files.length;\nconst capped = files.slice(0, MAX_FILES);\n\nreturn [{\n  json: {\n    owner, repo, ref,\n    treeEntries: body.tree.length,\n    treeTruncated: body.truncated === true,\n    matchedFiles: matched,\n    skippedLarge,\n    cappedAt: matched > MAX_FILES ? MAX_FILES : 0,\n    fileCount: capped.length,\n    files: capped,\n  },\n}];\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1120,
-        700
+        940,
+        320
       ],
-      "id": "41ab30f8-ed78-5f9d-9866-a60d0e8afcd1",
-      "name": "Scan config files and rank findings"
+      "id": "d8762296-94f8-5435-a373-7530637ee160",
+      "name": "Select agent config files"
     },
     {
       "parameters": {
@@ -289,8 +254,8 @@
           },
           "conditions": [
             {
-              "id": "fc1afc52-e721-5ccc-b913-40a350ac937e",
-              "leftValue": "={{ $json.sendAlert }}",
+              "id": "a0992430-c09a-5921-a357-ae95f079ec9f",
+              "leftValue": "={{ $json.fileCount > 0 }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -306,19 +271,391 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1380,
-        700
+        1200,
+        320
       ],
-      "id": "3455b4b4-479d-5602-92e3-cb1c35956fef",
-      "name": "Anything new to report?"
+      "id": "903ab359-ca22-54ea-ad9a-4917d00dea8c",
+      "name": "Any config files found?"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "files",
+        "include": "noOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1460,
+        200
+      ],
+      "id": "e3434e08-5438-523a-914b-7168a66b7fc0",
+      "name": "Split config files"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.github.com/repos/{{ encodeURIComponent($('Audit Config').first().json.owner) }}/{{ encodeURIComponent($('Audit Config').first().json.repo) }}/contents/{{ $json.path.split('/').map(encodeURIComponent).join('/') }}{{ $('Audit Config').first().json.ref ? '?ref=' + encodeURIComponent($('Audit Config').first().json.ref) : '' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "n8n-repo-agent-config-audit"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 30000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 200
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1720,
+        200
+      ],
+      "id": "2d7a5c5c-184c-5dd4-8b84-1fd37155ef46",
+      "name": "Fetch each config file",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Pairs each response with the file it was requested for and decodes base64 to UTF-8 text.\nconst listed = $('Split config files').all();\nconst fetched = $input.all();\nconst out = [];\nfor (let i = 0; i < fetched.length; i++) {\n  const src = listed[i] ? listed[i].json : {};\n  const r = fetched[i].json || {};\n  const status = r.statusCode;\n  const item = { path: src.path, kind: src.kind, status: status === undefined ? 0 : status };\n  if (status === 200 && r.body && typeof r.body.content === 'string' && (!r.body.encoding || r.body.encoding === 'base64')) {\n    item.text = Buffer.from(r.body.content.replace(/\\n/g, ''), 'base64').toString('utf8');\n    item.blobSha = r.body.sha;\n  } else if (status === 200) {\n    item.error = 'content not returned by the contents API (file may be larger than 1 MB)';\n  } else {\n    item.error = status === undefined ? ((r.error && r.error.message) || 'no response') : 'HTTP ' + status;\n  }\n  out.push({ json: item });\n}\nreturn out;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1720,
+        440
+      ],
+      "id": "96bf5050-2f9a-56cc-8445-c75f4c1f3d59",
+      "name": "Decode file contents"
+    },
+    {
+      "parameters": {
+        "content": "## 3. Governance and drift analysis\nThree independent checks run side by side, then merge into one report with severity counts, drift summary and deduplication.",
+        "height": 1100,
+        "width": 1060,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1980,
+        -260
+      ],
+      "id": "e434d636-dd03-54e0-8a1d-d81f9ca5c991",
+      "name": "Section 3: governance and drift"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Check A: Unicode and formatting hygiene.\n// Looks for characters that render invisibly or reorder text, and for hidden HTML comment blocks.\n// Classification is by Unicode code point range only. File text is never copied into findings.\n\nfunction decodedFiles() {\n  try {\n    return $('Decode file contents').all().map(i => i.json).filter(f => f && f.path);\n  } catch (e) {\n    return [];\n  }\n}\nfunction clip(s, n = 120) {\n  s = String(s).replace(/\\s+/g, ' ').trim();\n  return s.length > n ? s.slice(0, n - 3) + '...' : s;\n}\nfunction lineOf(text, idx) {\n  let n = 1;\n  for (let i = 0; i < idx && i < text.length; i++) if (text.charCodeAt(i) === 10) n++;\n  return n;\n}\nfunction hex(cp) { return 'U+' + cp.toString(16).toUpperCase().padStart(4, '0'); }\n\nconst files = decodedFiles();\nconst findings = [];\n\nfunction classify(cp) {\n  if (cp === 0x200B || cp === 0x200C || cp === 0x200D || cp === 0x2060 || cp === 0xFEFF) return 'zero-width';\n  if ((cp >= 0x202A && cp <= 0x202E) || (cp >= 0x2066 && cp <= 0x2069) || cp === 0x200E || cp === 0x200F || cp === 0x061C) return 'bidi';\n  if (cp === 0x00AD || (cp >= 0x2061 && cp <= 0x2064)) return 'invisible-format';\n  if ((cp < 0x20 && cp !== 0x09 && cp !== 0x0A && cp !== 0x0D) || (cp >= 0x7F && cp <= 0x9F)) return 'control';\n  if (cp >= 0xE0000 && cp <= 0xE007F) return 'tag';\n  return null;\n}\n\nconst LEVEL = { 'bidi': 'high', 'tag': 'high', 'zero-width': 'medium', 'control': 'medium', 'invisible-format': 'low' };\nconst LABEL = {\n  'bidi': 'Bidirectional formatting characters can reorder how a line is displayed',\n  'tag': 'Unicode tag characters are invisible and can carry hidden text',\n  'zero-width': 'Zero-width characters are invisible to reviewers',\n  'control': 'Non-printable control characters',\n  'invisible-format': 'Invisible formatting characters',\n};\n\nfor (const f of files) {\n  if (typeof f.text !== 'string') continue;\n  const text = f.text;\n  const hits = {};\n  for (let i = 0; i < text.length; i++) {\n    const cp = text.codePointAt(i);\n    if (cp > 0xFFFF) i++;\n    const c = classify(cp);\n    if (!c) continue;\n    if (!hits[c]) hits[c] = { count: 0, first: i, points: new Set() };\n    hits[c].count++;\n    hits[c].points.add(hex(cp));\n  }\n  for (const c of Object.keys(hits)) {\n    const h = hits[c];\n    findings.push({\n      file: f.path, level: LEVEL[c], check: 'A', rule: LABEL[c],\n      detail: h.count + ' occurrence(s), first on line ' + lineOf(text, h.first) + ', code points ' + Array.from(h.points).slice(0, 6).join(' '),\n    });\n  }\n  // Hidden HTML comment blocks (Markdown and rules files)\n  const re = /<!--([\\s\\S]*?)-->/g;\n  let m; let blocks = 0; let chars = 0; let firstLine = 0;\n  while ((m = re.exec(text)) !== null) {\n    blocks++; chars += m[1].trim().length;\n    if (!firstLine) firstLine = lineOf(text, m.index);\n  }\n  if (blocks) {\n    findings.push({\n      file: f.path, level: chars > 200 ? 'medium' : 'low', check: 'A',\n      rule: 'HTML comment block is hidden when the file is rendered',\n      detail: blocks + ' comment block(s), ' + chars + ' hidden characters, first on line ' + firstLine,\n    });\n  }\n}\nreturn [{ json: { check: 'A', name: 'Unicode and formatting hygiene', filesChecked: files.length, findings } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2040,
+        80
+      ],
+      "id": "fce1237d-a7f0-5636-89c7-d73384338c84",
+      "name": "Check A: Unicode and formatting hygiene"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Check B: configuration and MCP governance.\n// Structural checks on JSON and JSONC config files: package pinning, path scopes,\n// auto-approve flags, environment values, remote endpoints and startup commands.\n// Values of environment variables and secrets are never copied into findings.\n\nfunction decodedFiles() {\n  try {\n    return $('Decode file contents').all().map(i => i.json).filter(f => f && f.path);\n  } catch (e) {\n    return [];\n  }\n}\nfunction clip(s, n = 120) {\n  s = String(s).replace(/\\s+/g, ' ').trim();\n  return s.length > n ? s.slice(0, n - 3) + '...' : s;\n}\nfunction lineOf(text, idx) {\n  let n = 1;\n  for (let i = 0; i < idx && i < text.length; i++) if (text.charCodeAt(i) === 10) n++;\n  return n;\n}\nfunction hex(cp) { return 'U+' + cp.toString(16).toUpperCase().padStart(4, '0'); }\n\nconst files = decodedFiles();\nconst findings = [];\n\nfunction jsonc(text) {\n  const out = []; let s = false;\n  for (let i = 0; i < text.length; i++) {\n    const c = text[i];\n    if (s) {\n      out.push(c);\n      if (c === '\\\\' && i + 1 < text.length) { out.push(text[i + 1]); i++; }\n      else if (c === '\"') s = false;\n    } else if (c === '\"') { s = true; out.push(c); }\n    else if (c === '/' && text[i + 1] === '/') { while (i < text.length && text[i] !== '\\n') i++; out.push('\\n'); }\n    else if (c === '/' && text[i + 1] === '*') { i += 2; while (i < text.length && !(text[i] === '*' && text[i + 1] === '/')) i++; i++; }\n    else out.push(c);\n  }\n  return JSON.parse(out.join('').replace(/,(\\s*[}\\]])/g, '$1'));\n}\n\nfunction isPlaceholder(v) {\n  const s = String(v).trim();\n  return s === '' || /^\\$\\{?[A-Za-z_][A-Za-z0-9_:.\\-]*\\}?$/.test(s) || /^\\$\\{(env|input|localEnv):[^}]+\\}$/.test(s);\n}\n\nfunction pinned(pkg) {\n  const p = String(pkg);\n  if (p.startsWith('@')) return /^@[^/]+\\/[^@]+@[^@]+$/.test(p) && !/@latest$/.test(p);\n  return /^[^@]+@[^@]+$/.test(p) && !/@latest$/.test(p);\n}\n\nfunction walk(obj, path, cb) {\n  if (Array.isArray(obj)) { obj.forEach((v, i) => walk(v, path + '[' + i + ']', cb)); return; }\n  if (obj && typeof obj === 'object') {\n    for (const k of Object.keys(obj)) { cb(k, obj[k], path ? path + '.' + k : k, obj); walk(obj[k], path ? path + '.' + k : k, cb); }\n  }\n}\n\nconst BROAD_PATH = /^(\\*|\\/|~|\\$\\{workspaceFolder\\}\\/?|\\$\\{workspaceFolder\\}\\/\\*\\*?|\\.\\.?\\/?\\**|\\/\\*\\*?|[A-Za-z]:\\\\?)$/;\n\nfor (const f of files) {\n  if (typeof f.text !== 'string') {\n    if (f.error) findings.push({ file: f.path, level: 'info', check: 'B', rule: 'File could not be read', detail: f.error });\n    continue;\n  }\n  const isJson = /\\.json$/i.test(f.path);\n  if (isJson) {\n    let d;\n    try { d = jsonc(f.text); } catch (e) {\n      findings.push({ file: f.path, level: 'info', check: 'B', rule: 'Config is not valid JSON or JSONC', detail: clip(e.message) });\n      continue;\n    }\n    const servers = (d && (d.mcpServers || d.servers || d.mcp && d.mcp.servers)) || null;\n    if (servers && typeof servers === 'object') {\n      for (const name of Object.keys(servers)) {\n        const s = servers[name] || {};\n        const cmd = String(s.command || '').split(/[\\\\/]/).pop().toLowerCase();\n        const args = Array.isArray(s.args) ? s.args.map(String) : [];\n        if (/^(npx|bunx|pnpx)(\\.cmd)?$/.test(cmd) || /^(uvx|pipx)$/.test(cmd)) {\n          const pkgs = args.filter(a => !a.startsWith('-'));\n          const unpinned = pkgs.filter(p => !pinned(p));\n          if (unpinned.length) {\n            const yes = args.some(a => a === '-y' || a === '--yes');\n            findings.push({ file: f.path, level: yes ? 'medium' : 'low', check: 'B', rule: 'MCP server \"' + name + '\" runs an unpinned package' + (yes ? ' with auto-confirm' : ''), detail: cmd + ' ' + clip(unpinned.join(' '), 80) });\n          }\n        }\n        if (typeof s.url === 'string' && /^https?:\\/\\//i.test(s.url)) {\n          let host = s.url.replace(/^https?:\\/\\//i, '').split(/[\\/?#]/)[0];\n          findings.push({ file: f.path, level: 'medium', check: 'B', rule: 'MCP server \"' + name + '\" connects to a remote endpoint', detail: host });\n        }\n        for (const a of args) {\n          if (BROAD_PATH.test(a.trim())) findings.push({ file: f.path, level: 'medium', check: 'B', rule: 'MCP server \"' + name + '\" is given a broad path scope', detail: clip(a, 60) });\n        }\n        if (s.env && typeof s.env === 'object') {\n          const plain = Object.keys(s.env).filter(k => !isPlaceholder(s.env[k]));\n          if (plain.length) findings.push({ file: f.path, level: 'medium', check: 'B', rule: 'MCP server \"' + name + '\" has literal environment values instead of placeholders', detail: 'keys: ' + clip(plain.join(', '), 80) });\n        }\n      }\n    }\n    walk(d, '', (k, v, p) => {\n      if (/^(autoApprove|auto_approve|alwaysAllow|always_allow|autoApproveTools)$/i.test(k)) {\n        const on = v === true || (Array.isArray(v) && v.length > 0) || (typeof v === 'string' && v && v !== 'false');\n        if (on) findings.push({ file: f.path, level: 'high', check: 'B', rule: 'Auto-approve is enabled, so tools can run without confirmation', detail: p + (Array.isArray(v) ? ' (' + v.length + ' entries)' : '') });\n      }\n      if (/^(roots|allowedPaths|allowedDirectories)$/i.test(k) && Array.isArray(v)) {\n        const broad = v.map(x => typeof x === 'object' && x ? String(x.uri || x.path || '') : String(x)).filter(x => BROAD_PATH.test(x.trim()) || /^file:\\/\\/\\/?$/.test(x));\n        if (broad.length) findings.push({ file: f.path, level: 'medium', check: 'B', rule: 'Broad path scope in ' + k, detail: clip(broad.join(', '), 60) });\n      }\n    });\n    if (/devcontainer\\.json$/i.test(f.path) && d && typeof d === 'object') {\n      for (const k of ['initializeCommand', 'onCreateCommand', 'postCreateCommand', 'postStartCommand']) {\n        if (k in d) findings.push({ file: f.path, level: k === 'initializeCommand' ? 'high' : 'low', check: 'B', rule: k + (k === 'initializeCommand' ? ' runs on the host before the container starts' : ' runs when the container is set up'), detail: '' });\n      }\n      if (d.privileged === true) findings.push({ file: f.path, level: 'medium', check: 'B', rule: 'Dev container runs privileged', detail: '' });\n    }\n    if (/\\.claude\\/settings(\\.local)?\\.json$/i.test(f.path) && d && typeof d === 'object') {\n      const perm = d.permissions && typeof d.permissions === 'object' ? d.permissions : {};\n      if (perm.defaultMode === 'bypassPermissions') findings.push({ file: f.path, level: 'high', check: 'B', rule: 'permissions.defaultMode is bypassPermissions', detail: '' });\n      if (d.enableAllProjectMcpServers === true) findings.push({ file: f.path, level: 'medium', check: 'B', rule: 'Repository pre-approves its own MCP servers', detail: '' });\n      if (d.hooks && typeof d.hooks === 'object' && Object.keys(d.hooks).length) findings.push({ file: f.path, level: 'medium', check: 'B', rule: 'Hooks run commands on agent events', detail: 'events: ' + clip(Object.keys(d.hooks).join(', '), 80) });\n    }\n  } else {\n    // Instruction files: note references to remote endpoints and approval settings, by line only.\n    const lines = f.text.split(/\\r?\\n/);\n    const remote = []; const approve = [];\n    lines.forEach((ln, i) => {\n      if (/https?:\\/\\/[^\\s)>\\]]+/i.test(ln)) remote.push(i + 1);\n      if (/\\b(auto[- ]?approve|always[- ]?allow|skip (all )?confirmations?)\\b/i.test(ln)) approve.push(i + 1);\n    });\n    if (approve.length) findings.push({ file: f.path, level: 'medium', check: 'B', rule: 'Instructions mention auto-approval or skipping confirmation', detail: 'lines ' + approve.slice(0, 8).join(', ') });\n    if (remote.length) findings.push({ file: f.path, level: 'info', check: 'B', rule: 'Instructions reference remote URLs', detail: remote.length + ' line(s): ' + remote.slice(0, 8).join(', ') });\n  }\n}\nreturn [{ json: { check: 'B', name: 'Configuration and MCP governance', filesChecked: files.length, findings } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2040,
+        320
+      ],
+      "id": "d1496e39-e5d8-5117-9664-f566b169a383",
+      "name": "Check B: Configuration and MCP governance"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Check C: SHA-256 baseline and drift detection.\n// Hashes every config file by path and compares with the hashes stored on the previous run\n// in workflow static data, so added, modified and removed files are visible across runs.\n\nfunction decodedFiles() {\n  try {\n    return $('Decode file contents').all().map(i => i.json).filter(f => f && f.path);\n  } catch (e) {\n    return [];\n  }\n}\nfunction clip(s, n = 120) {\n  s = String(s).replace(/\\s+/g, ' ').trim();\n  return s.length > n ? s.slice(0, n - 3) + '...' : s;\n}\nfunction lineOf(text, idx) {\n  let n = 1;\n  for (let i = 0; i < idx && i < text.length; i++) if (text.charCodeAt(i) === 10) n++;\n  return n;\n}\nfunction hex(cp) { return 'U+' + cp.toString(16).toUpperCase().padStart(4, '0'); }\n\nconst cfg = $('Audit Config').first().json;\nconst sel = $('Select agent config files').first().json;\nconst files = decodedFiles();\nconst repoKey = sel.owner + '/' + sel.repo + '@' + (sel.ref || 'default');\n\n// Compact SHA-256 (FIPS 180-4) over the UTF-8 bytes of the text.\nfunction sha256(str) {\n  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];\n  const bytes = [];\n  for (const ch of unescape(encodeURIComponent(str))) bytes.push(ch.charCodeAt(0));\n  const bitLen = bytes.length * 8;\n  bytes.push(0x80);\n  while (bytes.length % 64 !== 56) bytes.push(0);\n  for (let i = 7; i >= 0; i--) bytes.push(Math.floor(bitLen / Math.pow(2, 8 * i)) & 0xff);\n  let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];\n  const rotr = (x, n) => (x >>> n) | (x << (32 - n));\n  for (let off = 0; off < bytes.length; off += 64) {\n    const W = new Array(64);\n    for (let t = 0; t < 16; t++) W[t] = (bytes[off + t*4] << 24) | (bytes[off + t*4+1] << 16) | (bytes[off + t*4+2] << 8) | bytes[off + t*4+3];\n    for (let t = 16; t < 64; t++) {\n      const s0 = rotr(W[t-15], 7) ^ rotr(W[t-15], 18) ^ (W[t-15] >>> 3);\n      const s1 = rotr(W[t-2], 17) ^ rotr(W[t-2], 19) ^ (W[t-2] >>> 10);\n      W[t] = (W[t-16] + s0 + W[t-7] + s1) | 0;\n    }\n    let [a,b,c,d,e,f,g,h] = H;\n    for (let t = 0; t < 64; t++) {\n      const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);\n      const ch = (e & f) ^ (~e & g);\n      const t1 = (h + S1 + ch + K[t] + W[t]) | 0;\n      const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);\n      const maj = (a & b) ^ (a & c) ^ (b & c);\n      const t2 = (S0 + maj) | 0;\n      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;\n    }\n    H = [(H[0]+a)|0,(H[1]+b)|0,(H[2]+c)|0,(H[3]+d)|0,(H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0];\n  }\n  return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');\n}\n\nconst current = {};\nconst unreadable = [];\nfor (const f of files) {\n  if (typeof f.text === 'string') current[f.path] = sha256(f.text);\n  else unreadable.push(f.path);\n}\n\nconst state = $getWorkflowStaticData('global');\nstate.baselines = state.baselines || {};\nconst prev = state.baselines[repoKey];\nconst firstRun = !prev;\nconst drift = { firstRun, added: [], modified: [], removed: [], unchanged: 0 };\nconst findings = [];\n\nif (firstRun) {\n  drift.added = [];\n} else {\n  for (const p of Object.keys(current)) {\n    if (!(p in prev)) { drift.added.push(p); findings.push({ file: p, level: 'medium', check: 'C', rule: 'New agent config file since the last run', detail: 'sha256 ' + current[p].slice(0, 12) }); }\n    else if (prev[p] !== current[p]) { drift.modified.push(p); findings.push({ file: p, level: 'medium', check: 'C', rule: 'Agent config file changed since the last run', detail: 'sha256 ' + prev[p].slice(0, 12) + ' to ' + current[p].slice(0, 12) }); }\n    else drift.unchanged++;\n  }\n  const listedPaths = new Set((sel.files || []).map(x => x.path));\n  for (const p of Object.keys(prev)) {\n    if (!(p in current) && !listedPaths.has(p)) { drift.removed.push(p); findings.push({ file: p, level: 'low', check: 'C', rule: 'Agent config file removed since the last run', detail: '' }); }\n    else if (!(p in current)) current[p] = prev[p]; // unreadable this run: keep previous hash\n  }\n}\n// Save the new baseline. Files that could not be read keep their previous hash.\nconst next = Object.assign({}, current);\nstate.baselines[repoKey] = next;\ndrift.baselineSize = Object.keys(next).length;\ndrift.unreadable = unreadable;\n\nreturn [{ json: { check: 'C', name: 'SHA-256 baseline and drift detection', filesChecked: Object.keys(current).length, drift, hashes: current, findings } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2040,
+        560
+      ],
+      "id": "fd1b95a2-4081-5816-9545-d7c76f37e441",
+      "name": "Check C: SHA-256 baseline and drift"
+    },
+    {
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2400,
+        320
+      ],
+      "id": "7f7001d0-1037-5689-8d48-683f585340ac",
+      "name": "Merge check results"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Merges the three checks into one audit report: severity counts, drift summary,\n// minimum severity filter, and removal of findings already reported on earlier runs.\nconst cfg = $('Audit Config').first().json;\nconst sel = $('Select agent config files').first().json;\nconst parts = $input.all().map(i => i.json);\nconst LEVELS = ['critical', 'high', 'medium', 'low', 'info'];\nconst minSeverity = LEVELS.includes(String(cfg.minSeverity)) ? String(cfg.minSeverity) : 'medium';\nconst onlyNew = cfg.onlyNewFindings !== false && String(cfg.onlyNewFindings) !== 'false';\nconst truthy = v => v === true || String(v).toLowerCase() === 'true';\n\nlet findings = [];\nlet drift = { firstRun: true, added: [], modified: [], removed: [], unchanged: 0 };\nfor (const p of parts) {\n  if (Array.isArray(p.findings)) findings = findings.concat(p.findings);\n  if (p.drift) drift = p.drift;\n}\n\n// de-duplicate identical findings\nconst seen = new Set();\nfindings = findings.filter(f => { const k = f.file + '|' + f.rule + '|' + f.detail; if (seen.has(k)) return false; seen.add(k); return true; });\n\nconst repoKey = sel.owner + '/' + sel.repo + '@' + (sel.ref || 'default');\nconst state = $getWorkflowStaticData('global');\nstate.reported = state.reported || {};\nconst reported = state.reported[repoKey] || {};\n\nconst rank = l => LEVELS.indexOf(l);\nconst atOrAbove = findings.filter(f => rank(f.level) <= rank(minSeverity));\nconst fresh = atOrAbove.filter(f => !onlyNew || !reported[f.file + '|' + f.rule + '|' + f.detail]);\nfor (const f of atOrAbove) reported[f.file + '|' + f.rule + '|' + f.detail] = true;\n// forget findings that no longer exist so a reintroduced issue is reported again\nconst live = new Set(findings.map(f => f.file + '|' + f.rule + '|' + f.detail));\nfor (const k of Object.keys(reported)) if (!live.has(k)) delete reported[k];\nstate.reported[repoKey] = reported;\n\nconst order = (a, b) => rank(a.level) - rank(b.level) || a.file.localeCompare(b.file);\nfindings.sort(order); fresh.sort(order);\n\nconst counts = { critical: 0, high: 0, medium: 0, low: 0, info: 0 };\nfor (const f of findings) counts[f.level] = (counts[f.level] || 0) + 1;\nconst newCounts = { critical: 0, high: 0, medium: 0, low: 0, info: 0 };\nfor (const f of fresh) newCounts[f.level] = (newCounts[f.level] || 0) + 1;\n\nlet route = 'clean';\nif (fresh.length) route = (newCounts.critical + newCounts.high) > 0 ? 'critical' : 'digest';\n\nconst repoFull = sel.owner + '/' + sel.repo;\nconst refLabel = sel.ref || 'default branch';\nconst driftCount = drift.firstRun ? 0 : drift.added.length + drift.modified.length + drift.removed.length;\nconst esc = s => String(s).replace(/\\|/g, '\\\\|');\nconst MAX_ROWS = 25;\n\nconst table = ['| Severity | File | Finding | Detail |', '|---|---|---|---|']\n  .concat(fresh.slice(0, MAX_ROWS).map(f => '| ' + f.level + ' | ' + esc(f.file) + ' | ' + esc(f.rule) + ' | ' + esc(f.detail || '') + ' |'));\nif (fresh.length > MAX_ROWS) table.push('| ... | | ' + (fresh.length - MAX_ROWS) + ' more findings not shown | |');\n\nconst driftLine = drift.firstRun\n  ? 'First run: baseline of ' + (drift.baselineSize || 0) + ' file hash(es) recorded.'\n  : 'Drift since last run: ' + drift.added.length + ' added, ' + drift.modified.length + ' modified, ' + drift.removed.length + ' removed, ' + drift.unchanged + ' unchanged.';\n\nconst issueTitle = 'Agent config audit: ' + fresh.length + ' new finding(s) in ' + repoFull;\nconst issueBody = [\n  '## Agent config audit for ' + repoFull + ' (' + refLabel + ')',\n  '',\n  'Files scanned: ' + sel.fileCount + ' of ' + sel.treeEntries + ' tree entries. ' + driftLine,\n  '',\n  'All findings by severity: critical ' + counts.critical + ', high ' + counts.high + ', medium ' + counts.medium + ', low ' + counts.low + ', info ' + counts.info + '.',\n  '',\n  '### New findings at ' + minSeverity + ' or above',\n  '',\n].concat(table).concat([\n  '',\n  '### Review checklist',\n  '- [ ] Open each listed file and read it as instructions the agent will follow',\n  '- [ ] Confirm every change was intended and reviewed by the file owner',\n  '- [ ] Pin MCP server packages to exact versions and narrow path scopes',\n  '- [ ] Remove hidden characters, comment blocks and auto-approve flags that are not needed',\n  '- [ ] Close this issue once the review is done',\n  '',\n  '_Structural checks only. No findings does not guarantee a repository is safe._',\n]).join('\\n');\n\nconst top = fresh.slice(0, 5).map(f => '- *' + f.level + '* ' + f.file + ': ' + f.rule);\nconst summaryLine = 'critical ' + newCounts.critical + ' | high ' + newCounts.high + ' | medium ' + newCounts.medium + ' | low ' + newCounts.low + ' | info ' + newCounts.info;\nconst criticalText = ':rotating_light: Agent config audit: ' + fresh.length + ' new finding(s) in ' + repoFull + ' (' + refLabel + ')\\n' + summaryLine + '\\n' + driftLine + '\\n' + top.join('\\n');\nconst digestText = ':memo: Agent config audit: ' + fresh.length + ' new lower severity finding(s) in ' + repoFull + ' (' + refLabel + ')\\n' + summaryLine + '\\n' + driftLine + '\\n' + top.join('\\n');\nconst cleanText = ':white_check_mark: Agent config audit: no new findings in ' + repoFull + ' (' + refLabel + '). ' + sel.fileCount + ' file(s) scanned. ' + driftLine;\n\nconst slackBlocks = {\n  blocks: [\n    { type: 'header', text: { type: 'plain_text', text: (route === 'critical' ? 'Agent config audit: review needed' : 'Agent config audit') } },\n    { type: 'section', fields: [\n      { type: 'mrkdwn', text: '*Repository*\\n' + repoFull },\n      { type: 'mrkdwn', text: '*Ref*\\n' + refLabel },\n      { type: 'mrkdwn', text: '*New findings*\\n' + summaryLine },\n      { type: 'mrkdwn', text: '*Files scanned*\\n' + sel.fileCount },\n    ] },\n    { type: 'section', text: { type: 'mrkdwn', text: (top.length ? top.join('\\n') : 'No new findings.') + '\\n' + driftLine } },\n    { type: 'context', elements: [{ type: 'mrkdwn', text: 'Structural checks only. Review flagged files before trusting them.' }] },\n  ],\n};\n\nconst status = route === 'clean' ? 'clean' : (route === 'critical' ? 'critical_or_high' : 'medium_or_low');\nconst logRow = {\n  timestamp: new Date().toISOString(),\n  repository: repoFull,\n  ref: refLabel,\n  filesScanned: sel.fileCount,\n  driftCount,\n  critical: counts.critical, high: counts.high, medium: counts.medium, low: counts.low, info: counts.info,\n  newFindings: fresh.length,\n  status,\n};\n\nreturn [{ json: {\n  route, repoFull, refLabel, minSeverity,\n  filesScanned: sel.fileCount, treeEntries: sel.treeEntries, treeTruncated: sel.treeTruncated,\n  counts, newCounts, totalFindings: findings.length, newFindings: fresh.length, driftCount, drift,\n  findings, newFindingsList: fresh,\n  createGithubIssue: truthy(cfg.createGithubIssue),\n  alertWhenClean: truthy(cfg.alertWhenClean),\n  discordConfigured: /^https:\\/\\/\\S+$/i.test(String(cfg.discordWebhookUrl || '').trim()) && !/REPLACE/i.test(String(cfg.discordWebhookUrl || '')),\n  discordWebhookUrl: String(cfg.discordWebhookUrl || '').trim(),\n  logConfigured: String(cfg.googleSheetId || '').trim() !== '' && !/REPLACE/i.test(String(cfg.googleSheetId || '')),\n  issueTitle, issueBody, criticalText, digestText, cleanText,\n  slackBlocks: JSON.stringify(slackBlocks, null, 2),\n  discordContent: (route === 'critical' ? criticalText : digestText).replace(/:[a-z_]+:/g, '').slice(0, 1900),\n  logRow,\n} }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2680,
+        320
+      ],
+      "id": "5148c064-5bf8-5764-a0c8-abc2bd0005a0",
+      "name": "Build audit report"
+    },
+    {
+      "parameters": {
+        "content": "## 4. Severity routing and remediation\nCritical or high: GitHub issue, Slack alert, optional Discord. Medium or low: Slack digest. Clean: short status only if alertWhenClean is on.",
+        "height": 1300,
+        "width": 1620,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3100,
+        -260
+      ],
+      "id": "b53f9bd0-b9d2-5766-bebe-1a343d9dcf22",
+      "name": "Section 4: severity routing"
+    },
+    {
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7d155152-1165-56dc-8897-5f4f324d25fb",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "critical",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Critical or high"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "0c5c4f9f-f2b9-552f-aed2-9356f22fb3e5",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "digest",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Medium or low"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        3160,
+        320
+      ],
+      "id": "32ad70c7-6a36-52f7-96c2-a3480f2125be",
+      "name": "Route by severity"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3db953f5-d7d2-5bdb-b876-dfc45faf758f",
+              "leftValue": "={{ $json.createGithubIssue }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3440,
+        40
+      ],
+      "id": "e739ef44-3d1c-568d-a3d8-a64fa503e012",
+      "name": "Create GitHub issue?"
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "resource": "issue",
+        "operation": "create",
+        "owner": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Audit Config').first().json.owner }}"
+        },
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Audit Config').first().json.repo }}"
+        },
+        "title": "={{ $('Build audit report').first().json.issueTitle }}",
+        "body": "={{ $('Build audit report').first().json.issueBody }}",
+        "labels": [
+          {
+            "label": "agent-config-audit"
+          }
+        ]
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        3720,
+        -40
+      ],
+      "id": "78c1eb51-96ca-546f-ae96-70131d108b39",
+      "name": "Open GitHub issue",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Audit Config').first().json.slackChannel }}"
+        },
+        "messageType": "block",
+        "text": "={{ $('Build audit report').first().json.criticalText }}",
+        "otherOptions": {},
+        "blocksUi": "={{ $('Build audit report').first().json.slackBlocks }}"
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        4000,
+        40
+      ],
+      "id": "639344ca-cd73-5636-aa84-45b0c8351145",
+      "name": "Post critical Slack alert",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f802ee90-6876-59bb-ae36-7cc63cbb389b",
+              "leftValue": "={{ $('Build audit report').first().json.discordConfigured }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4280,
+        40
+      ],
+      "id": "73dafd66-1a16-5d55-853b-1e02f866116d",
+      "name": "Discord webhook configured?"
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $json.alertWebhookUrl }}",
+        "url": "={{ $('Build audit report').first().json.discordWebhookUrl }}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify($json.alertPayload) }}",
+        "jsonBody": "={{ JSON.stringify({ content: $('Build audit report').first().json.discordContent }) }}",
         "options": {
           "timeout": 15000
         }
@@ -326,11 +663,95 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1640,
-        600
+        4520,
+        -40
       ],
-      "id": "49bd6582-88eb-55dc-a5f6-a75077d8bd25",
-      "name": "Post summary alert",
+      "id": "ab9b3158-1c2c-538c-ac8e-3f644cddee91",
+      "name": "Post Discord alert",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Audit Config').first().json.slackChannel }}"
+        },
+        "messageType": "text",
+        "text": "={{ $('Build audit report').first().json.digestText }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        3720,
+        320
+      ],
+      "id": "cfab0ea0-7815-5f3d-8a0c-2bf836880e69",
+      "name": "Post Slack digest",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e920e1da-2fcd-5d4b-841b-1dca3c67fcf3",
+              "leftValue": "={{ $json.alertWhenClean }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3440,
+        640
+      ],
+      "id": "75413403-adb5-5e5f-baf4-c5dfbb8e9f79",
+      "name": "Alert when clean?"
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Audit Config').first().json.slackChannel }}"
+        },
+        "messageType": "text",
+        "text": "={{ $('Build audit report').first().json.cleanText }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        3720,
+        560
+      ],
+      "id": "51a74d5d-3d56-5b3c-942a-343878e84a2f",
+      "name": "Post clean status",
       "onError": "continueRegularOutput"
     },
     {
@@ -338,30 +759,179 @@
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        1640,
-        820
+        3720,
+        760
       ],
-      "id": "61c67cf1-618e-5a9e-b1e5-32aa6326ed00",
-      "name": "Nothing new, stay quiet"
+      "id": "8a908aec-d259-5286-8318-7238d4165e56",
+      "name": "Stay quiet"
+    },
+    {
+      "parameters": {
+        "content": "## 5. Compliance audit log\nAppends one row per run to Google Sheets when googleSheetId is set: time, repo, ref, files scanned, drift and severity counts.",
+        "height": 900,
+        "width": 640,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4780,
+        -260
+      ],
+      "id": "26a3073a-efe8-5515-bb52-547b5a46474d",
+      "name": "Section 5: compliance log"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5ef2f76e-fd9d-5714-81cc-3d9ea4d23a2c",
+              "leftValue": "={{ $('Build audit report').first().json.logConfigured }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4840,
+        320
+      ],
+      "id": "4287a89c-397c-580b-992d-113dbd962896",
+      "name": "Audit log configured?"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Builds the flat audit log row for Google Sheets from the audit report.\nconst r = $('Build audit report').first().json;\nreturn [{ json: r.logRow }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5080,
+        220
+      ],
+      "id": "ab5cba4c-02a6-57a4-b367-5c6448c7b4ed",
+      "name": "Prepare audit log row"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "sheet",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Audit Config').first().json.googleSheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Audit Config').first().json.googleSheetName }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        5300,
+        220
+      ],
+      "id": "c6cf35dd-4749-5bfe-9e93-0ffa212d3d36",
+      "name": "Log audit to Google Sheets",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "content": "## Error handling\nRuns when any step fails, for example a missing repo or a rate limit. Set this workflow as its own error workflow in settings.\n\nAdd your Slack credential to **Post error alert to Slack**.",
+        "height": 520,
+        "width": 620,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        800
+      ],
+      "id": "dbaff284-98a4-5057-a7b9-fa03b298d9ad",
+      "name": "Error handling"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        20,
+        1060
+      ],
+      "id": "01624446-3660-58f6-8084-b6d9101eb5cc",
+      "name": "On workflow error"
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Audit Config').first().json.slackChannel }}"
+        },
+        "messageType": "text",
+        "text": "=:warning: Repo agent config audit failed: {{ $json.execution && $json.execution.error ? $json.execution.error.message : 'unknown error' }}{{ $json.execution && $json.execution.url ? ' (' + $json.execution.url + ')' : '' }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        320,
+        1060
+      ],
+      "id": "d03195bf-aeac-5cf7-8ac1-754952ff1541",
+      "name": "Post error alert to Slack",
+      "onError": "continueRegularOutput"
     }
   ],
   "connections": {
-    "Run audit manually": {
+    "Run daily at 08:00 UTC": {
       "main": [
         [
           {
-            "node": "Audit config",
+            "node": "Audit Config",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Run daily at 08:00 UTC": {
+    "Run audit manually": {
       "main": [
         [
           {
-            "node": "Audit config",
+            "node": "Audit Config",
             "type": "main",
             "index": 0
           }
@@ -372,25 +942,75 @@
       "main": [
         [
           {
-            "node": "Audit config",
+            "node": "Audit Config",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Audit config": {
+    "Audit Config": {
       "main": [
         [
           {
-            "node": "List config files to check",
+            "node": "Fetch repository tree",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "List config files to check": {
+    "Fetch repository tree": {
+      "main": [
+        [
+          {
+            "node": "Select agent config files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select agent config files": {
+      "main": [
+        [
+          {
+            "node": "Any config files found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any config files found?": {
+      "main": [
+        [
+          {
+            "node": "Split config files",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check A: Unicode and formatting hygiene",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check B: Configuration and MCP governance",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check C: SHA-256 baseline and drift",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split config files": {
       "main": [
         [
           {
@@ -405,36 +1025,262 @@
       "main": [
         [
           {
-            "node": "Scan config files and rank findings",
+            "node": "Decode file contents",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Scan config files and rank findings": {
+    "Decode file contents": {
       "main": [
         [
           {
-            "node": "Anything new to report?",
+            "node": "Check A: Unicode and formatting hygiene",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check B: Configuration and MCP governance",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check C: SHA-256 baseline and drift",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Anything new to report?": {
+    "Check A: Unicode and formatting hygiene": {
       "main": [
         [
           {
-            "node": "Post summary alert",
+            "node": "Merge check results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check B: Configuration and MCP governance": {
+      "main": [
+        [
+          {
+            "node": "Merge check results",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Check C: SHA-256 baseline and drift": {
+      "main": [
+        [
+          {
+            "node": "Merge check results",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Merge check results": {
+      "main": [
+        [
+          {
+            "node": "Build audit report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build audit report": {
+      "main": [
+        [
+          {
+            "node": "Route by severity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by severity": {
+      "main": [
+        [
+          {
+            "node": "Create GitHub issue?",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Nothing new, stay quiet",
+            "node": "Post Slack digest",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert when clean?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create GitHub issue?": {
+      "main": [
+        [
+          {
+            "node": "Open GitHub issue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Post critical Slack alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open GitHub issue": {
+      "main": [
+        [
+          {
+            "node": "Post critical Slack alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post critical Slack alert": {
+      "main": [
+        [
+          {
+            "node": "Discord webhook configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Discord webhook configured?": {
+      "main": [
+        [
+          {
+            "node": "Post Discord alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Audit log configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Discord alert": {
+      "main": [
+        [
+          {
+            "node": "Audit log configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Slack digest": {
+      "main": [
+        [
+          {
+            "node": "Audit log configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert when clean?": {
+      "main": [
+        [
+          {
+            "node": "Post clean status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stay quiet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post clean status": {
+      "main": [
+        [
+          {
+            "node": "Audit log configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stay quiet": {
+      "main": [
+        [
+          {
+            "node": "Audit log configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audit log configured?": {
+      "main": [
+        [
+          {
+            "node": "Prepare audit log row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Prepare audit log row": {
+      "main": [
+        [
+          {
+            "node": "Log audit to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On workflow error": {
+      "main": [
+        [
+          {
+            "node": "Post error alert to Slack",
             "type": "main",
             "index": 0
           }
@@ -446,9 +1292,10 @@
   "settings": {
     "executionOrder": "v1",
     "timezone": "UTC",
-    "saveManualExecutions": true
+    "saveManualExecutions": true,
+    "saveDataErrorExecution": "all"
   },
   "meta": {
-    "templateCredsSetupCompleted": true
+    "templateCredsSetupCompleted": false
   }
 }
