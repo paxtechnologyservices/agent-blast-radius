@@ -2,9 +2,9 @@
 title: Is --dangerously-skip-permissions safe? Running Claude Code and Codex without prompts
 slug: dangerously-skip-permissions-safe
 date: 2026-12-03
-updated: 2026-12-21
+updated: 2026-12-25
 author: PTS
-related: claude-code-hooks-cloned-repo-security,codex-config-toml-security-settings,ai-coding-agent-permissions-audit,stop-ai-agent-reading-env-secrets
+related: claude-code-bash-sandbox-security-settings,claude-code-hooks-cloned-repo-security,codex-config-toml-security-settings,ai-coding-agent-permissions-audit
 description: What Claude Code's bypass mode and Codex's yolo flag actually turn off, what still protects you, and a safer way to get fewer prompts.
 ---
 

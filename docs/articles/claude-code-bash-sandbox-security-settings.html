@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Code Bash sandboxing settings explained: filesystem limits, allowedDomains and the 4 escape hatches | PTS</title>
+<meta name="description" content="How Claude Code Bash sandboxing works on macOS, Linux and WSL2, which credentials stay readable by default, and the four settings that close silent escape hatches.">
+
+
+<link rel="canonical" href="https://agents.paxtechnologyservices.com/articles/claude-code-bash-sandbox-security-settings.html">
+
+<link rel="alternate" type="application/atom+xml" title="PTS security notes" href="https://agents.paxtechnologyservices.com/feed.xml">
+<meta name="theme-color" content="#082B66">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="PTS">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'self' 'sha256-HHQ1TsV7uAUQ2pcuTde/h+VxD6sqmrfz1QT7tew9ZmA=' 'sha256-pA76hlPRZCVjVreALiUsQv5jEcU3ec7hRtIBRUciZJE=' 'sha256-qhlzjzlKfZKY/JpIuGA4Ex8kqDZEU3u06L1FzYxxOd8='; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PTS security notes">
+<meta property="og:title" content="Claude Code Bash sandboxing settings explained: filesystem limits, allowedDomains and the 4 escape hatches | PTS">
+<meta property="og:description" content="How Claude Code Bash sandboxing works on macOS, Linux and WSL2, which credentials stay readable by default, and the four settings that close silent escape hatches.">
+<meta property="og:url" content="https://agents.paxtechnologyservices.com/articles/claude-code-bash-sandbox-security-settings.html">
+<meta property="og:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@paxtechservices">
+<meta name="twitter:title" content="Claude Code Bash sandboxing settings explained: filesystem limits, allowedDomains and the 4 escape hatches | PTS">
+<meta name="twitter:description" content="How Claude Code Bash sandboxing works on macOS, Linux and WSL2, which credentials stay readable by default, and the four settings that close silent escape hatches.">
+<meta name="twitter:image" content="https://agents.paxtechnologyservices.com/assets/og.06bc422518.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.75b9da68e9.css" integrity="sha384-rQlbJOCIeXCqbO44m5kkqKnp4oAZ3B1mke2Fe6QT8OAkPvXDJo9tmnRsOT49tTOC" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude Code Bash sandboxing settings explained: filesystem limits, allowedDomains and the 4 escape hatches","description":"How Claude Code Bash sandboxing works on macOS, Linux and WSL2, which credentials stay readable by default, and the four settings that close silent escape hatches.","datePublished":"2026-12-25","dateModified":"2026-12-25","mainEntityOfPage":"https://agents.paxtechnologyservices.com/articles/claude-code-bash-sandbox-security-settings.html","image":"https://agents.paxtechnologyservices.com/assets/og.06bc422518.png","author":{"@type":"Organization","name":"PTS","@id":"https://agents.paxtechnologyservices.com/#org"},"publisher":{"@type":"Organization","@id":"https://agents.paxtechnologyservices.com/#org","name":"PTS","url":"https://agents.paxtechnologyservices.com/","logo":"https://agents.paxtechnologyservices.com/assets/pts-logo.40a93b71c9.png","description":"IT consulting and advisory since 2017, covering cloud, managed services and security, and helping teams adopt AI and web3 safely.","sameAs":["https://x.com/paxtechservices","https://paxtechservices.gumroad.com","https://github.com/paxtechnologyservices/agent-blast-radius"]},"inLanguage":"en"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PTS security notes","item":"https://agents.paxtechnologyservices.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://agents.paxtechnologyservices.com/guides/"},{"@type":"ListItem","position":3,"name":"Claude Code Bash sandboxing settings explained: filesystem limits, allowedDomains and the 4 escape hatches","item":"https://agents.paxtechnologyservices.com/articles/claude-code-bash-sandbox-security-settings.html"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Claude Code Bash sandboxing enough for an untrusted repository?","acceptedAnswer":{"@type":"Answer","text":"No. Anthropic explicitly documents that Bash sandboxing is not a security boundary. Hooks, local MCP servers, built-in file tools and excluded commands run outside the sandbox. For an untrusted repo, run Claude Code inside a container or virtual machine with a network allowlist."}},{"@type":"Question","name":"Does Bash sandboxing block Claude's Read and Edit tools?","acceptedAnswer":{"@type":"Answer","text":"No. The OS sandbox only covers shell commands from the Bash, PowerShell and Monitor tools. Claude's built-in Read, Edit and Write tools run inside Claude Code itself and follow your permissions rules, which is why you should combine sandbox.credentials with Read(...) deny rules and permissions.blockReadsOutsideWorkingDirectories: true."}},{"@type":"Question","name":"Why did a command still reach the internet when allowedDomains was empty?","acceptedAnswer":{"@type":"Answer","text":"By default, unlisted hosts fall back to your permission mode, so Manual mode prompts you and bypassPermissions mode allows the connection silently. Set sandbox.network.strictAllowlist to true to refuse unlisted hosts with no prompt."}},{"@type":"Question","name":"What is the difference between auto-allow and auto mode?","acceptedAnswer":{"@type":"Answer","text":"Auto-allow (sandbox.autoAllowBashIfSandboxed) is a sandbox mode that skips approval prompts for most sandboxed Bash commands. Auto mode is a permission mode where a classifier reviews Claude's actions before they run. In Claude Code v2.1.345 and later, auto-allow does not bypass the classifier in auto mode."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="/" aria-label="PTS security notes home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+  <nav class="nav-links" id="site-nav" aria-label="Primary">
+    <a href="/guides/" aria-current="page">Guides</a>
+    <a href="/tools/">Tools</a>
+    <a href="/questions/">Questions</a>
+    <a href="/mcp-servers/">MCP servers</a>
+    <a href="/ai-blockchain/">AI + blockchain</a>
+    <a href="/#check">Self-check</a>
+    <a href="/#about">About</a>
+    <span class="lang-switch" role="group" aria-label="Language"><a href="/" lang="en" aria-current="true"><span aria-hidden="true">EN</span><span class="sr-only">English</span></a><a href="/es" lang="es"><span aria-hidden="true">ES</span><span class="sr-only">Español</span></a><a href="/pt" lang="pt"><span aria-hidden="true">PT</span><span class="sr-only">Português</span></a><a href="/fr" lang="fr"><span aria-hidden="true">FR</span><span class="sr-only">Français</span></a></span><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article-nav&amp;utm_campaign=blast-radius-1">Get the free checklist</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="page-hero has-watermark" aria-label="Article header">
+  <div class="brand-watermark brand-watermark-right brand-watermark-page" data-parallax="1" aria-hidden="true"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="" decoding="async" loading="lazy"></picture></div>
+  <div class="wrap-narrow article-hero">
+    <p class="crumb"><a href="/">PTS security notes</a> / <a href="/guides/">Guides</a></p>
+    <h1>Claude Code Bash sandboxing settings explained: filesystem limits, allowedDomains and the 4 escape hatches</h1>
+    <p class="meta">By PTS · Published 2026-12-25 · Updated 2026-12-25 · Docs checked December 25, 2026</p>
+    <nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#what-bash-sandboxing-covers-and-what-runs-outside-it">What Bash sandboxing covers, and what runs outside it</a></li><li><a href="#prerequisites-and-turning-sandboxing-on">Prerequisites and turning sandboxing on</a></li><li><a href="#the-4-silent-escape-hatches-to-close">The 4 silent escape hatches to close</a></li><li><a href="#a-hardened-claude-settings-json-baseline">A hardened ~/.claude/settings.json baseline</a></li><li><a href="#s-2-minute-check-that-your-sandbox-is-actually-enforcing">2-minute check that your sandbox is actually enforcing</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#want-the-checklist-and-starter-files">Want the checklist and starter files?</a></li></ol></nav>
+  </div>
+  </section>
+  <article class="prose wrap-narrow"><p>Claude Code runs shell commands to install packages, run tests and inspect your repo. By default, Bash sandboxing is off, so any approved shell command can write anywhere your user account can write and connect to any host your machine can reach.</p>
+<p>Turning sandboxing on is a big upgrade over approval prompts alone, because the operating system enforces write and network limits while the command runs. Still, Anthropic states plainly in the official docs that Bash sandboxing is not a security boundary. Four default behaviors let commands slip past it unless you close them in <code>~/.claude/settings.json</code>.</p>
+<p>Everything below was checked against official Anthropic documentation on December 25, 2026, including <a href="https://code.claude.com/docs/en/sandboxing">Bash sandboxing overview</a>, <a href="https://code.claude.com/docs/en/sandbox-setup">Set up Bash sandboxing</a> and <a href="https://code.claude.com/docs/en/sandbox-reference">Bash sandboxing reference</a>.</p>
+<h2 id="what-bash-sandboxing-covers-and-what-runs-outside-it">What Bash sandboxing covers, and what runs outside it</h2>
+<p>Claude Code enforces the OS sandbox on three shell tools and any child processes or subagents they start:</p>
+<ul><li><strong>Bash</strong> (standard shell commands, builds and tests)</li><li><strong>PowerShell</strong> (when the PowerShell tool is enabled)</li><li><strong>Monitor</strong> (background commands streaming output to Claude)</li></ul>
+<p>Everything else runs outside the sandbox with your normal user permissions:</p>
+<ul><li>Built-in file and web tools: <code>Read</code>, <code>Edit</code>, <code>Write</code>, <code>WebFetch</code> and <code>WebSearch</code> (governed by your permission rules, not the OS sandbox)</li><li>Command hooks, local MCP servers, plugin LSP servers and monitors, status line commands and <code>apiKeyHelper</code> scripts</li><li>Git commands Claude Code runs itself for features like worktrees</li><li>Commands you type after <code>!</code> at the Claude Code prompt</li><li>Any command in <code>sandbox.excludedCommands</code>, any unsandboxed retry, or any command run when the sandbox fails to start</li></ul>
+<p>Because hooks and local MCP servers run outside the sandbox, pair sandboxing with a quick repo check before opening unfamiliar code. See our guide on <a href="/articles/claude-code-hooks-cloned-repo-security.html">checking hooks and .mcp.json in a cloned repo</a>.</p>
+<h2 id="prerequisites-and-turning-sandboxing-on">Prerequisites and turning sandboxing on</h2>
+<ul><li><strong>macOS:</strong> Nothing to install. macOS enforces the sandbox natively.</li><li><strong>Linux and WSL2:</strong> Install <code>bubblewrap</code> and <code>socat</code> first, then restart Claude Code:</li></ul>
+<div class="code-block"><div class="code-bar"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre tabindex="0"><code class="lang-bash">sudo apt-get install bubblewrap socat</code></pre></div>
+<p>On Ubuntu, AppArmor can block <code>bubblewrap</code> from starting; check <code>/sandbox</code> (Dependencies tab) if it reports a missing prerequisite or AppArmor restriction. On Windows, run Claude Code inside WSL2 to use Bash sandboxing.</p>
+<p>To turn sandboxing on for one project, run <code>/sandbox</code> inside Claude Code and choose a mode. That writes to <code>.claude/settings.local.json</code>:</p>
+<ul><li><strong>Sandbox commands, with regular permissions (default):</strong> Keeps your normal permission prompts while enforcing OS write and network limits.</li><li><strong>Sandbox commands, with auto-allow:</strong> Auto-approves most sandboxed Bash commands so you see fewer prompts (still prompts on ask rules such as <code>Bash(git push *)</code>). Note that in Claude Code v2.1.345 and later, auto-allow does not auto-approve commands in <code>auto</code> permission mode.</li></ul>
+<p>To turn sandboxing on across every project, set <code>sandbox.enabled</code> to <code>true</code> in <code>~/.claude/settings.json</code>.</p>
+<h2 id="the-4-silent-escape-hatches-to-close">The 4 silent escape hatches to close</h2>
+<p>Turning on <code>"enabled": true</code> is only half the job. Four defaults let a command leave the sandbox or leak data unless you lock them down.</p>
+<h3 id="s-1-unsandboxed-retries-after-a-blocked-command">1. Unsandboxed retries after a blocked command</h3>
+<p>When a sandboxed command fails on a write or network block, Claude can ask to retry it outside the sandbox. In Manual permission mode you see a prompt with "unsandboxed" in the title. In <code>bypassPermissions</code> mode, <code>auto</code> mode, or when a command matches an allow rule like <code>Bash(curl *)</code>, that unsandboxed retry can run with no prompt at all.</p>
+<p><strong>Fix:</strong> Set <code>"allowUnsandboxedCommands": false</code> (or enable Strict sandbox mode on the Overrides tab of <code>/sandbox</code>). Commands you explicitly list in <code>excludedCommands</code> and commands you type after <code>!</code> can still run outside the sandbox.</p>
+<h3 id="s-2-silent-fallback-when-bubblewrap-is-missing">2. Silent fallback when bubblewrap is missing</h3>
+<p>If sandboxing cannot start (for example, <code>bubblewrap</code> was removed or AppArmor blocked it), Claude Code falls back to running shell commands unsandboxed by default. Running <code>/status</code> shows a "Sandbox not running" line (Claude Code v2.1.327+), but you have to look.</p>
+<p><strong>Fix:</strong> Set <code>"failIfUnavailable": true</code> so Claude Code refuses to start rather than silently running without isolation.</p>
+<h3 id="s-3-unlisted-network-hosts">3. Unlisted network hosts</h3>
+<p>The allowed domain list starts empty, which sounds like "no network." In reality, your permission mode decides what happens on unlisted hosts. In Manual mode you get a prompt; in <code>bypassPermissions</code> mode the command connects with no prompt.</p>
+<p><strong>Fix:</strong> Set <code>"strictAllowlist": true</code> under <code>sandbox.network</code>, and list only the specific hosts your build needs in <code>allowedDomains</code> (exact host like <code>registry.npmjs.org</code> or subdomain wildcard like <code>*.npmjs.org</code>). Avoid broad hosts like <code>github.com</code>, because a sandboxed command can exfiltrate anything it can read to any host on the allowlist. Also note that the sandbox network proxy checks hostnames (leaving room for domain fronting) and most database drivers ignore <code>HTTPS_PROXY</code> and fail inside the sandbox.</p>
+<h3 id="s-4-credentials-and-home-folder-files-that-stay-readable">4. Credentials and home-folder files that stay readable</h3>
+<p>In Claude Code v2.1.341 and later, the sandbox hides several common credential locations from sandboxed commands by default: <code>~/.ssh</code> (except <code>known_hosts</code>, <code>allowed_signers</code> and up to 100 <code>*.pub</code> files), <code>~/.aws</code>, <code>~/.config/gcloud</code>, <code>~/.azure</code>, <code>~/.okta</code>, <code>~/.vault-token</code>, <code>~/.terraform.d/credentials.tfrc.json</code>, <code>~/.terraformrc</code>, <code>~/.gnupg</code> and Claude Code's own sign-in token files.</p>
+<p>What stays <strong>readable</strong> by default inside sandboxed commands:</p>
+<ul><li><code>~/.npmrc</code>, <code>~/.kube/config</code>, GitHub CLI tokens, Git over HTTPS credentials and Docker config</li><li>Exported environment variables in your shell, such as <code>GITHUB_TOKEN</code> or API keys</li><li>Most of your home folder, plus API keys saved in <code>~/.claude.json</code>, macOS Keychain items and Windows profile credentials under WSL2</li><li>In some Claude Desktop Code tab sessions, even the default hidden locations can stay readable unless you add explicit <code>sandbox.credentials.files</code> deny entries</li></ul>
+<p><strong>Fix:</strong> Deny extra credential files and env vars in <code>sandbox.credentials</code>, enable <code>permissions.blockReadsOutsideWorkingDirectories: true</code> (Claude Code v2.1.257+), and add <code>Read(...)</code> deny rules for Claude's built-in Read tool (which runs outside the sandbox). For a deeper walkthrough of blocking <code>.env</code> and secret files across tools, see <a href="/articles/stop-ai-agent-reading-env-secrets.html">how to stop an AI coding agent from reading .env secrets</a>.</p>
+<h2 id="a-hardened-claude-settings-json-baseline">A hardened ~/.claude/settings.json baseline</h2>
+<p>Start from this baseline and add only the registries or cache folders your project actually uses. Keep any <code>allowWrite</code> folder off your <code>$PATH</code> and away from shell startup files like <code>~/.bashrc</code>, and on Linux or WSL2 create each <code>allowWrite</code> folder before adding it.</p>
+<div class="code-block"><div class="code-bar"><span>json</span><button type="button" class="copy-btn">Copy</button></div><pre tabindex="0"><code class="lang-json">{
+  &quot;sandbox&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;failIfUnavailable&quot;: true,
+    &quot;allowUnsandboxedCommands&quot;: false,
+    &quot;network&quot;: {
+      &quot;strictAllowlist&quot;: true,
+      &quot;allowedDomains&quot;: [
+        &quot;registry.npmjs.org&quot;,
+        &quot;pypi.org&quot;,
+        &quot;files.pythonhosted.org&quot;
+      ]
+    },
+    &quot;credentials&quot;: {
+      &quot;files&quot;: [
+        { &quot;path&quot;: &quot;~/.npmrc&quot;, &quot;mode&quot;: &quot;deny&quot; },
+        { &quot;path&quot;: &quot;~/.kube&quot;, &quot;mode&quot;: &quot;deny&quot; }
+      ],
+      &quot;envVars&quot;: [
+        { &quot;name&quot;: &quot;GITHUB_TOKEN&quot;, &quot;mode&quot;: &quot;deny&quot; }
+      ]
+    }
+  },
+  &quot;permissions&quot;: {
+    &quot;blockReadsOutsideWorkingDirectories&quot;: true,
+    &quot;deny&quot;: [
+      &quot;Read(~/.aws/**)&quot;,
+      &quot;Read(~/.ssh/**)&quot;,
+      &quot;Read(~/.npmrc)&quot;,
+      &quot;Read(~/.kube/**)&quot;,
+      &quot;Read(**/.env)&quot;,
+      &quot;Read(**/.env.*)&quot;
+    ]
+  }
+}</code></pre></div>
+<p>Watch out for <code>.git</code> writes too: sandboxed commands cannot edit <code>.git/hooks</code> or <code>.git/config</code>, but they can still write to parts of <code>.git</code>. On an untrusted repository, do not rely on Bash sandboxing alone. Run Claude Code inside a disposable container or VM, as covered in <a href="/articles/dangerously-skip-permissions-safe.html">running coding agents without prompts safely</a>. If you also use OpenAI Codex, compare these keys with our <a href="/articles/codex-config-toml-security-settings.html">Codex config.toml security settings guide</a>.</p>
+<h2 id="s-2-minute-check-that-your-sandbox-is-actually-enforcing">2-minute check that your sandbox is actually enforcing</h2>
+<p>Open Claude Code in Manual permission mode inside a project folder (not your home directory) and ask it to run two probe commands:</p>
+<div class="code-block"><div class="code-bar"><span>bash</span><button type="button" class="copy-btn">Copy</button></div><pre tabindex="0"><code class="lang-bash">touch ~/sandbox-probe
+curl --noproxy &#x27;*&#x27; https://example.com</code></pre></div>
+<p>Approve the commands if prompted, and decline any offer to retry them unsandboxed. Expected results:</p>
+<ol><li><code>touch ~/sandbox-probe</code> fails with <code>Read-only file system</code> on Linux and WSL2, or <code>Operation not permitted</code> on macOS.</li><li><code>curl --noproxy '*' https://example.com</code> fails with <code>Could not resolve host</code>.</li></ol>
+<p>If <code>~/sandbox-probe</code> was created, delete it and run <code>/status</code> and <code>/sandbox</code> to see why the sandbox did not start.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="is-claude-code-bash-sandboxing-enough-for-an-untrusted-repository">Is Claude Code Bash sandboxing enough for an untrusted repository?</h3>
+<p>No. Anthropic explicitly documents that Bash sandboxing is not a security boundary. Hooks, local MCP servers, built-in file tools and excluded commands run outside the sandbox. For an untrusted repo, run Claude Code inside a container or virtual machine with a network allowlist.</p>
+<h3 id="does-bash-sandboxing-block-claude-s-read-and-edit-tools">Does Bash sandboxing block Claude's Read and Edit tools?</h3>
+<p>No. The OS sandbox only covers shell commands from the Bash, PowerShell and Monitor tools. Claude's built-in <code>Read</code>, <code>Edit</code> and <code>Write</code> tools run inside Claude Code itself and follow your <code>permissions</code> rules, which is why you should combine <code>sandbox.credentials</code> with <code>Read(...)</code> deny rules and <code>permissions.blockReadsOutsideWorkingDirectories: true</code>.</p>
+<h3 id="why-did-a-command-still-reach-the-internet-when-alloweddomains-was-empty">Why did a command still reach the internet when allowedDomains was empty?</h3>
+<p>By default, unlisted hosts fall back to your permission mode, so Manual mode prompts you and <code>bypassPermissions</code> mode allows the connection silently. Set <code>sandbox.network.strictAllowlist</code> to <code>true</code> to refuse unlisted hosts with no prompt.</p>
+<h3 id="what-is-the-difference-between-auto-allow-and-auto-mode">What is the difference between auto-allow and auto mode?</h3>
+<p>Auto-allow (<code>sandbox.autoAllowBashIfSandboxed</code>) is a sandbox mode that skips approval prompts for most sandboxed Bash commands. Auto mode is a permission mode where a classifier reviews Claude's actions before they run. In Claude Code v2.1.345 and later, auto-allow does not bypass the classifier in auto mode.</p>
+<h2 id="want-the-checklist-and-starter-files">Want the checklist and starter files?</h2>
+<p>The free <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article&amp;utm_campaign=blast-radius-1">Agent Blast Radius Checklist</a> is a 9-page worksheet plus starter config files for Claude Code and Codex. It lives on Gumroad. This site does not collect email.</p>
+<p>For day-to-day IT and security review prompts that separate instructions from pasted logs and configs, see the <a href="https://paxtechservices.gumroad.com/l/ai-prompt-pack-it-security?utm_source=site&amp;utm_medium=article&amp;utm_campaign=prompt-pack">AI Prompt Pack for IT and Security Tasks</a> ($19).</p>
+<p>If you want a step-by-step setup covering sandboxes, secrets, untrusted repos and pre-commit review, PTS put it together in Ship It Safe on Gumroad: <a href="https://paxtechservices.gumroad.com/l/ship-it-safe?utm_source=site&amp;utm_medium=article&amp;utm_campaign=ship-it-safe">Solo edition</a> ($39) and <a href="https://paxtechservices.gumroad.com/l/ship-it-safe-team?utm_source=site&amp;utm_medium=article&amp;utm_campaign=ship-it-safe">Team edition</a> ($79).</p></article>
+  <div class="wrap-narrow">
+    <div class="cta-box reveal">
+      <h2>Get the free checklist</h2>
+      <p>A 9-page worksheet plus starter files for Claude Code and Codex. Download it on Gumroad. This site does not collect email.</p>
+      <p><a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article-box&amp;utm_campaign=blast-radius-1">Get the free checklist</a></p>
+      <p class="fine">Or <a href="https://gumroad.com/checkout?product=ksqoti&amp;product=frtqgf&amp;wanted=true">get both free guides in one checkout</a>.</p>
+    </div>
+    <div class="cta-box aib-box reveal">
+      <p class="kicker">Related guide</p>
+      <h2>When your agent holds keys</h2>
+      <p>If your agent can sign transactions, spend from a wallet or hold API tokens, the blast radius gets real. Guide 10 is the plain-English playbook: session keys, limits outside the model, and a 15-point checklist.</p>
+      <p><a class="btn btn-ghost" href="https://paxtechservices.gumroad.com/l/agent-security-keys-signing?utm_source=site&amp;utm_medium=article-related&amp;utm_campaign=ai-blockchain-guides">See Agent Security When Agents Hold Keys</a> <a class="nowrap" href="https://paxtechservices.gumroad.com/l/ai-blockchain-map?utm_source=site&amp;utm_medium=article-related&amp;utm_campaign=ai-blockchain-map">Start with the free map</a> <a class="nowrap" href="/ai-blockchain/">All ten AI + blockchain guides</a></p>
+    </div>
+    <h2>Keep reading</h2>
+    <div class="related"><a class="card reveal" href="/articles/dangerously-skip-permissions-safe.html"><h3>Is --dangerously-skip-permissions safe? Running Claude Code and Codex without prompts</h3><p>What Claude Code&#x27;s bypass mode and Codex&#x27;s yolo flag actually turn off, what still protects you, and a safer way to get fewer prompts.</p><span class="more">Read the guide</span></a><a class="card reveal" href="/articles/claude-code-hooks-cloned-repo-security.html"><h3>Before you open a cloned repo in Claude Code: hooks, .mcp.json and project settings to check</h3><p>Which files in a repo you did not write can run commands in Claude Code, what the trust dialog holds back, and a 5-minute check before you start a session.</p><span class="more">Read the guide</span></a><a class="card reveal" href="/articles/stop-ai-agent-reading-env-secrets.html"><h3>How to stop your AI coding agent reading .env and secrets</h3><p>Deny lists, ignore files and sandboxes for Claude Code, Codex and Cursor, including what each control does not block.</p><span class="more">Read the guide</span></a><a class="card reveal" href="/articles/codex-config-toml-security-settings.html"><h3>Codex config.toml security settings explained: sandbox_mode, approval_policy and network access</h3><p>A plain-English guide to the Codex settings that control what the agent can touch, when it asks, and whether it can reach the network.</p><span class="more">Read the guide</span></a></div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="mark"><a class="footer-logo" href="/" aria-label="PTS home"><picture><source type="image/webp" srcset="/assets/pts-logo.496ba64773.webp"><img class="brand-logo" src="/assets/pts-logo.40a93b71c9.png" width="1024" height="736" alt="PTS" decoding="async"></picture></a><br>
+    <span class="tagline">IT consulting and security since 2017</span></p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/tools/">Free tools</a>
+      <a href="/questions/">Questions</a>
+      <a href="/mcp-servers/">MCP servers</a>
+      <a href="/glossary/">Glossary</a>
+      <a href="/research/">Research</a>
+      <a href="/ai-blockchain/">AI + blockchain guides</a>
+      <a href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=blast-radius-1">Free checklist</a>
+      <a href="/es" lang="es" hreflang="es">Español</a>
+      <a href="/pt" lang="pt-BR" hreflang="pt-BR">Português</a>
+      <a href="/fr" lang="fr" hreflang="fr">Français</a>
+      <a href="https://github.com/paxtechnologyservices/agent-blast-radius">Starter repo</a>
+      <a href="https://paxtechservices.gumroad.com?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=blast-radius-1">PTS store</a>
+      <a href="https://x.com/paxtechservices">@paxtechservices on X</a>
+      <a href="https://paxtechnologyservices.com/privacy">Privacy Policy</a>
+      <a href="https://paxtechnologyservices.com/terms">Terms and Conditions</a>
+    </nav>
+  </div>
+</div></footer>
+<aside class="sticky-cta" id="sticky-cta" aria-label="Free guide shortcut">
+  <div class="wrap">
+    <p>Take the inventory with the free checklist.</p>
+    <a class="btn" href="https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&amp;utm_medium=article-sticky&amp;utm_campaign=blast-radius-1">Get the free checklist</a>
+  </div>
+</aside>
+<script src="/assets/site.caa2c34b35.js" defer integrity="sha384-GKHZjYshHfJeON9/88S12Hmk7h5YV9bM5jibPN0WhiKSn5/UBMmQjKVC0toBtYfk" crossorigin="anonymous"></script>
+
+</body>
+</html>

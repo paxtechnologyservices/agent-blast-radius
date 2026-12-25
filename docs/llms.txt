@@ -4,6 +4,7 @@
 
 ## Guides
 
+- [Claude Code Bash sandboxing settings explained: filesystem limits, allowedDomains and the 4 escape hatches](https://agents.paxtechnologyservices.com/articles/claude-code-bash-sandbox-security-settings.html): How Claude Code Bash sandboxing works on macOS, Linux and WSL2, which credentials stay readable by default, and the four settings that close silent escape hatches.
 - [How to audit .cursorrules, CLAUDE.md and AGENTS.md for hidden prompt injection](https://agents.paxtechnologyservices.com/articles/audit-cursorrules-claude-md-agents-md-prompt-injection.html): Where AI coding agents load repo instruction files, how hidden Unicode and comment payloads slip past code review, and a runnable audit script plus CODEOWNERS and CI guardrails.
 - [Before you open a cloned repo in Claude Code: hooks, .mcp.json and project settings to check](https://agents.paxtechnologyservices.com/articles/claude-code-hooks-cloned-repo-security.html): Which files in a repo you did not write can run commands in Claude Code, what the trust dialog holds back, and a 5-minute check before you start a session.
 - [A 10-minute AI coding agent permissions audit](https://agents.paxtechnologyservices.com/articles/ai-coding-agent-permissions-audit.html): A short audit of Claude Code permissions, Codex sandbox settings and Cursor ignore files, with official docs to check against.
