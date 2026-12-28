@@ -2,7 +2,7 @@
 title: Is --dangerously-skip-permissions safe? Running Claude Code and Codex without prompts
 slug: dangerously-skip-permissions-safe
 date: 2026-12-03
-updated: 2026-12-25
+updated: 2026-12-28
 author: PTS
 related: claude-code-bash-sandbox-security-settings,claude-code-hooks-cloned-repo-security,codex-config-toml-security-settings,ai-coding-agent-permissions-audit
 description: What Claude Code's bypass mode and Codex's yolo flag actually turn off, what still protects you, and a safer way to get fewer prompts.
@@ -27,7 +27,7 @@ Not everything is switched off. According to the same page:
 - Tools matched by an explicit ask rule still prompt.
 - Recognized `rm` and `rmdir` removals of critical paths still prompt.
 
-So a deny list in your settings is still worth having, even when you plan to run without prompts. Remember its limits: deny rules cover Claude's built-in tools and some shell commands, not every way a script can read a file. The sandbox is what enforces limits at the operating-system level. More on that in [How to stop your AI coding agent reading .env and secrets](/articles/stop-ai-agent-reading-env-secrets.html).
+So a deny list in your settings is still worth having, even when you plan to run without prompts. Remember its limits: deny rules cover Claude's built-in tools and some shell commands, not every way a script can read a file. The sandbox is what enforces limits at the operating-system level ([how to set it up](/articles/claude-code-bash-sandbox-security-settings.html)). More on that in [How to stop your AI coding agent reading .env and secrets](/articles/stop-ai-agent-reading-env-secrets.html).
 
 ## Built-in guardrails around the switch
 
@@ -54,7 +54,7 @@ Codex has two separate layers: a sandbox mode (what it can technically do) and a
 - `--ask-for-approval never` (or `-a never`) only stops the questions. It works with every sandbox mode, so `--sandbox workspace-write --ask-for-approval never` still keeps the OS sandbox on.
 - `--dangerously-bypass-approvals-and-sandbox`, alias `--yolo`, is different. The docs list it as "No sandbox; no approvals (not recommended)." It is the same as `--sandbox danger-full-access` with no prompts.
 
-If you want fewer interruptions, change the approval side and keep the sandbox. The docs also describe a granular approval policy, which keeps some prompt categories interactive while rejecting the others, and an Auto-review mode that sends eligible approval requests to a reviewer agent instead of to you.
+If you want fewer interruptions, change the approval side and keep the sandbox. The [Codex config.toml security settings](/articles/codex-config-toml-security-settings.html) guide covers which keys to set. The docs also describe a granular approval policy, which keeps some prompt categories interactive while rejecting the others, and an Auto-review mode that sends eligible approval requests to a reviewer agent instead of to you.
 
 One more Codex rule worth knowing: destructive app or MCP tool calls always require approval when the tool advertises a destructive annotation, unless the tool advertises a read annotation.
 

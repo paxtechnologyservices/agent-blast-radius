@@ -2,9 +2,9 @@
 title: How to stop your AI coding agent reading .env and secrets
 slug: stop-ai-agent-reading-env-secrets
 date: 2026-12-03
-updated: 2026-12-20
+updated: 2026-12-28
 author: PTS
-related: audit-cursorrules-claude-md-agents-md-prompt-injection,what-can-your-coding-agent-read,ai-coding-agent-permissions-audit,mcp-server-security-checklist
+related: claude-code-bash-sandbox-security-settings,codex-config-toml-security-settings,audit-cursorrules-claude-md-agents-md-prompt-injection,what-can-your-coding-agent-read,ai-coding-agent-permissions-audit,mcp-server-security-checklist
 description: Deny lists, ignore files and sandboxes for Claude Code, Codex and Cursor, including what each control does not block.
 ---
 
@@ -84,7 +84,7 @@ The `Read(./.env)` deny rules above are different. Permission rules treat `./pat
 
 The sandbox is off by default. When it is on, writes are limited, but reads still include most of the machine, including `~/.ssh` and `~/.aws/credentials`, unless you add `filesystem.denyRead`. Network starts closed and goes through a proxy. Environment variables are inherited, including secrets already in the process environment.
 
-The sandbox wraps shell commands only. Built-in file tools (Read, Edit, Write, WebFetch), MCP servers, hooks and several helper processes run outside it. Use deny rules for the file tools and the sandbox for the shell, together.
+The sandbox wraps shell commands only. Built-in file tools (Read, Edit, Write, WebFetch), MCP servers, hooks and several helper processes run outside it. Use deny rules for the file tools and the sandbox for the shell, together. For every sandbox setting and the four ways a command can still get out, see [Claude Code Bash sandboxing settings explained](/articles/claude-code-bash-sandbox-security-settings.html).
 
 You can also set `permissions.disableBypassPermissionsMode` to `"disable"` so no one can enter bypass-permissions mode. With that key set, `--dangerously-skip-permissions` is ignored ([settings reference](https://code.claude.com/docs/en/settings-reference)).
 
@@ -104,7 +104,7 @@ network_access = false
 
 `workspace-write` lets the agent edit inside the workspace and run routine local commands inside that boundary. `on-request` asks when the agent needs to go beyond it. `danger-full-access` removes the filesystem and network boundaries and should stay off on any machine that holds real credentials.
 
-If an older file still has `approval_policy = "untrusted"`, remove it. Codex and ChatGPT Work no longer support that value, and it can prevent the client from starting ([agent approvals and security](https://developers.openai.com/codex/agent-approvals-security)).
+If an older file still has `approval_policy = "untrusted"`, remove it. Codex and ChatGPT Work no longer support that value, and it can prevent the client from starting ([agent approvals and security](https://developers.openai.com/codex/agent-approvals-security)). The full list of risky keys is in [Codex config.toml security settings](/articles/codex-config-toml-security-settings.html).
 
 ## Cursor: ignore files help, and they are not a wall
 
