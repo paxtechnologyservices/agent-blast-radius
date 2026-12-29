@@ -2,7 +2,7 @@
 title: How to stop your AI coding agent reading .env and secrets
 slug: stop-ai-agent-reading-env-secrets
 date: 2026-12-03
-updated: 2026-12-28
+updated: 2026-12-29
 author: PTS
 related: claude-code-bash-sandbox-security-settings,codex-config-toml-security-settings,audit-cursorrules-claude-md-agents-md-prompt-injection,what-can-your-coding-agent-read,ai-coding-agent-permissions-audit,mcp-server-security-checklist
 description: Deny lists, ignore files and sandboxes for Claude Code, Codex and Cursor, including what each control does not block.
@@ -138,5 +138,7 @@ Skip-all-prompts modes, including bypass-permissions or a full-access sandbox wi
 The free [Agent Blast Radius Checklist](https://paxtechservices.gumroad.com/l/agent-blast-radius?utm_source=site&utm_medium=article&utm_campaign=blast-radius-1) is a 9-page worksheet plus these starter files. It lives on Gumroad. This site does not collect email.
 
 If your team also pastes logs or tickets into a chat tool, the [AI Prompt Pack for IT and Security Tasks](https://paxtechservices.gumroad.com/l/ai-prompt-pack-it-security?utm_source=site&utm_medium=article&utm_campaign=prompt-pack) ($19) has a 12-question Safe to Paste? check that flags secrets before they go in, plus 40 prompts for jobs like log triage, phishing analysis and access reviews.
+
+If your agent holds more than API keys, like a wallet key or signing power, [Agent Security When Agents Hold Keys](https://paxtechservices.gumroad.com/l/agent-security-keys-signing?utm_source=site&utm_medium=article&utm_campaign=agent-keys) ($12) is a plain-English playbook on session keys, spend limits and keeping those limits outside the model, with a 15-point checklist.
 
 For the full hands-on course covering secrets, sandboxes, untrusted repos, MCP servers and reviewing agent code, see Ship It Safe on Gumroad: [Solo edition](https://paxtechservices.gumroad.com/l/ship-it-safe?utm_source=site&utm_medium=article&utm_campaign=ship-it-safe) ($39) and [Team edition](https://paxtechservices.gumroad.com/l/ship-it-safe-team?utm_source=site&utm_medium=article&utm_campaign=ship-it-safe) ($79).
