@@ -2,7 +2,7 @@
 title: An MCP server security checklist for Claude Code, Codex and Cursor
 slug: mcp-server-security-checklist
 date: 2026-12-03
-updated: 2026-12-29
+updated: 2027-01-01
 author: PTS
 related: audit-cursorrules-claude-md-agents-md-prompt-injection,claude-code-hooks-cloned-repo-security,ai-coding-agent-permissions-audit,what-can-your-coding-agent-read
 description: A practical checklist for MCP servers in Claude Code, Codex and Cursor, drawn from official MCP and vendor docs, including what a local server can actually touch.
@@ -73,6 +73,8 @@ For Claude Code:
 For Cursor, keep approval prompts on for MCP and terminal use, and treat auto-run or "yolo" style modes as best-effort guardrails, not a hard boundary. Cursor's own [agent security](https://cursor.com/docs/agent/security) and [ignore file](https://cursor.com/docs/reference/ignore-file) pages are the source for those limits.
 
 For Codex, read the project and user `config.toml` so you know which servers start with the session, and keep approval and sandbox settings at the safe defaults from the [config basics](https://developers.openai.com/codex/config-basic).
+
+For MCP tools that write data, decide how timeouts are handled before you approve them. See [what to do when an AI coding agent's tool call times out](/articles/safe-retries-idempotent-writes-ai-coding-agents.html), including how to read MCP idempotency hints.
 
 ## 7. Watch for tool descriptions that change
 

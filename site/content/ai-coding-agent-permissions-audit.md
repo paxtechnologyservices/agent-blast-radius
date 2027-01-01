@@ -2,7 +2,7 @@
 title: A 10-minute AI coding agent permissions audit
 slug: ai-coding-agent-permissions-audit
 date: 2026-12-03
-updated: 2026-12-30
+updated: 2027-01-01
 author: PTS
 related: audit-cursorrules-claude-md-agents-md-prompt-injection,codex-config-toml-security-settings,stop-ai-agent-reading-env-secrets,what-can-your-coding-agent-read
 description: A short audit of Claude Code permissions, Codex sandbox settings and Cursor ignore files, with official docs to check against.
@@ -54,6 +54,8 @@ A starter config is in the [open-source starter repo](https://github.com/paxtech
 4. Keep terminal command approval on unless you are in a disposable workspace. Cursor's [agent security](https://cursor.com/docs/agent/security) docs describe run modes as best-effort guardrails, not a hard security boundary, and note that workspace trust is disabled by default.
 
 If a secret has to stay in the repo folder, ignore files are not enough. Use filesystem permissions, a secrets manager, or a dedicated environment that never sees production credentials.
+
+Approval covers one intended action. If that action times out, the agent still needs to know whether it already happened. See [what to do when an AI coding agent's tool call times out](/articles/safe-retries-idempotent-writes-ai-coding-agents.html).
 
 ## 5. A 60-second live check
 
