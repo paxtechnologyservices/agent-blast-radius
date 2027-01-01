@@ -1707,6 +1707,13 @@ def write_meta(posts: list[dict]) -> None:
     (OUT / "site.webmanifest").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
 
+def copy_2026_archive() -> None:
+    """Copy the standalone 2026 archive into the published site."""
+    src = ROOT.parent / "2026-archive" / "site"
+    if src.is_dir():
+        shutil.copytree(src, OUT / "2026-archive", dirs_exist_ok=True)
+
+
 def copy_cover_assets(posts: list[dict]) -> None:
     """Copy article cover images referenced in frontmatter from assets/devto/ to docs/assets/covers/."""
     src = ROOT.parent / "assets" / "devto"
@@ -1762,6 +1769,7 @@ def main() -> None:
     mcp_pages.build(sys.modules[__name__], posts)
     n8n_pages.build(sys.modules[__name__])
     copy_sentry_challenge_assets()
+    copy_2026_archive()
     copy_cover_assets(posts)
     (OUT / "404.html").write_text(not_found(), encoding="utf-8")
     write_meta(posts)

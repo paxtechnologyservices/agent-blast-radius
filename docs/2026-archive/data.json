@@ -1,0 +1,1089 @@
+{
+  "year": 2026,
+  "name": "PTS",
+  "github_login": "paxtechnologyservices",
+  "devto_username": "paxtechnologyservices",
+  "repos": [
+    {
+      "name": "it-toolkits",
+      "url": "https://github.com/paxtechnologyservices/it-toolkits",
+      "fork": false,
+      "created_at": "2026-12-21T03:34:31Z",
+      "created_in_year": true,
+      "language": "Python",
+      "stars": 0,
+      "description": "",
+      "homepage": "",
+      "license": null,
+      "tags": [],
+      "commits_total_on_default_branch": 5,
+      "owner_commits_in_year": [
+        {
+          "sha": "b38edd7",
+          "date": "2026-12-21T03:34:32Z",
+          "message": "Initial commit",
+          "url": "https://github.com/paxtechnologyservices/it-toolkits/commit/b38edd7545cc5568c421b383b286ee7c1c11f8a1"
+        },
+        {
+          "sha": "711c4ff",
+          "date": "2026-12-21T03:48:54Z",
+          "message": "Publish PTS IT toolkits site with Wave 1 and Wave 2 pages, covers, and free checklists",
+          "url": "https://github.com/paxtechnologyservices/it-toolkits/commit/711c4ffbdeed9a3d1c967b0e0cb92855593013e6"
+        },
+        {
+          "sha": "9bd2edf",
+          "date": "2026-12-21T03:48:57Z",
+          "message": "Merge remote-tracking branch 'origin/main'",
+          "url": "https://github.com/paxtechnologyservices/it-toolkits/commit/9bd2edfb5b4ea0d0b15878f407450e9278bdae34"
+        },
+        {
+          "sha": "ec97310",
+          "date": "2026-12-21T14:26:09Z",
+          "message": "Add IndexNow verification key and submission script for toolkits site",
+          "url": "https://github.com/paxtechnologyservices/it-toolkits/commit/ec97310f9248ddcc1eaad7865606ac9d904a9907"
+        },
+        {
+          "sha": "401ea79",
+          "date": "2026-12-31T13:36:16Z",
+          "message": "Add 2027 small business security policy review guide",
+          "url": "https://github.com/paxtechnologyservices/it-toolkits/commit/401ea7960299838203adb3b413d87639c89eedaf"
+        }
+      ]
+    },
+    {
+      "name": "freefall",
+      "url": "https://github.com/paxtechnologyservices/freefall",
+      "fork": true,
+      "created_at": "2026-12-16T00:29:01Z",
+      "created_in_year": true,
+      "language": null,
+      "stars": 0,
+      "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+      "homepage": "freefall.run",
+      "license": "MIT",
+      "tags": [],
+      "commits_total_on_default_branch": 35,
+      "owner_commits_in_year": []
+    },
+    {
+      "name": "all-uncensored-ai",
+      "url": "https://github.com/paxtechnologyservices/all-uncensored-ai",
+      "fork": true,
+      "created_at": "2026-12-10T21:41:47Z",
+      "created_in_year": true,
+      "language": null,
+      "stars": 1,
+      "description": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
+      "homepage": "https://0xcodila.com/uncensored-ai/",
+      "license": "MIT",
+      "tags": [],
+      "commits_total_on_default_branch": 39,
+      "owner_commits_in_year": []
+    },
+    {
+      "name": "agent-blast-radius",
+      "url": "https://github.com/paxtechnologyservices/agent-blast-radius",
+      "fork": false,
+      "created_at": "2026-12-03T22:49:33Z",
+      "created_in_year": true,
+      "language": "Python",
+      "stars": 0,
+      "description": "Agent Blast Radius",
+      "homepage": "agents.paxtechnologyservices.com",
+      "license": "MIT",
+      "tags": [
+        "v0.3.0",
+        "v0.2.0",
+        "v0.1.0"
+      ],
+      "commits_total_on_default_branch": 66,
+      "owner_commits_in_year": [
+        {
+          "sha": "5ce5b8c",
+          "date": "2026-12-03T22:49:35Z",
+          "message": "Initial commit",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/5ce5b8c8bbed1d56884a2bb9bce0edf3c61c612c"
+        },
+        {
+          "sha": "1ae9c63",
+          "date": "2026-12-03T23:05:29Z",
+          "message": "Add starter files and PTS security notes site",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/1ae9c633f3854b062033b19ca2c0c6e4eb4dd6dd"
+        },
+        {
+          "sha": "18fc048",
+          "date": "2026-12-03T23:23:23Z",
+          "message": "Rebuild PTS security notes site",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/18fc048859bacea7671d34e5878571b02cc0eab6"
+        },
+        {
+          "sha": "a6c001d",
+          "date": "2026-12-03T23:44:39Z",
+          "message": "Add local QA tooling and document how to develop the educational site.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/a6c001d96164466bbfbebc9a1a2f94ac46266f6e"
+        },
+        {
+          "sha": "401ee25",
+          "date": "2026-12-03T23:44:39Z",
+          "message": "Rebuild the GitHub Pages site with hashed assets and a production layout.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/401ee255d66311465efeefe1f6f74f429092b985"
+        },
+        {
+          "sha": "d4d7be5",
+          "date": "2026-12-03T23:44:39Z",
+          "message": "Add a reproducible static-site generator for PTS security notes.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/d4d7be550875935d96e4baca569decc2e96c71a7"
+        },
+        {
+          "sha": "eaade8a",
+          "date": "2026-12-03T23:46:01Z",
+          "message": "Publish .nojekyll so Pages serves .well-known/security.txt.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/eaade8a13899f1c167f3e8f922723783f0043ef5"
+        },
+        {
+          "sha": "28f0ff2",
+          "date": "2026-12-03T23:46:09Z",
+          "message": "Write .nojekyll from the site builder so future builds keep it.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/28f0ff21c0ccae041296c3af64f6c14f70277a60"
+        },
+        {
+          "sha": "4a21236",
+          "date": "2026-12-04T00:42:35Z",
+          "message": "Create CNAME",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/4a2123607071224d703f9667688fa8811fc58cf4"
+        },
+        {
+          "sha": "763492f",
+          "date": "2026-12-04T00:44:14Z",
+          "message": "Point the site at agents.paxtechnologyservices.com and add a CNAME.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/763492f4e7c3042f3e05c1926cdf10f703144694"
+        },
+        {
+          "sha": "1314371",
+          "date": "2026-12-04T01:11:31Z",
+          "message": "Add Privacy and Terms links.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/131437173cd5c7a37f442224f014033b65587b6f"
+        },
+        {
+          "sha": "160bd16",
+          "date": "2026-12-04T01:26:16Z",
+          "message": "Use the uploaded PTS wordmark on the site.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/160bd16ceea1c21adb629084bbba0b700512fc58"
+        },
+        {
+          "sha": "6961aae",
+          "date": "2026-12-04T01:28:13Z",
+          "message": "Publish guide 4 (MCP server security checklist), IndexNow key and verification slots.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/6961aae2e5b9f941d75bba3009cfe0983b21b65e"
+        },
+        {
+          "sha": "3652f40",
+          "date": "2026-12-04T01:31:42Z",
+          "message": "Use the real PTS gold gear logo from paxtechnologyservices.com for header, footer, icons, OG and watermarks.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/3652f40b6b721a71224f84691e27f5061baa5e17"
+        },
+        {
+          "sha": "a41287b",
+          "date": "2026-12-04T01:36:33Z",
+          "message": "Add free two-product checkout link to home page.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/a41287b32593dae3b41405b79ac40c9bb42a4aeb"
+        },
+        {
+          "sha": "361ebda",
+          "date": "2026-12-04T02:03:27Z",
+          "message": "Add guides on bypass mode and Codex config, related-guides ordering, README guide list.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/361ebdabf69f29b07c27c6154fc6b54a2b4837e1"
+        },
+        {
+          "sha": "34d2de3",
+          "date": "2026-12-04T02:05:00Z",
+          "message": "Add Atom feed, llms.txt and per-page sitemap lastmod.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/34d2de3289252bf14d46e273a39d90995ba16d9c"
+        },
+        {
+          "sha": "17d04b2",
+          "date": "2026-12-04T02:06:04Z",
+          "message": "Reword site README.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/17d04b28acc0fde5d72e179262b43ae56555b52c"
+        },
+        {
+          "sha": "f13c42d",
+          "date": "2026-12-04T02:29:15Z",
+          "message": "Add a dev.to cross-post script that reads DEVTO_API_KEY from the environment.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/f13c42db7073e0a6ccd63c1d7adf17184a0d5659"
+        },
+        {
+          "sha": "ec6584c",
+          "date": "2026-12-04T03:05:40Z",
+          "message": "Add AI + blockchain guide covers and a gated guides section (off until the products are live).",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/ec6584c7da432db4d9b4c9c811933457878d2af4"
+        },
+        {
+          "sha": "ef1c6dc",
+          "date": "2026-12-04T03:34:30Z",
+          "message": "Publish the AI + blockchain guides section for the nine live Gumroad guides.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/ef1c6dc27dfbe07dc70f2c66289db848b8dbe8d0"
+        },
+        {
+          "sha": "490735d",
+          "date": "2026-12-04T12:45:45Z",
+          "message": "Drop the retired Bing sitemap ping; uptime check now covers the IndexNow key and feed.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/490735d0282a7738b62f0aefc2174f3244b0ac17"
+        },
+        {
+          "sha": "a8c973a",
+          "date": "2026-12-04T14:51:56Z",
+          "message": "Add the free AI + Blockchain Map as the starting point on the site.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/a8c973adc0360d16ac3db7a4dea484eb8d574511"
+        },
+        {
+          "sha": "b4a3e2e",
+          "date": "2026-12-04T21:50:06Z",
+          "message": "dev.to cross-posts: map and newsletter CTA, per-guide tags.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/b4a3e2edefb12037932a2bf287fd2445e55ff3e8"
+        },
+        {
+          "sha": "6fb5cee",
+          "date": "2026-12-05T03:14:58Z",
+          "message": "Add guide 10 and the $39 bundle to the AI + blockchain section.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/6fb5cee6d25d8778a95af9178e37d96fb6debffd"
+        },
+        {
+          "sha": "c8d3679",
+          "date": "2026-12-05T16:58:56Z",
+          "message": "Add dev.to cover images and the mcp_pin.py helper.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/c8d3679e021bdb320f354b3c733352a7417ee141"
+        },
+        {
+          "sha": "786b877",
+          "date": "2026-12-05T17:38:13Z",
+          "message": "Add scriptPubKey classifier and dev.to cover for the BIP-361 explainer.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/786b87739334a128a8517c23a0f836b6fab9751e"
+        },
+        {
+          "sha": "0dcf503",
+          "date": "2026-12-05T18:37:28Z",
+          "message": "Add free CLI tools for MCP pins, Bitcoin scripts and Claude Code settings.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/0dcf5037036e70238b08e70ce442c985be24122a"
+        },
+        {
+          "sha": "4c8e0b9",
+          "date": "2026-12-05T18:46:20Z",
+          "message": "Add free in-browser tools: MCP tool-list diff checker, Claude Code settings scanner, Bitcoin script-type checker.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/4c8e0b953c7ff308bae45c86551e5f3395c674b7"
+        },
+        {
+          "sha": "dd4a3a9",
+          "date": "2026-12-05T18:47:42Z",
+          "message": "Add six question pages, a glossary and a questions index.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/dd4a3a9b5cd95a75f7ac71afbf79c222d9ba5388"
+        },
+        {
+          "sha": "5863714",
+          "date": "2026-12-06T03:58:42Z",
+          "message": "Add dev.to cover for the approval prompts article.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/5863714db05a4e8558d21f7dc481b88e2f199f2c"
+        },
+        {
+          "sha": "946e7aa",
+          "date": "2026-12-06T04:00:13Z",
+          "message": "Fix Lighthouse robots check, AI + blockchain heading order, sandbox path example, mobile code wrapping.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/946e7aa335c534ce8273ea0215536ed84635e749"
+        },
+        {
+          "sha": "c9de3b5",
+          "date": "2026-12-06T04:41:51Z",
+          "message": "Add pts-agent-audit, a read-only MCP server for settings scans, tool-list diffs and Bitcoin script checks.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/c9de3b54b466656a27f9f44f0fbb9ebe950467b6"
+        },
+        {
+          "sha": "cefd387",
+          "date": "2026-12-06T04:43:58Z",
+          "message": "Add Dockerfile, install notes for MCP clients and a logo for pts-agent-audit.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/cefd3874c963f9576c3c859661fe35fd0fefd417"
+        },
+        {
+          "sha": "d193a7b",
+          "date": "2026-12-06T04:50:31Z",
+          "message": "Add Claude Code and Codex config generators and README badges.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/d193a7bce7be777de95ab682439eda40f6003161"
+        },
+        {
+          "sha": "e1b9f3f",
+          "date": "2026-12-06T05:01:14Z",
+          "message": "Add Spanish and Brazilian Portuguese versions of the home page, tools and four top guides, with hreflang, language switcher and sitemap alternates.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/e1b9f3f81e5312c9d438b8651d57e06abeedfed6"
+        },
+        {
+          "sha": "75263e8",
+          "date": "2026-12-06T05:01:21Z",
+          "message": "Add MCP server permissions research report, scanner and dataset.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/75263e85cb4fd8a971e09adf4491d8ad11bdc0d2"
+        },
+        {
+          "sha": "f5382bf",
+          "date": "2026-12-06T05:02:43Z",
+          "message": "Build site: research report page, research index and footer link.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/f5382bf428b87555029d96796646de60f35a25f7"
+        },
+        {
+          "sha": "f7b0dfa",
+          "date": "2026-12-06T05:09:17Z",
+          "message": "Add /mcp-servers/: 54 'Is <server> safe to install?' pages, index and data",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/f7b0dfa859e56d54f5ea0ed0c27e01097089b6fd"
+        },
+        {
+          "sha": "4a37adc",
+          "date": "2026-12-06T16:27:59Z",
+          "message": "Add dev.to cover for the dev-laptop hot wallet article.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/4a37adc337ece41392e79b6177cef7e00822ec53"
+        },
+        {
+          "sha": "fa62ce8",
+          "date": "2026-12-07T02:35:43Z",
+          "message": "Add French version of the home page, tools and four top guides, with hreflang, language switcher and sitemap alternates.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/fa62ce80534da96db4cf1afe08dac86b8bf0e8e9"
+        },
+        {
+          "sha": "4b985df",
+          "date": "2026-12-09T15:55:58Z",
+          "message": "Add repo_preflight.py (read-only check for files that make an agent, editor or git run a command) and the dev.to cover for the repo preflight article.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/4b985dfdcc76a21646855f06e556186e008d6e5d"
+        },
+        {
+          "sha": "7a060e3",
+          "date": "2026-12-09T18:05:09Z",
+          "message": "Add Listed on mcpservers.org badge to README.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/7a060e3e24c769334a8cabf9152806b972e02318"
+        },
+        {
+          "sha": "9d6a32f",
+          "date": "2026-12-14T12:51:31Z",
+          "message": "Add guide: Before you open a cloned repo in Claude Code (hooks, .mcp.json and project settings), with links from the MCP checklist and skip-permissions guides.",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/9d6a32f0defcb10aed8011da6c408354c6ec69c0"
+        },
+        {
+          "sha": "5dc83b4",
+          "date": "2026-12-16T12:43:28Z",
+          "message": "Link the AI Prompt Pack from three related guides",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/5dc83b48e478e32322ae3b1fb9f96f4fd7fe9535"
+        },
+        {
+          "sha": "81a3c4f",
+          "date": "2026-12-16T15:47:48Z",
+          "message": "Add dev.to cover: address poisoning pre-send checks",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/81a3c4ff86e700eb5df0de53901b7401d23838dd"
+        },
+        {
+          "sha": "44011cf",
+          "date": "2026-12-17T15:07:15Z",
+          "message": "Add repo_preflight.py to the Free tools list and move the paid guide links to a More from PTS section at the bottom",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/44011cffa781b7b37823e3a1a59e39c2985ea8a4"
+        },
+        {
+          "sha": "b0e14ce",
+          "date": "2026-12-17T15:09:00Z",
+          "message": "Trim the More from PTS intro and drop prices from the README",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/b0e14ce5369f589ea4b218e21a9481ade0135fc3"
+        },
+        {
+          "sha": "0656c4b",
+          "date": "2026-12-17T22:47:25Z",
+          "message": "Point Ship It Safe references to the live Solo and Team editions",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/0656c4b263e0f98cb04770b8f0655f72d2fba159"
+        },
+        {
+          "sha": "41a975f",
+          "date": "2026-12-17T23:55:49Z",
+          "message": "Add dev.to cover for the AI elliptic curve preprint article",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/41a975fddd8e763afe1e21e9f3d75d92f01b906d"
+        },
+        {
+          "sha": "7a7c357",
+          "date": "2026-12-18T00:35:27Z",
+          "message": "Add free n8n security workflow templates and the /n8n-templates/ page",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/7a7c357bce799951f1e3cfee6290551c254840c4"
+        },
+        {
+          "sha": "cba02e1",
+          "date": "2026-12-18T00:47:50Z",
+          "message": "Add Sentry Agent Tracing demo (repo triage agent, before and after) and challenge images",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/cba02e1804adb6018bb79346c54e630bc786605c"
+        },
+        {
+          "sha": "0304b1e",
+          "date": "2026-12-18T12:45:58Z",
+          "message": "Link Ship It Safe (Solo and Team) from four related guides",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/0304b1ef2517e724cc27437b39d46f3bf643211c"
+        },
+        {
+          "sha": "3fae739",
+          "date": "2026-12-18T18:00:49Z",
+          "message": "Add SEO guide: audit .cursorrules, CLAUDE.md and AGENTS.md for hidden prompt injection",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/3fae7399d6f4eb4dcc2c511822a79a6a17872123"
+        },
+        {
+          "sha": "46ddfe0",
+          "date": "2026-12-19T12:44:09Z",
+          "message": "Add internal links to rules-file prompt injection guide from three related guides",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/46ddfe08b2a404625e0f476e52ed22125f120c3c"
+        },
+        {
+          "sha": "c3a7a67",
+          "date": "2026-12-20T12:39:58Z",
+          "message": "Link Ship It Safe course from remaining three coding-agent guides",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/c3a7a671163d887ebf527810eb6b11a70399d10e"
+        },
+        {
+          "sha": "ab45afc",
+          "date": "2026-12-20T12:40:33Z",
+          "message": "Rebuild docs with Ship It Safe course links on remaining three guides",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/ab45afc1718d32c3856ff5fec34b0724e2dc8480"
+        },
+        {
+          "sha": "0f283ce",
+          "date": "2026-12-21T01:20:51Z",
+          "message": "Upgrade all three n8n security templates to multi-branch native workflows",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/0f283cec16047b77a5ad98deec32b9ff30f81b87"
+        },
+        {
+          "sha": "5e8596c",
+          "date": "2026-12-21T12:42:52Z",
+          "message": "Link AI Prompt Pack from remaining four coding-agent guides",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/5e8596c49bc0e41b6da44d94068491adb3b1adb9"
+        },
+        {
+          "sha": "0d82be5",
+          "date": "2026-12-21T19:11:25Z",
+          "message": "Upgrade sticky notes across all 3 n8n templates to n8n visual guidelines",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/0d82be52d484a63edd6b5bfa3422afcd3cb7e7cb"
+        },
+        {
+          "sha": "6e6e0ac",
+          "date": "2026-12-23T15:45:37Z",
+          "message": "Add dev.to cover for agent decision receipts article",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/6e6e0acf86d5a7be71edf378850ce8dfce29f48b"
+        },
+        {
+          "sha": "bb442c7",
+          "date": "2026-12-25T12:40:53Z",
+          "message": "Add guide: Claude Code Bash sandboxing settings and 4 escape hatches",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/bb442c7f92ee43f676f3d84d805686164d683d39"
+        },
+        {
+          "sha": "6fa5be9",
+          "date": "2026-12-28T12:38:59Z",
+          "message": "Link env-secrets and bypass guides to sandbox and Codex config guides",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/6fa5be9ebd60bf21aa5c1079428affbc695a7b8a"
+        },
+        {
+          "sha": "69aebb4",
+          "date": "2026-12-29T12:44:51Z",
+          "message": "Link Agent Security When Agents Hold Keys from env secrets and MCP checklist guides",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/69aebb461c35b8df624c53a33799b16a02a0bfb5"
+        },
+        {
+          "sha": "e31fa28",
+          "date": "2026-12-30T12:41:46Z",
+          "message": "Link AI at Work, Locked Down from permissions audit and inventory guides",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/e31fa282a89d990ca3e68d6a22c158a8eeb6f0f0"
+        },
+        {
+          "sha": "9477e30",
+          "date": "2026-12-30T15:53:37Z",
+          "message": "Add dev.to cover for safe agent retries",
+          "url": "https://github.com/paxtechnologyservices/agent-blast-radius/commit/9477e309f3ea4126fea398d961aad7a9ebcf90a6"
+        }
+      ]
+    },
+    {
+      "name": "system-prompts-and-models-of-ai-tools",
+      "url": "https://github.com/paxtechnologyservices/system-prompts-and-models-of-ai-tools",
+      "fork": true,
+      "created_at": "2025-06-23T15:58:37Z",
+      "created_in_year": false,
+      "language": null,
+      "stars": 0,
+      "description": "FULL v0, Cursor, Manus, Same.dev, Lovable, Devin, Replit Agent, Windsurf Agent, VSCode Agent, Dia Browser & Trae AI (And other Open Sourced) System Prompts, Tools & AI Models.",
+      "homepage": "",
+      "license": "GPL-3.0",
+      "tags": [],
+      "commits_total_on_default_branch": 146,
+      "owner_commits_in_year": []
+    }
+  ],
+  "articles": [
+    {
+      "title": "What can your coding agent actually read? A 15-minute inventory for Claude Code and Codex",
+      "url": "https://dev.to/paxtechnologyservices/what-can-your-coding-agent-actually-read-a-15-minute-inventory-for-claude-code-and-codex-43ae",
+      "published_at": "2026-12-04T02:21:31Z",
+      "reactions": 0,
+      "comments": 0,
+      "reading_minutes": 4,
+      "tags": [
+        "security",
+        "ai",
+        "claude",
+        "devops"
+      ]
+    },
+    {
+      "title": "How to stop your AI coding agent reading .env and secrets",
+      "url": "https://dev.to/paxtechnologyservices/how-to-stop-your-ai-coding-agent-reading-env-and-secrets-1h95",
+      "published_at": "2026-12-04T02:22:32Z",
+      "reactions": 0,
+      "comments": 0,
+      "reading_minutes": 5,
+      "tags": [
+        "security",
+        "ai",
+        "claude",
+        "devops"
+      ]
+    },
+    {
+      "title": "Is the --dangerously-skip-permissions flag safe?",
+      "url": "https://dev.to/paxtechnologyservices/is-the-dangerously-skip-permissions-flag-safe-3co5",
+      "published_at": "2026-12-04T02:28:59Z",
+      "reactions": 0,
+      "comments": 2,
+      "reading_minutes": 5,
+      "tags": [
+        "security",
+        "ai",
+        "claude",
+        "devops"
+      ]
+    },
+    {
+      "title": "An MCP server security checklist for Claude Code, Codex and Cursor",
+      "url": "https://dev.to/paxtechnologyservices/an-mcp-server-security-checklist-for-claude-code-codex-and-cursor-2d10",
+      "published_at": "2026-12-04T21:41:19Z",
+      "reactions": 0,
+      "comments": 0,
+      "reading_minutes": 7,
+      "tags": [
+        "security",
+        "mcp",
+        "ai",
+        "devops"
+      ]
+    },
+    {
+      "title": "Codex config.toml security settings explained: sandbox_mode, approval_policy and network access",
+      "url": "https://dev.to/paxtechnologyservices/codex-configtoml-security-settings-explained-sandboxmode-approvalpolicy-and-network-access-3ndk",
+      "published_at": "2026-12-04T21:42:49Z",
+      "reactions": 0,
+      "comments": 0,
+      "reading_minutes": 5,
+      "tags": [
+        "security",
+        "openai",
+        "ai",
+        "devops"
+      ]
+    },
+    {
+      "title": "A 10-minute AI coding agent permissions audit",
+      "url": "https://dev.to/paxtechnologyservices/a-10-minute-ai-coding-agent-permissions-audit-1loc",
+      "published_at": "2026-12-04T21:49:25Z",
+      "reactions": 0,
+      "comments": 2,
+      "reading_minutes": 4,
+      "tags": [
+        "security",
+        "ai",
+        "claude",
+        "devops"
+      ]
+    },
+    {
+      "title": "You approved that MCP tool. How would you know if it changed?",
+      "url": "https://dev.to/paxtechnologyservices/you-approved-that-mcp-tool-how-would-you-know-if-it-changed-33ec",
+      "published_at": "2026-12-05T17:00:41Z",
+      "reactions": 1,
+      "comments": 2,
+      "reading_minutes": 5,
+      "tags": [
+        "mcp",
+        "security",
+        "ai",
+        "python"
+      ]
+    },
+    {
+      "title": "Your Claude Code approvals can hold your API keys. Check your repo today",
+      "url": "https://dev.to/paxtechnologyservices/your-claude-code-approvals-can-hold-your-api-keys-check-your-repo-today-4g47",
+      "published_at": "2026-12-05T17:05:42Z",
+      "reactions": 0,
+      "comments": 0,
+      "reading_minutes": 5,
+      "tags": [
+        "security",
+        "claude",
+        "github",
+        "ai"
+      ]
+    },
+    {
+      "title": "Is Bitcoin freezing Satoshi's coins? What the draft BIPs say, down to the script level",
+      "url": "https://dev.to/paxtechnologyservices/is-bitcoin-freezing-satoshis-coins-what-the-draft-bips-say-down-to-the-script-level-5c41",
+      "published_at": "2026-12-05T17:38:27Z",
+      "reactions": 1,
+      "comments": 0,
+      "reading_minutes": 12,
+      "tags": [
+        "bitcoin",
+        "security",
+        "cryptography",
+        "python"
+      ]
+    },
+    {
+      "title": "Approval prompts aren't a security model for AI agents",
+      "url": "https://dev.to/paxtechnologyservices/approval-prompts-arent-a-security-model-for-ai-agents-1kec",
+      "published_at": "2026-12-06T03:59:41Z",
+      "reactions": 0,
+      "comments": 10,
+      "reading_minutes": 8,
+      "tags": [
+        "ai",
+        "security",
+        "discuss",
+        "claudecode"
+      ]
+    },
+    {
+      "title": "Your dev laptop is a hot wallet. Check it before the next extension, repo or npm install",
+      "url": "https://dev.to/paxtechnologyservices/your-dev-laptop-is-a-hot-wallet-check-it-before-the-next-extension-repo-or-npm-install-2m3",
+      "published_at": "2026-12-06T16:28:14Z",
+      "reactions": 6,
+      "comments": 0,
+      "reading_minutes": 7,
+      "tags": [
+        "security",
+        "webdev",
+        "javascript",
+        "web3"
+      ]
+    },
+    {
+      "title": "We scanned 457 MCP server packages. Here's what their tools can do.",
+      "url": "https://dev.to/paxtechnologyservices/we-scanned-457-mcp-server-packages-heres-what-their-tools-can-do-243i",
+      "published_at": "2026-12-07T12:44:03Z",
+      "reactions": 1,
+      "comments": 2,
+      "reading_minutes": 3,
+      "tags": [
+        "mcp",
+        "security",
+        "ai",
+        "opensource"
+      ]
+    },
+    {
+      "title": "Post-quantum starts with an inventory: a script to find every key you depend on",
+      "url": "https://dev.to/paxtechnologyservices/post-quantum-starts-with-an-inventory-a-script-to-find-every-key-you-depend-on-103j",
+      "published_at": "2026-12-07T13:39:54Z",
+      "reactions": 0,
+      "comments": 2,
+      "reading_minutes": 8,
+      "tags": [
+        "security",
+        "cryptography",
+        "web3",
+        "devops"
+      ]
+    },
+    {
+      "title": "I ran claude -p in a fresh clone while logged out. The repo's hook still ran.",
+      "url": "https://dev.to/paxtechnologyservices/i-ran-claude-p-in-a-fresh-clone-while-logged-out-the-repos-hook-still-ran-2p58",
+      "published_at": "2026-12-09T15:57:29Z",
+      "reactions": 2,
+      "comments": 5,
+      "reading_minutes": 7,
+      "tags": [
+        "security",
+        "ai",
+        "claudecode",
+        "mcp"
+      ]
+    },
+    {
+      "title": "Your XRPL account is quantum-safe until the first time you sign",
+      "url": "https://dev.to/paxtechnologyservices/your-xrpl-account-is-quantum-safe-until-the-first-time-you-sign-4hjk",
+      "published_at": "2026-12-09T22:26:29Z",
+      "reactions": 1,
+      "comments": 0,
+      "reading_minutes": 7,
+      "tags": [
+        "security",
+        "blockchain",
+        "cryptography",
+        "xrpl"
+      ]
+    },
+    {
+      "title": "Your logs are an inbox now: how a User-Agent header can prompt-inject your coding agent",
+      "url": "https://dev.to/paxtechnologyservices/your-logs-are-an-inbox-now-how-a-user-agent-header-can-prompt-inject-your-coding-agent-4lja",
+      "published_at": "2026-12-11T13:53:04Z",
+      "reactions": 0,
+      "comments": 2,
+      "reading_minutes": 5,
+      "tags": [
+        "security",
+        "ai",
+        "mcp",
+        "devops"
+      ]
+    },
+    {
+      "title": "GPT-6.3 Astra can work for a day. Who checks what it did at hour 14?",
+      "url": "https://dev.to/paxtechnologyservices/gpt-63-astra-can-work-for-a-day-who-checks-what-it-did-at-hour-14-1g11",
+      "published_at": "2026-12-13T14:39:23Z",
+      "reactions": 4,
+      "comments": 18,
+      "reading_minutes": 6,
+      "tags": [
+        "ai",
+        "security",
+        "codex",
+        "devops"
+      ]
+    },
+    {
+      "title": "Open weights, your problem: how to secure a self-hosted model after December's launches",
+      "url": "https://dev.to/paxtechnologyservices/open-weights-your-problem-how-to-secure-a-self-hosted-model-after-decembers-launches-186m",
+      "published_at": "2026-12-14T17:42:32Z",
+      "reactions": 1,
+      "comments": 0,
+      "reading_minutes": 11,
+      "tags": [
+        "ai",
+        "security",
+        "opensource",
+        "devops"
+      ]
+    },
+    {
+      "title": "Before you open a cloned repo in Claude Code: hooks, .mcp.json and project settings to check",
+      "url": "https://dev.to/paxtechnologyservices/before-you-open-a-cloned-repo-in-claude-code-hooks-mcpjson-and-project-settings-to-check-1h21",
+      "published_at": "2026-12-15T12:42:07Z",
+      "reactions": 1,
+      "comments": 2,
+      "reading_minutes": 6,
+      "tags": [
+        "security",
+        "ai",
+        "claude",
+        "devops"
+      ]
+    },
+    {
+      "title": "Before you paste it into an AI tool: a 30-second check for IT and security people (plus 4 prompts to steal)",
+      "url": "https://dev.to/paxtechnologyservices/before-you-paste-it-into-an-ai-tool-a-30-second-check-for-it-and-security-people-plus-4-prompts-39go",
+      "published_at": "2026-12-15T22:18:05Z",
+      "reactions": 0,
+      "comments": 0,
+      "reading_minutes": 11,
+      "tags": [
+        "ai",
+        "security",
+        "sysadmin",
+        "productivity"
+      ]
+    },
+    {
+      "title": "A fake \"USDC\" planted 946 look-alike addresses in AI agent wallets. 3 checks before your code pays",
+      "url": "https://dev.to/paxtechnologyservices/a-fake-usdc-planted-946-look-alike-addresses-in-ai-agent-wallets-3-checks-before-your-code-pays-1d80",
+      "published_at": "2026-12-16T15:48:31Z",
+      "reactions": 1,
+      "comments": 2,
+      "reading_minutes": 11,
+      "tags": [
+        "security",
+        "blockchain",
+        "python",
+        "ai"
+      ]
+    },
+    {
+      "title": "An AI-assisted preprint claims a faster classical attack on elliptic curve keys. What it says, what's checked, and what to do",
+      "url": "https://dev.to/paxtechnologyservices/an-ai-assisted-preprint-claims-a-faster-classical-attack-on-elliptic-curve-keys-what-it-says-443i",
+      "published_at": "2026-12-17T23:56:33Z",
+      "reactions": 0,
+      "comments": 0,
+      "reading_minutes": 9,
+      "tags": [
+        "security",
+        "blockchain",
+        "cryptography",
+        "ai"
+      ]
+    },
+    {
+      "title": "3 n8n workflows for security work: audit AI agent config files, watch wallets for address poisoning, and triage CVEs",
+      "url": "https://dev.to/paxtechnologyservices/3-n8n-workflows-for-security-work-audit-ai-agent-config-files-watch-wallets-for-address-1hii",
+      "published_at": "2026-12-18T00:36:58Z",
+      "reactions": 0,
+      "comments": 0,
+      "reading_minutes": 7,
+      "tags": [
+        "security",
+        "n8n",
+        "blockchain",
+        "devops"
+      ]
+    },
+    {
+      "title": "My repo triage agent burned 36k input tokens on one run. Sentry Agent Tracing showed me why",
+      "url": "https://dev.to/paxtechnologyservices/my-repo-triage-agent-burned-36k-input-tokens-on-one-run-sentry-agent-tracing-showed-me-why-2bin",
+      "published_at": "2026-12-18T00:49:18Z",
+      "reactions": 0,
+      "comments": 0,
+      "reading_minutes": 8,
+      "tags": [
+        "devchallenge",
+        "sentrychallenge",
+        "ai",
+        "python"
+      ]
+    },
+    {
+      "title": "How to audit .cursorrules, CLAUDE.md and AGENTS.md for hidden prompt injection",
+      "url": "https://dev.to/paxtechnologyservices/how-to-audit-cursorrules-claudemd-and-agentsmd-for-hidden-prompt-injection-47jb",
+      "published_at": "2026-12-18T18:01:53Z",
+      "reactions": 1,
+      "comments": 6,
+      "reading_minutes": 9,
+      "tags": [
+        "security",
+        "ai",
+        "cursor",
+        "devops"
+      ]
+    },
+    {
+      "title": "Your AI agent did what it was told. Can you prove what it actually ran?",
+      "url": "https://dev.to/paxtechnologyservices/your-ai-agent-did-what-it-was-told-can-you-prove-what-it-actually-ran-3e8o",
+      "published_at": "2026-12-23T15:46:50Z",
+      "reactions": 1,
+      "comments": 2,
+      "reading_minutes": 7,
+      "tags": [
+        "ai",
+        "security",
+        "python",
+        "devops"
+      ]
+    },
+    {
+      "title": "9 SOW clauses that leave IT teams exposed when a vendor slips",
+      "url": "https://dev.to/paxtechnologyservices/9-sow-clauses-that-leave-it-teams-exposed-when-a-vendor-slips-5092",
+      "published_at": "2026-12-24T17:39:53Z",
+      "reactions": 0,
+      "comments": 0,
+      "reading_minutes": 5,
+      "tags": [
+        "devops",
+        "management",
+        "security",
+        "productivity"
+      ]
+    },
+    {
+      "title": "AI readiness for IT teams: the 6 gates to check before your first pilot",
+      "url": "https://dev.to/paxtechnologyservices/ai-readiness-for-it-teams-the-6-gates-to-check-before-your-first-pilot-p2e",
+      "published_at": "2026-12-24T17:40:53Z",
+      "reactions": 0,
+      "comments": 0,
+      "reading_minutes": 4,
+      "tags": [
+        "ai",
+        "security",
+        "governance",
+        "management"
+      ]
+    },
+    {
+      "title": "Claude Code Bash sandboxing settings explained: filesystem limits, allowedDomains and the 4 escape hatches",
+      "url": "https://dev.to/paxtechnologyservices/claude-code-bash-sandboxing-settings-explained-filesystem-limits-alloweddomains-and-the-4-escape-38hj",
+      "published_at": "2026-12-27T12:44:17Z",
+      "reactions": 0,
+      "comments": 0,
+      "reading_minutes": 7,
+      "tags": [
+        "security",
+        "ai",
+        "claude",
+        "devops"
+      ]
+    },
+    {
+      "title": "Your AI agent timed out. Did it already do the thing?",
+      "url": "https://dev.to/paxtechnologyservices/your-ai-agent-timed-out-did-it-already-do-the-thing-p9f",
+      "published_at": "2026-12-30T15:53:51Z",
+      "reactions": 0,
+      "comments": 0,
+      "reading_minutes": 10,
+      "tags": [
+        "ai",
+        "security",
+        "python",
+        "mcp"
+      ]
+    }
+  ],
+  "sites": [
+    {
+      "url": "https://agents.paxtechnologyservices.com/",
+      "pages": 115,
+      "groups": {
+        "Other pages": 6,
+        "Guides, articles and research": 19,
+        "Tools": 6,
+        "Translations": 30,
+        "MCP server pages": 54
+      },
+      "urls": [
+        "https://agents.paxtechnologyservices.com/",
+        "https://agents.paxtechnologyservices.com/guides/",
+        "https://agents.paxtechnologyservices.com/tools/",
+        "https://agents.paxtechnologyservices.com/tools/mcp-tool-diff/",
+        "https://agents.paxtechnologyservices.com/tools/claude-code-settings-scanner/",
+        "https://agents.paxtechnologyservices.com/tools/claude-code-config-generator/",
+        "https://agents.paxtechnologyservices.com/tools/codex-config-generator/",
+        "https://agents.paxtechnologyservices.com/tools/bitcoin-script-type-checker/",
+        "https://agents.paxtechnologyservices.com/ai-blockchain/",
+        "https://agents.paxtechnologyservices.com/articles/claude-code-bash-sandbox-security-settings.html",
+        "https://agents.paxtechnologyservices.com/articles/audit-cursorrules-claude-md-agents-md-prompt-injection.html",
+        "https://agents.paxtechnologyservices.com/articles/claude-code-hooks-cloned-repo-security.html",
+        "https://agents.paxtechnologyservices.com/articles/ai-coding-agent-permissions-audit.html",
+        "https://agents.paxtechnologyservices.com/articles/codex-config-toml-security-settings.html",
+        "https://agents.paxtechnologyservices.com/articles/dangerously-skip-permissions-safe.html",
+        "https://agents.paxtechnologyservices.com/articles/mcp-server-security-checklist.html",
+        "https://agents.paxtechnologyservices.com/articles/stop-ai-agent-reading-env-secrets.html",
+        "https://agents.paxtechnologyservices.com/articles/what-can-your-coding-agent-read.html",
+        "https://agents.paxtechnologyservices.com/questions/",
+        "https://agents.paxtechnologyservices.com/glossary/",
+        "https://agents.paxtechnologyservices.com/questions/is-it-safe-to-let-claude-code-run-without-approvals/",
+        "https://agents.paxtechnologyservices.com/questions/claude-code-vs-codex-cli-permissions/",
+        "https://agents.paxtechnologyservices.com/questions/is-an-mcp-server-safe-to-install/",
+        "https://agents.paxtechnologyservices.com/questions/is-cursor-yolo-mode-safe/",
+        "https://agents.paxtechnologyservices.com/questions/can-ai-coding-agents-read-my-env-file-and-ssh-keys/",
+        "https://agents.paxtechnologyservices.com/questions/should-i-give-an-ai-agent-my-seed-phrase-or-private-key/",
+        "https://agents.paxtechnologyservices.com/badges/",
+        "https://agents.paxtechnologyservices.com/es/",
+        "https://agents.paxtechnologyservices.com/pt/",
+        "https://agents.paxtechnologyservices.com/fr/",
+        "https://agents.paxtechnologyservices.com/es/guias/",
+        "https://agents.paxtechnologyservices.com/pt/guias/",
+        "https://agents.paxtechnologyservices.com/fr/guides/",
+        "https://agents.paxtechnologyservices.com/es/herramientas/",
+        "https://agents.paxtechnologyservices.com/pt/ferramentas/",
+        "https://agents.paxtechnologyservices.com/fr/outils/",
+        "https://agents.paxtechnologyservices.com/es/herramientas/comparador-herramientas-mcp/",
+        "https://agents.paxtechnologyservices.com/pt/ferramentas/comparador-ferramentas-mcp/",
+        "https://agents.paxtechnologyservices.com/fr/outils/comparateur-outils-mcp/",
+        "https://agents.paxtechnologyservices.com/es/herramientas/escaner-configuracion-claude-code/",
+        "https://agents.paxtechnologyservices.com/pt/ferramentas/scanner-configuracoes-claude-code/",
+        "https://agents.paxtechnologyservices.com/fr/outils/analyseur-configuration-claude-code/",
+        "https://agents.paxtechnologyservices.com/es/herramientas/verificador-tipo-script-bitcoin/",
+        "https://agents.paxtechnologyservices.com/pt/ferramentas/verificador-tipo-script-bitcoin/",
+        "https://agents.paxtechnologyservices.com/fr/outils/verificateur-type-script-bitcoin/",
+        "https://agents.paxtechnologyservices.com/es/guias/dangerously-skip-permissions-es-seguro/",
+        "https://agents.paxtechnologyservices.com/pt/guias/dangerously-skip-permissions-e-seguro/",
+        "https://agents.paxtechnologyservices.com/fr/guides/dangerously-skip-permissions-est-il-sur/",
+        "https://agents.paxtechnologyservices.com/es/guias/seguridad-servidor-mcp-lista-de-verificacion/",
+        "https://agents.paxtechnologyservices.com/pt/guias/seguranca-servidor-mcp-checklist/",
+        "https://agents.paxtechnologyservices.com/fr/guides/securite-serveur-mcp-liste-de-verification/",
+        "https://agents.paxtechnologyservices.com/es/guias/evitar-que-agente-lea-env-y-secretos/",
+        "https://agents.paxtechnologyservices.com/pt/guias/impedir-agente-de-ler-env-e-segredos/",
+        "https://agents.paxtechnologyservices.com/fr/guides/empecher-agent-de-lire-env-et-secrets/",
+        "https://agents.paxtechnologyservices.com/es/guias/auditoria-permisos-agente-de-codigo/",
+        "https://agents.paxtechnologyservices.com/pt/guias/auditoria-de-permissoes-agente-de-codigo/",
+        "https://agents.paxtechnologyservices.com/fr/guides/audit-permissions-agent-de-code/",
+        "https://agents.paxtechnologyservices.com/research/",
+        "https://agents.paxtechnologyservices.com/research/mcp-server-permissions-2026/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/filesystem/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/fetch/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/git/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/memory/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/sequential-thinking/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/time/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/everything/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/context7/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/chrome-devtools-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/codebase-memory-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/playwright-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/blender-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/github-mcp-server/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/serena/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/task-master/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/n8n-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/apify-mcp-server/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/mcp-toolbox/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/unity-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/figma-context-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/ida-pro-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/claude-context/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/mcp-chrome/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/windows-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/mobile-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/desktop-commander/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/aws-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/git-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/ha-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/firecrawl-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/browsermcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/browser-tools-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/cursor-talk-to-figma-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/magic-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/xcodebuildmcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/zotero-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/mcp-atlassian/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/mcp-playwright/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/exa-mcp-server/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/basic-memory/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/notion-mcp-server/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/mcp-obsidian/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/cloudflare-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/mcp-server-chart/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/excel-mcp-server/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/linkedin-mcp-server/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/spec-workflow-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/dbhub/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/azure-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/mcp-grafana/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/google-workspace-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/arxiv-mcp-server/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/supabase-mcp/",
+        "https://agents.paxtechnologyservices.com/mcp-servers/markdownify-mcp/",
+        "https://agents.paxtechnologyservices.com/n8n-templates/"
+      ]
+    },
+    {
+      "url": "https://toolkits.paxtechnologyservices.com/",
+      "pages": 11,
+      "groups": {
+        "Other pages": 7,
+        "Guides, articles and research": 4
+      },
+      "urls": [
+        "https://toolkits.paxtechnologyservices.com/",
+        "https://toolkits.paxtechnologyservices.com/it-rfp-template/",
+        "https://toolkits.paxtechnologyservices.com/it-sow-template/",
+        "https://toolkits.paxtechnologyservices.com/it-vendor-governance-toolkit/",
+        "https://toolkits.paxtechnologyservices.com/ai-vendor-due-diligence/",
+        "https://toolkits.paxtechnologyservices.com/articles/weight-it-rfp-scorecard/",
+        "https://toolkits.paxtechnologyservices.com/articles/9-sow-clauses-it-teams-exposed/",
+        "https://toolkits.paxtechnologyservices.com/ai-readiness-assessment/",
+        "https://toolkits.paxtechnologyservices.com/ai-governance-policy-toolkit/",
+        "https://toolkits.paxtechnologyservices.com/articles/ai-readiness-for-it-teams/",
+        "https://toolkits.paxtechnologyservices.com/articles/security-policy-review-2027/"
+      ]
+    }
+  ],
+  "generated_at": "2026-12-31T22:29-05:00"
+}
